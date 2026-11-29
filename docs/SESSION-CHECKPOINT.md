@@ -1327,3 +1327,31 @@ Continue only the bounded D-075 kill-test. If no specific underserved trade corr
 - Research and documentation only. No code, dependencies, tests, CI, infrastructure or deployment changed.
 - No application tests, lint or build run.
 - Remote GitHub updates were made sequentially on main; local checkout/status remains unavailable.
+
+
+## D-083 — Brazil–China soybean corridor kill-test and D-075 closure (29 November 2026)
+
+### Completed
+- Rechecked the March 2026 phytosanitary disruption against the 15 March inspection-procedure change and the 8 September CNN Brasil report quoting MAPA's plant-health defence secretary.
+- Reviewed MAPA's official phytosanitary certification documentation, updated 25 November 2026: SIGVIG 3.0, SHIVA, electronic certificates, unique identifiers, official authenticity checks and IPPC ePhyto/UN-CEFACT interoperability.
+- Reviewed USDA's September 2026 *Brazil Soybean Transportation, Mid-Year 2026* report and separated freight/logistics cost drivers from any claimed documentary settlement problem.
+- Created [D-083](../research/D083_BRAZIL_CHINA_SOYBEAN_CORRIDOR_KILL_TEST_AND_D075_NO_GO_2026-11-29.md).
+- Updated README, PROJECT_CONTEXT, TASKS, DECISIONS and RESEARCH_LOG; the research audit is updated in this checkpoint sequence.
+
+### Findings
+- MAPA's responsible official said the Brazil–China soybean phytosanitary issue had been resolved after bilateral technical alignment; monitoring continued, but the March disruption is not evidence of an unresolved recurring software problem.
+- Brazil already has official digital phytosanitary certificate systems with authenticity checks; SHIVA connects to the IPPC ePhyto Hub using standardized electronic messages.
+- USDA attributed H1 2026 freight-rate increases to export/production volume, demand, minimum freight policy, truck availability and corridor congestion. This is not evidence of a trade-document or settlement workflow failure.
+- No named buyer, recurring redacted cases, budget owner, quantified addressable loss, pilot willingness, lawful execution partner or material Arbitrum requirement was established.
+- D-075 generic product overlap with STANDAGE/Digitrad Payments, Caravel, CargoX, Trustless Work, BVNK and incumbent bank/eBL/ERP systems remains material.
+
+### Decision and next step
+- D-082 Brazil–China soybean corridor: NO-GO.
+- D-075 Evidence-Bound Trade Settlement: NO-GO.
+- There is no active WATCH hypothesis. No product selected, no GO, no implementation authorization.
+- Next research cycle must start from a new, specific primary-source operational problem. Do not revive closed hypotheses or launch an unbounded sector scan. No outreach without explicit permission.
+
+### Verification
+- Research and documentation only. No application code, dependencies, tests, CI, infrastructure or deployment changed.
+- No application tests, lint or build run.
+- Remote GitHub updates were made sequentially on main; local checkout/status remains unavailable.
