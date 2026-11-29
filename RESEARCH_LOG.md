@@ -1,4 +1,8 @@
-> **Current canonical status — 29 November 2026 (supersedes the historical executive summary below): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-071 and D-075 are WATCH-only. D-072 RainShield is closed NO-GO by D-080. D-073, D-078 and D-079 are NO-GO. D-074 is a research lead only. D-068–D-070 are NO-GO. D-076/D-077 are unassigned IDs. The current bounded validation queue is D-071/D-075 only; no outreach without explicit permission.
+> **Current canonical status — 29 November 2026 (supersedes the historical executive summary below): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-075 is the only WATCH hypothesis. D-071 is closed NO-GO by D-081 after a direct A2CN competitor recheck. D-072 RainShield is closed NO-GO by D-080. D-073, D-071, D-078 and D-079 are NO-GO. D-074 is a research lead only. D-068–D-070 are NO-GO. D-076/D-077 are unassigned IDs. The current bounded validation queue is D-075 only; no outreach without explicit permission.
+
+## Latest update — D-081 (29 November 2026)
+
+D-071 is closed NO-GO. A2CN directly covers the generic cross-company agent negotiation, mandate, signed transaction/evidence and post-commitment dispute-message layer. Its Shopware tests are development-environment experiments, not production adoption. The residual custody/legal-dispute gap has no buyer, quantified loss, pilot willingness or material Arbitrum requirement. See [D-081](research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md).
 
 ## Current audit
 
