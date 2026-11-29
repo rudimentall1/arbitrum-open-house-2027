@@ -1355,3 +1355,31 @@ Continue only the bounded D-075 kill-test. If no specific underserved trade corr
 - Research and documentation only. No application code, dependencies, tests, CI, infrastructure or deployment changed.
 - No application tests, lint or build run.
 - Remote GitHub updates were made sequentially on main; local checkout/status remains unavailable.
+
+
+## D-084 — Orbit upgrade readiness and cross-operator compatibility (29 November 2026)
+
+### Completed
+- Screened OffchainLabs/nitro issues #4717, #4736, #4771 and nitro-contracts issues #287 and #430; fetched issue details and comments rather than relying only on search snippets.
+- Verified #4717's multi-operator release-divergence incident and Offchain Labs maintainer's confirmation that the incident was resolved across public RPC, sequencers and infrastructure partners.
+- Reviewed official Arbitrum upgrade runbook, monitoring docs, Nitro node monitoring, RaaS provider list, Chain SDK deployment docs and Chain Actions.
+- Created [D-084](../research/D084_ORBIT_UPGRADE_READINESS_AND_CROSS_OPERATOR_COMPATIBILITY_2026-11-29.md).
+- Updated README, PROJECT_CONTEXT, TASKS, DECISIONS and RESEARCH_LOG.
+
+### Findings
+- A genuine multi-operator Nitro release-compatibility incident occurred on Robinhood testnet in July 2026; it was resolved by Offchain Labs and relevant providers.
+- Additional operator reports document archive-node crashes/RPC memory growth and tracing correctness issues on Orbit chain 4663, but these do not establish recurring demand for a separate product.
+- Official Arbitrum already documents a five-part upgrade compatibility runbook, monitoring scripts, node metrics and a WIP chain verification script.
+- RaaS providers listed by Arbitrum include QuickNode, Caldera, Conduit, AltLayer, Gelato, Asphere, Alchemy and Zeeve.
+- A narrow possible gap is independent readiness attestation across separately operated nodes/providers before irreversible ArbOS upgrades. No buyer, recurring budget, WTP or need for an on-chain quorum has been established.
+
+### Decision and next step
+- D-084 is EXPLORATORY LEAD ONLY; not WATCH, not selected, no GO.
+- Test one named Orbit chain owner and determine whether multiple independent operators/providers create a recurring, costly readiness-coordination problem not already solved by its RaaS provider.
+- No outreach without explicit permission. If no buyer-backed gap is established, close D-084 NO-GO.
+- No implementation authorized.
+
+### Verification
+- Research and documentation only. No application code, dependencies, tests, CI, infrastructure or deployment changed.
+- No application tests, lint or build run.
+- Remote GitHub updates were made sequentially on main; local checkout/status remains unavailable.
