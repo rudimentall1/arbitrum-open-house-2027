@@ -1,3 +1,9 @@
+## Latest canonical update — D-086 (29 November 2026)
+
+**NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. No active WATCH hypothesis.** D-086 reconciles the latest Nitro issue scan against the existing D-009–D-026 ledger. #4736, #4785 and #4729 are node/library defects with upstream remediation paths and are already covered by D-011/D-013; #4788 is already covered by D-024; #4770 was previously determined not to be a real execution stall. Generic RPC monitoring, provider quality and indexer integrity are crowded by official Arbitrum tooling and existing vendors. No new buyer, quantified recurring loss, budget owner or pilot was established. See [D-086](research/D086_NITRO_ISSUE_SCAN_RECONCILIATION_NO_NEW_PRODUCT_2026-11-29.md).
+
+Do not continue scanning Nitro issues to manufacture a candidate. Reopen only on new primary evidence from an independent operator with quantified recurring cost, an unmet workflow beyond upstream/provider/indexer fixes, a named budget owner and willingness to test.
+
 > **Canonical status — 29 November 2026 (supersedes historical status sections below): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. There is no active WATCH hypothesis.** D-075 was closed NO-GO by D-083 after the Brazil–China soybean corridor failed the buyer/workflow/Arbitrum kill-test and the generic product shape overlapped existing providers. D-071 was closed NO-GO after the A2CN recheck; D-072 RainShield was closed NO-GO by D-080; D-073, D-078 and D-079 are NO-GO; D-074 remains a research lead only; D-068–D-070 are NO-GO. D-076/D-077 are unassigned IDs. No outreach without explicit user permission. No implementation without separate explicit GO.
 
 ## Current canonical research state — 29 November 2026
