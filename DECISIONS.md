@@ -569,7 +569,7 @@ Canonical state after D-068–D-071: **NO PRODUCT SELECTED · NO GO · NO IMPLEM
 - **Decision:** Do not build generic parametric climate insurance, oracle-triggered crop payouts or a generic stablecoin settlement rail on Arbitrum. The core workflow is not novel; existing providers include Etherisc (blockchain-native parametric insurance/crop protection) and Arbol (agricultural parametric products with automatic weather-triggered payouts).
 - **Rationale:** FGV confirms an incipient Brazilian PSR market, not demand for a separate settlement layer, and identifies basis risk/data quality/farmer-understanding barriers. Pix weakens a speed-only stablecoin thesis. Law 15.040/2024 reserves insurance contracting and claims/coverage decisions to authorised insurers. No buyer, measurable residual workflow, WTP, pilot or material Arbitrum requirement was evidenced.
 - **Residual lead:** Multi-beneficiary split settlement of an insurer-approved payout remains exploratory only, not WATCH, not selected and not GO. Reopen only on buyer evidence and legal/technical proof as detailed in D-080.
-- **Evidence:** [D-077 red-team](research/D077_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md); earlier recovered conversation research: [D-072–D-075](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md).
+- **Evidence:** [D-080 red-team](research/D080_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md); earlier recovered conversation research: [D-072–D-075](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md).
 - **No implementation or outreach authorized.**
 
 ## D-073 — Reinsurance collateral coordination (29 November 2026)
