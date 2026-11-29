@@ -1246,7 +1246,7 @@ Continue bounded validation of existing WATCH hypotheses rather than reopening g
 ### Audit conclusions
 - Historical WATCH at the time of this audit section: D-071 and D-075. Both were subsequently closed NO-GO by D-081 and D-083.
 - D-072 RainShield is closed NO-GO by D-080; its multi-beneficiary split-settlement variant is exploratory only, not WATCH.
-- D-073, D-078 and D-079 are NO-GO; D-074 is a research lead only; D-068–D-070 are NO-GO.
+- D-073, D-074, D-078 and D-079 are NO-GO (D-074 closed by D-087); D-068–D-070 are NO-GO.
 - D-076/D-077 are unassigned; do not reuse them for D-078/D-079.
 - D-071/D-075 source material and score calculations remain incomplete. The recovered conversation report is not a substitute for missing original citations or buyer evidence.
 - No source-level exhaustive audit of D-001–D-067 was performed in this pass. Earlier reports retain their original evidence limitations.
