@@ -1,22 +1,23 @@
-# PortaMargin implementation tasks
+# PortaMargin Open House delivery gates
 
-## Completed on `feature/portamargin-product-hardening` (not yet merged)
-- [x] Make the contract require all three version/hash-bound approvals before starting.
-- [x] Bind approvals to each participant caller through role checks.
-- [x] Enforce strict-before-deadline transaction boundary and SLA breach at equality or later.
-- [x] Add deterministic canonical JSON + Keccak package commitment in domain and shared chain helpers.
-- [x] Make demo API call shared canonical domain functions; require explicit demo participant labels.
-- [x] Expand unit tests for canonical serialization, actors, approvals, deadline equality, duplicate records, contract authorization and terminal states.
-- [x] Update README and project context with safety boundaries and actual limitations.
+## Hardening work on PR #3 (not yet merged)
+- [x] Contract requires all three current-hash/version participant approvals before drill start and completion.
+- [x] Role ownership, deadlines, exception/terminal transitions enforced in contract/domain.
+- [x] Canonical JSON and Keccak commitment aligned in backend and browser helper; API exposes preview bytes/hash.
+- [x] Dashboard supports synthetic records and onchain wallet-role display/actions, transaction history and explorer links.
+- [x] Domain/contract tests updated; project docs and Open House judge-focused plan drafted.
+- [x] Deployment script takes explicit distinct participant addresses and reports receipt context.
 
-## Remaining before product acceptance
-- [ ] Review/fix frontend integration: use canonical package data/hash (no timestamp input), show three actual registered participant wallets, and require each role's own wallet transaction.
-- [ ] Ensure UI reads authoritative onchain role/state/approval data and renders loading/error/transaction history honestly.
-- [ ] Run tests, Solidity compile, frontend verification and API HTTP smoke tests in a functioning runtime; fix failures.
-- [ ] Add and verify CI.
-- [ ] Deploy only to Arbitrum Sepolia using newly rotated test key and trusted RPC, then verify constructor participants, address, events, lifecycle and explorer transactions.
-- [ ] Decide separately whether to build production persistence/authentication; current API is an ephemeral synthetic demo and must not be internet-exposed as production.
-- [ ] Merge this hardening work to main once reviewed and validated.
+## Blocking verification (not checked off)
+- [ ] Run `npm install` and `npm run test:all`; fix every failure; inspect GitHub CI status.
+- [ ] API HTTP smoke test and static frontend route.
+- [ ] Browser run on desktop/mobile; connect/switch three distinct wallets; validate rejected wrong-role action, failed transactions and confirmations.
+- [ ] Cross-layer golden test vector: canonical JSON/hash equality in domain, browser, API, and actual contract commitment/version.
+- [ ] Deploy reviewed contract to Arbitrum Sepolia using a rotated test key and three distinct test wallet addresses; verify chain 421614, code, constructor state, receipt and source.
+- [ ] Execute successful full lifecycle plus missing approval, wrong wallet, stale version, duplicate hash, exception and deadline equality tests; record explorer evidence.
+- [ ] Confirm organizer's exact submission portal, access requirements and upload deadline. Buildathon submission deadline from official terms: 28 Feb 2027 11:59 PM BRT; re-confirm before cutoff.
+- [ ] Prepare working hosted/local demo, 3-minute script, backup recording, short impact narrative and dated non-trivial Buildathon changes.
+- [ ] Decide and document if/when to apply separately for the in-person Founder House.
 
-## Execution facts
-GitHub writes are committed on the feature branch. No tests or deployment were run by the current implementation agent. No Sepolia address/transaction is verified. The private key previously pasted into chat is exposed; rotate it before use.
+## Facts and cautions
+No tests, build, browser runtime or Sepolia deployment have been performed in this environment. No prize registration/acceptance or customer validation is claimed. The API remains unauthenticated and ephemeral; not production. Any private key disclosed in chat is compromised and must be replaced.
