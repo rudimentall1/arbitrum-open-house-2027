@@ -1,0 +1,122 @@
+# Research repository audit — 29 November 2026
+
+## Executive result
+
+**Repository status: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.**
+
+Current WATCH hypotheses are D-071 (inter-company agentic commercial accountability) and D-075 (Evidence-Bound Trade Settlement). WATCH means a bounded research question, not a selected product, validated market or permission to build.
+
+This audit reviewed the current remote `main` versions of README.md, PROJECT_CONTEXT.md, TASKS.md, DECISIONS.md, RESEARCH_LOG.md, docs/SESSION-CHECKPOINT.md, and the latest research reports D-068–D-080. It is a repository consistency and evidence-quality audit, not a fresh source-by-source re-audit of every historical decision.
+
+## Canonical decision ledger — latest research
+
+| ID | Direction | Current status | Evidence confidence in this audit |
+|---|---|---|---|
+| D-068 | Digital MRV | NO-GO | Medium-low: competitor/workflow summary exists; source set needs recovery |
+| D-069 | CBAM compliance | NO-GO | Medium-low: bounded scan; not exhaustive |
+| D-070 | Energy-flexibility verification/settlement | NO-GO | Medium-low: incumbent summary; no buyer interviews |
+| D-071 | Inter-company agentic commercial accountability | WATCH | Low: original survey/standard citations and buyer evidence missing |
+| D-072 | RainShield / parametric climate payout rail | NO-GO, closed by D-080 | Medium: red-team report contains primary source URLs and specific legal/market checks |
+| D-073 | Reinsurance collateral coordination | NO-GO | Low: conversation-recovered competitor list; primary URLs absent |
+| D-074 | Conditional B2B stablecoin treasury | Research lead only | Low: recovered scenario and score; score method and sources absent |
+| D-075 | Evidence-Bound Trade Settlement | WATCH | Low: recovered hypothesis and competitor names; source URLs, score method and buyer evidence absent |
+| D-078 | EV charging roaming/clearing | NO-GO | Low: conversation-recovered competitor/workflow summary; primary URLs absent |
+| D-079 | Generic decentralized GPU/compute marketplace | NO-GO | Low: conversation-recovered competitor/workflow summary; primary URLs absent |
+| D-080 | RainShield red-team closure | NO-GO | Medium: source-level kill-test documented in D-080 report |
+
+**D-076 and D-077 are not assigned in the current decision ledger.** Do not refer to the EV roaming or compute decisions as D-076/D-077. The original D-078/D-079 report filename was wrong; the canonical report now uses the correct IDs. The old filename remains only as a pointer to the corrected report.
+
+## Findings and corrections made
+
+### 1. Decision and filename integrity
+
+- README previously labelled RainShield D-076/D-077 and linked to a nonexistent `D077_RAINSHIELD...` report.
+- The EV/compute report content actually recorded D-078 and D-079 but its filename used D076_D077.
+- Added canonical `research/D078_D079_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md`.
+- Converted the old misnumbered file into a superseded-filename pointer. Its original content is preserved in the canonical report.
+- Corrected the D-078/D-079 decision references and all current navigation links.
+
+### 2. Stale project status
+
+- README contained an old RWA-first discovery status, claimed there was no WATCH, and described D-072 as WATCH despite D-080 closing it.
+- PROJECT_CONTEXT began with the new D-078/D-079 result but then presented D-044's 27 November RWA state as current and repeated that there was no WATCH.
+- RESEARCH_LOG's executive summary still stated the D-044 position as current.
+- TASKS started with D-078/D-079 but retained a large older RWA task backlog without a clear current queue.
+- These files now carry an explicit canonical status and a bounded D-071/D-075 queue. Historical research is retained rather than deleted.
+
+### 3. Evidence quality
+
+**D-080 is the strongest of the latest reports.** It identifies source URLs and distinguishes market size/program activity from demand for a new settlement layer. Its conclusion is appropriately narrow: generic parametric climate payout infrastructure is NO-GO; multi-beneficiary settlement of an insurer-approved payout is exploratory only, not WATCH.
+
+**D-068–D-070 are desk-research conclusions with incomplete source traceability in the current synthesis.** Their competitor coverage and workflow claims should not be used in a pitch until the underlying primary URLs, access dates and claim-to-source mapping are restored.
+
+**D-071 is not yet a decision-quality commercial opportunity.** The report identifies adjacent agent identity/security and payment-authority products, but the cited incident statistics, survey methodology and standards work are not fully recoverable from the current source record. No named buyer, paid workflow, budget or Arbitrum necessity has been established.
+
+**D-073 is a low-confidence NO-GO desk-research result.** A list of banks, trustees, custodians and platforms is not a feature-by-feature competitor audit. The original source URLs and exact product capabilities are absent from the recovered record.
+
+**D-074 is a scenario, not a validated candidate.** The 68/100 score is a conversational assessment. Its scoring dimensions, weights, underlying source evidence and buyer validation are not preserved. It must not be interpreted as a probability or objective market score.
+
+**D-075 is the leading remaining validation hypothesis, not a validated product.** The 66/100 score is also a conversational assessment without preserved calculation. The report names competitors and adjacent providers, but does not contain a complete current capability/geography comparison. The market statistics in the recovered conversation have no preserved source URLs or definitions and must not be repeated externally as facts.
+
+**D-078/D-079 are preliminary NO-GO desk-research results.** The incumbent lists are plausible research leads but are not source-audited in the recovered report. Their conclusions are useful as a reason not to build generic products, not proof that every narrow exception is solved.
+
+## Cross-project methodology issues
+
+1. **Do not conflate hackathon fit and business viability.** Maintain two separate scorecards. A technically compelling Arbitrum demo can still be a weak commercial product; a real business workflow may not need a public chain.
+2. **Do not require competitor-free markets or complete PMF before MVP.** Competitors can prove budgets and category demand. The required question is whether a specific recurring workflow remains materially underserved and whether Arbitrum adds something necessary.
+3. **Do not treat public statistics as buyer evidence.** Market size, adoption surveys, regulations, incidents and vendor marketing establish context, not a buyer's budget, urgency or willingness to pilot.
+4. **Do not turn internal scores into probabilities.** Preserve scoring criteria and raw inputs or label the score as an informal conversation estimate.
+5. **Do not force Arbitrum into an ordinary workflow.** If signed attestations, APIs, conventional escrow, bank rails or a private system solve the problem, public-chain execution is not justified.
+6. **Do not restart broad scanning after every NO-GO.** Validate D-071 and D-075 with bounded kill-tests; if both fail, record the result and decide deliberately whether to reopen discovery.
+7. **No outreach without explicit user permission.** No code, dependencies, tests, CI, infrastructure or deployment without separate implementation authorization.
+
+## Required next work
+
+### D-071 — one real inter-company agent transaction
+
+Required evidence:
+- a real transaction involving agents acting for independent organisations;
+- a redacted authority/scope/execution/completion exception;
+- measurable investigation, loss or operational cost;
+- the party that owns the budget and can buy a solution;
+- current contractual, identity, security, payment and evidence-system alternatives;
+- a specific unmet cross-company workflow;
+- a material shared-state requirement that cannot be met more simply by signed messages, APIs or conventional systems.
+
+If no such transaction and buyer can be identified, close D-071 NO-GO.
+
+### D-075 — one concrete trade corridor and transaction
+
+Required evidence:
+- named payer and budget-owning role;
+- one defined corridor, commodity and repeatable transaction workflow;
+- redacted real cases with frequency and quantified delay, loss, manual work or financing cost;
+- accountable verifier and contractual responsibility for evidence errors/disputes;
+- regulated payment/escrow/custody provider and jurisdiction-specific legal route;
+- exact capability comparison with eBL, trade-finance, logistics, escrow and payment providers;
+- proof that APIs, signed attestations, bank rails and conventional escrow are insufficient;
+- explicit pilot willingness and material Arbitrum shared execution value.
+
+If payer/budget, recurring real cases, lawful execution or chain necessity fails, close D-075 NO-GO.
+
+No organisations are to be contacted until the user explicitly authorizes outreach.
+
+## Scope limitations
+
+- The current audit did not independently re-open every source for D-001–D-067. Historical reports and their original conclusions remain as recorded, with their own evidence limits.
+- The recovered ChatGPT conversation summaries are not the authenticated AshnaAI export. Missing AshnaAI content, source URLs and original score calculations cannot be reconstructed by inference.
+- No customer interviews, paid pilots or willingness-to-pay confirmations are claimed for D-071/D-075.
+- No exhaustive market census or legal opinion is claimed.
+- No application tests, lint, build or deployment were run. This was a documentation-only repository correction.
+
+## Repository changes in this audit
+
+- Added canonical D-078/D-079 report and marked the misnumbered path as superseded.
+- Replaced stale README status with a consistent decision table and correct links.
+- Added a canonical status/validation queue at the top of PROJECT_CONTEXT and clearly marked the older RWA context as historical.
+- Replaced the TASKS active header with the bounded D-071/D-075 queue; older task history remains below.
+- Added current-status override to RESEARCH_LOG and retained the D-044 summary as historical.
+- Corrected the final D-078/D-079 status reference in DECISIONS.
+- Appended this audit's results and limits to docs/SESSION-CHECKPOINT.md.
+
+**Final state: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. Current WATCH: D-071 and D-075 only.**
