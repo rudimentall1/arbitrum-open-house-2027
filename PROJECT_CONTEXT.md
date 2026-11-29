@@ -1,36 +1,37 @@
 # PortaMargin project context
 
-## Purpose
-Pre-default portability-readiness and cross-party drill evidence for synthetic scenarios. Not a CCP replacement, custodian, collateral optimizer, marketplace, legal record, or production default-management service.
+## Mission
+Pre-default portfolio portability readiness and cross-party drill evidence for clearing-member and institutional broker teams. The demo uses synthetic information only. Not a CCP, custodian, legal record, collateral optimizer, or substitute for default-management procedures.
 
-## Repository architecture
-- `contracts/PortabilityCase.sol`: lifecycle and participant roles, immutable deployment participant addresses, package commitment/version, approvals and event trail.
-- `src/domain.js`: synthetic case domain, deterministic canonical JSON and Keccak commitment, readiness, approvals and lifecycle rules.
-- `src/chain.js`: ABI, chain state and deterministic package encoding utilities shared by browser integrations.
-- `server/index.js`: lightweight Node HTTP API and static site. Case state is in-memory and intended only for demos.
-- `public/index.html`: single-page dashboard with synthetic and wallet-connected Arbitrum Sepolia modes.
-- `scripts/deploy.js`, `hardhat.config.js`, `test/`: deployment setup and tests.
+## Architecture
+- Solidity `contracts/PortabilityCase.sol`: participant roles, commitment/version, approvals, state transitions, deadline, exceptions and events.
+- `src/domain.js`: synthetic domain, canonical JSON and Keccak package commitment, readiness and lifecycle validation.
+- `src/chain.js`: browser contract ABI, normalization and shared canonical-payload helpers.
+- `server/index.js`: lightweight HTTP API/static serving, process-memory synthetic state; local demo only, unauthenticated and non-durable.
+- `public/index.html`: synthetic/onchain dashboard, injected-wallet transaction flow, Sepolia event history.
+- Hardhat deployment and tests in `hardhat.config.js`, `scripts/`, and `test/`.
 
-## Important behavior and limitations
-- Canonical commitment: keccak256 of UTF-8 JSON with fixed top-level key order `caseId`, `packageVersion`, `evidence`, `collateral`; recursively stable record keys and each record list sorted by ID. Version is the prospective next version.
-- Contract authorizes each role by `msg.sender`; approval carries the live package hash/version. Drill start requires all three approvals. Normal lifecycle actions require timestamp strictly before deadline; SLA evaluation at or after deadline is breach.
-- Participant addresses are fixed at deployment; independent participants need separate wallets and the correct deployment addresses.
-- Synthetic API uses in-memory state and demo actor labels; it is not suitable for untrusted network access or production identity/security.
-- Do not put real client documents, positions, legal opinions, credentials or custody information onchain or in the demo API.
+## Security and commitment rules
+- Never store sensitive case information or private keys onchain/in the demo API. A hash demonstrates byte integrity, not truth or legality.
+- The package JSON has ordered top-level keys `caseId`, `packageVersion`, `evidence`, `collateral`; next package version is committed. Record keys are recursively sorted; record arrays sorted by bytewise ID. Hash is Keccak-256 of UTF-8 serialization.
+- The contract associates the transaction sender with one fixed deployment role. All three distinct registered participants approve the exact current hash/version before drill start. Normal transitions require `block.timestamp < deadline`; breach is evaluated at `>= deadline`.
+- Synthetic actor labels are demonstration conveniences, not authentication. Do not expose the in-memory API publicly.
+
+## Open House São Paulo 2027 alignment
+Team-provided event page identifies the online Buildathon as 8–28 February 2027 and Founder House as a separate phase with dates TBA. Official terms specify an on-time, functional, demonstrable project deployed to Arbitrum Sepolia/One/Orbit; judging includes innovation, technical execution, Arbitrum use, impact and presentation, with novelty bonus. Details, eligibility and submission requirements must be rechecked with organizers. See `docs/OPEN_HOUSE_SAO_PAULO_2027.md`.
 
 ## Dependencies and commands
-Node/npm; Hardhat, ethers, toolbox, Node built-ins. `npm install`; `npm run test:domain`; `npm run compile`; `npm run test:contracts`; `npm run verify:frontend`; `npm run start:api`; `npm run test:all`.
+Node.js 20+, npm, ethers, Hardhat, hardhat-toolbox. Commands: `npm install`; `npm run test:domain`; `npm run compile`; `npm run test:contracts`; `npm run verify:frontend`; `npm run test:all`; `npm run start:api`.
 
-## Configuration and deployment
-Target is Arbitrum Sepolia chain ID 421614 only. `ARBITRUM_SEPOLIA_RPC_URL` and `DEPLOYER_PRIVATE_KEY` are required for deployment. Never deploy to mainnet. Use a newly rotated test-only key in a secret manager; the key shared in prior conversation is considered exposed. The deployment process and complete onchain lifecycle have not been executed in the current agent environment. No verified contract address is recorded.
+## Arbitrum configuration
+Use Arbitrum Sepolia chain ID `421614` only. Deployment variables: `ARBITRUM_SEPOLIA_RPC_URL`, `DEPLOYER_PRIVATE_KEY`, `REPLACEMENT_MEMBER_ADDRESS`, `CLIENT_WALLET_ADDRESS`. Never mainnet or real assets. Previous chat-exposed test key is compromised and must be rotated. No Sepolia deployment/address/transaction has been verified in this work.
 
-## Current state and verification
-Current main baseline observed: `f925b760712cc6a1fbe7fb0c6a4d3cdd951535a5`. In this work, a focused product-hardening branch was created and changes were pushed to it (contract approval/deadline enforcement, canonical domain hash, API alignment, expanded tests and documentation). No checks were executable in the available shell during this session; the hardening branch is not yet merged. Do not describe those branch changes as deployed, verified, or present in main.
+## Current state
+Baseline `main` was `f925b760712cc6a1fbe7fb0c6a4d3cdd951535a5`. Product-hardening work is in PR #3 (`feature/portamargin-product-hardening`), latest inspected head at 12:34 UTC on 29 Nov 2026 was `a4cd6fd35abd5aee4127c6f5ebd63fd21323d712`, with GitHub reporting mergeable. PR contains code, tests and contest preparation, but **no local test execution, CI results, runtime validation or deployment is available**. Do not claim it works until verified.
 
-## Remaining work
-1. Review and integrate the product-hardening branch; ensure it compiles and resolves any issues in updated tests and browser code.
-2. Refactor dashboard to bind approvals to each actual participant wallet, replace timestamp hash, show participant identities and transaction lifecycle.
-3. Add reliable persistence/authentication only if product scope requires a non-demo service; current API must remain clearly demo-only.
-4. Run all npm test/build/API/frontend checks in a capable environment; add CI.
-5. Use rotated credentials and trusted RPC to deploy to Arbitrum Sepolia; execute and independently verify all lifecycle events and transactions.
-6. Update documentation with actual resulting commit, test/deploy results and remaining blockers.
+## Remaining gates
+1. Run npm install/test:all in a capable runtime, fix errors, add/enable CI, and run API smoke tests plus browser interaction checks.
+2. Independently verify that frontend, backend and contract implement exactly the same canonical payload/hash/version with fixtures.
+3. Deploy the reviewed contract to Sepolia using rotated test credentials and three distinct participant wallets; verify deployment, all lifecycle paths and failed calls on-chain.
+4. Record deployment and transaction proofs in docs, polish demo reliability, rehearsal and submission materials before Buildathon.
+5. Keep production persistence/authentication outside the synthetic prototype until security and operational requirements are designed.
