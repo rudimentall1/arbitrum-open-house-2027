@@ -56,6 +56,13 @@ describe("PortabilityCase", function () {
     await ctx.contract.evaluateDeadline();
     expect((await ctx.contract.getCase()).state).to.equal(5n);
   });
+  it("rejects repeated exceptions while already in EXCEPTION", async function () {
+    const ctx = await fixture();
+    await ctx.contract.connect(ctx.defaulting).raiseException(ethers.id("FIRST"));
+    await expect(ctx.contract.connect(ctx.client).raiseException(ethers.id("SECOND")))
+      .to.be.revertedWithCustomError(ctx.contract, "InvalidState");
+    expect((await ctx.contract.getCase()).state).to.equal(4n);
+  });
   it("prevents unauthorized state transitions", async function () {
     const ctx = await fixture();
     await expect(ctx.contract.connect(ctx.outsider).raiseException(ethers.id("X"))).to.be.revertedWithCustomError(ctx.contract, "Unauthorized");
