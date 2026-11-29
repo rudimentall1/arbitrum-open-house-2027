@@ -65,7 +65,7 @@ test("deadline breach blocks the drill", () => {
 });
 
 test("duplicate collateral and evidence are rejected", () => {
-  const portabilityCase = fixture();
+  const portabilityCase = createCase({ id: "case-dup", clientRef: "CLIENT-DUP", defaultingMember: "member:alpha", replacementMember: "member:beta", ccpRef: "ccp:demo", deadlineAt: "2030-01-01T00:00:00.000Z" });
   addEvidence(portabilityCase, { id: "e1", type: "LEGAL_CONTROL", timestamp: "2029-12-01T00:00:00.000Z" });
   assert.throws(() => addEvidence(portabilityCase, { id: "e1", type: "LEGAL_CONTROL", timestamp: "2029-12-01T00:00:00.000Z" }), /Duplicate evidence/);
   addCollateral(portabilityCase, { id: "asset-002", assetClass: "GOVERNMENT_BOND", reference: "CUSIP-DEMO-002", eligible: true });
