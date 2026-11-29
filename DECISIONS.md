@@ -596,7 +596,7 @@ Canonical state after D-081: **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION
 - **Next step:** one compact validation of payer/budget, controlled execution mechanism and Arbitrum necessity. If those fail, close NO-GO. No outreach without explicit permission; no implementation without separate GO.
 - **Evidence:** [Recovered research](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md).
 
-Canonical status: **NO PRODUCT SELECTED · NO IMPLEMENTATION GO. D-071 and D-075 are WATCH-only research hypotheses; D-072 and D-073 are NO-GO; D-074 is a research lead only.**
+Historical status at the time of the recovered D-072–D-075 conversation (superseded by D-081, D-083 and D-087): D-071/D-075 were then WATCH; D-072/D-073 were NO-GO; D-074 was then a research lead. Current canonical state is recorded by the latest D-087 entry: no active WATCH, no product selected, no GO.
 
 
 
