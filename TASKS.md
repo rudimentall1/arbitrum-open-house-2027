@@ -660,7 +660,7 @@ Full synthesis and limitations: [research/D068_D071_LATEST_RESEARCH_SYNTHESIS_20
 ## Latest recovered research — 29 November 2026
 
 - [x] Recover additional prior ChatGPT research threads omitted from the earlier D-068–D-071 synthesis.
-- [x] Record D-072 RainShield: WATCH only after red-team; existing parametric competitors and no proven buyer, legal model, WTP or Arbitrum necessity.
+- [x] Record the recovered D-072 RainShield WATCH as historical; D-080 subsequently closed it NO-GO after source-level competitor, Pix and legal review.
 - [x] Record D-073 reinsurance collateral coordination: NO-GO due to bank/trust/custody/platform coverage and legal/operational limits of Arbitrum.
 - [x] Record D-074 Conditional B2B Stablecoin Treasury: 68/100 research lead only; narrow importer–supplier–logistics verifier–financier conditional-release scenario.
 - [x] Record D-075 Evidence-Bound Trade Settlement: 66/100 WATCH only; contract/eBL/title/inspection/partial-payment/dispute evidence linked to regulated execution.
