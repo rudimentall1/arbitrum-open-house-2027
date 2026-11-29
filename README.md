@@ -1,3 +1,5 @@
+> **Latest status (29 November 2026): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-068 dMRV, D-069 CBAM and D-070 generic energy-flexibility verification are NO-GO as Arbitrum product theses. D-071 AI-agent security / cross-organization commercial accountability is WATCH only. See [latest research synthesis](research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md). This supersedes older dated status summaries below.
+
 # Arbitrum Open House 2027 — Buildathon Lab
 
 Research and product-discovery workspace for Arbitrum Open House São Paulo 2027.
