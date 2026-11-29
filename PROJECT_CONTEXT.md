@@ -1,3 +1,5 @@
+> **Current canonical status (29 November 2026; supersedes earlier dated status below): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-068 dMRV = NO-GO; D-069 CBAM = NO-GO as Arbitrum thesis; D-070 generic energy-flexibility verification/settlement = NO-GO; D-071 AI-agent security / cross-organization commercial accountability = WATCH only. No product has been selected. See [latest synthesis](research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md).
+
 # Project context
 
 ## Purpose
