@@ -1,6 +1,6 @@
 {
   "name": "portamargin",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "description": "Synthetic portability readiness and cross-party drill evidence for Arbitrum Sepolia.",
@@ -11,6 +11,7 @@
     "test:contracts": "hardhat test test/PortabilityCase.js",
     "verify:frontend": "node scripts/verify-frontend.js",
     "test:all": "npm run test:domain && npm run compile && npm run test:contracts && npm run verify:frontend",
+    "check:sepolia": "hardhat run scripts/check-sepolia.js --network arbitrumSepolia",
     "node": "hardhat node",
     "deploy:local": "hardhat run scripts/deploy.js --network localhost",
     "deploy:sepolia": "hardhat run scripts/deploy.js --network arbitrumSepolia",
