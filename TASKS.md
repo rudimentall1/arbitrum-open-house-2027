@@ -1,14 +1,15 @@
 # Current bounded queue — 29 November 2026
 
-**Canonical state: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** Only D-071 and D-075 remain WATCH. No outreach without explicit permission.
+**Canonical state: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-075 is the only remaining WATCH hypothesis. D-071 is closed NO-GO after the A2CN direct-competitor recheck. No outreach without explicit permission.
 
-## D-071 — inter-company agentic commercial accountability (WATCH)
-- [ ] Identify one real transaction between independent organisations in which autonomous agents act on behalf of the parties.
-- [ ] Obtain a redacted example of a disputed authority, scope, execution or completion event; identify who bears the measurable cost.
-- [ ] Identify economic buyer, budget owner, recurrence, current system/workaround and procurement path.
-- [ ] Compare the exact exception against Aembit, Silverfort, Zenity, Token Security, AP2, x402, Visa Agentic Commerce, Mastercard Agent Pay Trust Framework and conventional signed evidence/API systems.
-- [ ] Prove a material shared-state requirement for Arbitrum; otherwise close NO-GO.
-- [ ] No outreach without explicit permission; no implementation without separate GO.
+## D-071 — inter-company agentic commercial accountability (CLOSED — NO-GO)
+- [x] Rechecked primary A2CN repository, protocol, evidence model and Shopware case study.
+- [x] Confirmed direct overlap with cross-company negotiation, mandate context, signed acts, bilateral transaction records, terminal evidence and post-commitment dispute messages.
+- [x] Distinguished technical experiments from production adoption: Shopware tests used simulated buyers and were not production deployments.
+- [x] Recorded residual limits: neutral custody planned; legal interpretation/payment settlement outside protocol; reference implementation Level 1 with documented enforcement gaps.
+- [x] Found no recurring production dispute, quantified buyer loss, named budget owner, pilot willingness or material Arbitrum requirement.
+- [x] Closed generic D-071 product thesis NO-GO. Reopen only on a buyer-backed post-commitment dispute outside A2CN and conventional enterprise systems.
+- [x] Added [D-081 research report](research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md).
 
 ## D-075 — Evidence-Bound Trade Settlement (WATCH)
 - [ ] Select one specific trade corridor, commodity and transaction workflow; name the payer and budget-owning role.
