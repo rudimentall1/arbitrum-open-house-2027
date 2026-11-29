@@ -1,3 +1,11 @@
+## Latest canonical update — D-088 buildathon-first execution reset (29 November 2026)
+
+**The operating mode has changed: prioritize a working Arbitrum Open House submission over further open-ended market research.** The previous workflow spent too long on research and NO-GO decisions without producing an MVP; this did not serve the user's stated goal of competing for prize money. Full PMF proof is not required before building a hackathon prototype.
+
+Next: bounded review of at most three existing directions/assets, choose a provisional winner using Arbitrum-native fit, demo clarity, differentiation and delivery feasibility, then build the vertical slice. Do not restart broad scans or reopen the decision without material new evidence or a real blocker.
+
+No product is selected yet and no implementation is claimed to have started. D-004's prior explicit exclusion of Verigate remains in force unless the user explicitly reverses it. No paid services, outreach, mainnet deployment or real-fund handling without permission. See [D-088](research/D088_BUILDATHON_FIRST_EXECUTION_RESET_2026-11-29.md).
+
 ## Latest canonical update — D-087 (29 November 2026)
 
 **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. No active WATCH hypothesis.** D-087 closes D-074 conditional B2B stablecoin treasury NO-GO. PayKeeper directly markets regulated escrow, third-party verification, conditional release, cross-border stablecoin trade payments, multi-party disbursement and dispute holds; Tempest markets conditional trade finance with eBL/inspection/ERP integrations; Taysiro markets signed PO conditions and delivery-triggered payment while explicitly stating no blockchain is required. Circle and Fireblocks cover generic treasury controls and approvals. No named buyer, recurring cost, budget owner, WTP, pilot, accountable verifier or material Arbitrum requirement was found. Vendor feature and compliance statements were not independently verified. See [D-087](research/D087_D074_CONDITIONAL_B2B_STABLECOIN_TREASURY_NO_GO_2026-11-29.md).
