@@ -1,37 +1,34 @@
 # PortaMargin project context
 
 ## Mission
-Pre-default portfolio portability readiness and cross-party drill evidence for clearing-member and institutional broker teams. The demo uses synthetic information only. Not a CCP, custodian, legal record, collateral optimizer, or substitute for default-management procedures.
+Pre-default client portfolio portability readiness and cross-party drill evidence. Synthetic demonstration only. Not a CCP, custodian, legal or regulated workflow replacement, or claim that portfolio transfer actually happens.
 
 ## Architecture
-- Solidity `contracts/PortabilityCase.sol`: participant roles, commitment/version, approvals, state transitions, deadline, exceptions and events.
-- `src/domain.js`: synthetic domain, canonical JSON and Keccak package commitment, readiness and lifecycle validation.
-- `src/chain.js`: browser contract ABI, normalization and shared canonical-payload helpers.
-- `server/index.js`: lightweight HTTP API/static serving, process-memory synthetic state; local demo only, unauthenticated and non-durable.
-- `public/index.html`: synthetic/onchain dashboard, injected-wallet transaction flow, Sepolia event history.
-- Hardhat deployment and tests in `hardhat.config.js`, `scripts/`, and `test/`.
+- `contracts/PortabilityCase.sol`: Ethereum-compatible Arbitrum lifecycle, three fixed participant identities, hash/version-bound approvals, deadlines, transition invariants, exceptions and events.
+- `src/domain.js`: synthetic demo domain plus canonical JSON/Keccak package commitment.
+- `src/chain.js`: ABI and canonical package helpers shared with wallet flow.
+- `server/index.js`: loopback-bound HTTP/static demo with ephemeral process-memory state. No persistence or real authentication.
+- `public/index.html`: synthetic/onchain dashboard; onchain work requires injected participant wallet on Arbitrum Sepolia.
+- `scripts/`, `test/`, `hardhat.config.js`: deployment and local tests.
 
-## Security and commitment rules
-- Never store sensitive case information or private keys onchain/in the demo API. A hash demonstrates byte integrity, not truth or legality.
-- The package JSON has ordered top-level keys `caseId`, `packageVersion`, `evidence`, `collateral`; next package version is committed. Record keys are recursively sorted; record arrays sorted by bytewise ID. Hash is Keccak-256 of UTF-8 serialization.
-- The contract associates the transaction sender with one fixed deployment role. All three distinct registered participants approve the exact current hash/version before drill start. Normal transitions require `block.timestamp < deadline`; breach is evaluated at `>= deadline`.
-- Synthetic actor labels are demonstration conveniences, not authentication. Do not expose the in-memory API publicly.
+## Invariants
+Canonical JSON top keys: `caseId`, `packageVersion`, `evidence`, `collateral`; version means next contract version. Object keys stable-sort recursively, record arrays sort by bytewise ID. Hash: Keccak-256 of UTF-8 JSON. Frontend checks bytes/hash against API preview before submitting. Contract caller must match a registered role. All roles approve current package hash+version before drill start. Operational calls require time `< deadline`, SLA evaluation at `>= deadline`. Hash proves integrity of bytes, not the truth/completeness/legality of offchain documents.
 
-## Open House São Paulo 2027 alignment
-Team-provided event page identifies the online Buildathon as 8–28 February 2027 and Founder House as a separate phase with dates TBA. Official terms specify an on-time, functional, demonstrable project deployed to Arbitrum Sepolia/One/Orbit; judging includes innovation, technical execution, Arbitrum use, impact and presentation, with novelty bonus. Details, eligibility and submission requirements must be rechecked with organizers. See `docs/OPEN_HOUSE_SAO_PAULO_2027.md`.
+## Open House São Paulo 2027
+Buildathon: online Feb 8–28, 2027; submitted project must be functional/demonstrable and deployed on allowed Arbitrum network under official terms. Existing code must be meaningfully improved during event; work done now is preparation, not the Buildathon contribution. Judging includes innovation, technical implementation, Arbitrum use, impact, presentation, novelty. See `docs/OPEN_HOUSE_SAO_PAULO_2027.md`; recheck live submission instructions.
 
-## Dependencies and commands
-Node.js 20+, npm, ethers, Hardhat, hardhat-toolbox. Commands: `npm install`; `npm run test:domain`; `npm run compile`; `npm run test:contracts`; `npm run verify:frontend`; `npm run test:all`; `npm run start:api`.
+## Commands / tools
+Node 20+, npm, ethers, Hardhat/toolbox. `npm install`; `npm run test:domain`; `npm run compile`; `npm run test:contracts`; `npm run verify:frontend`; `npm run test:all`; `npm run check:sepolia`; `npm run start:api`.
 
-## Arbitrum configuration
-Use Arbitrum Sepolia chain ID `421614` only. Deployment variables: `ARBITRUM_SEPOLIA_RPC_URL`, `DEPLOYER_PRIVATE_KEY`, `REPLACEMENT_MEMBER_ADDRESS`, `CLIENT_WALLET_ADDRESS`. Never mainnet or real assets. Previous chat-exposed test key is compromised and must be rotated. No Sepolia deployment/address/transaction has been verified in this work.
+## Sepolia deployment
+Chain 421614 only, no mainnet/assets. Env: `ARBITRUM_SEPOLIA_RPC_URL`, `DEPLOYER_PRIVATE_KEY`, `REPLACEMENT_MEMBER_ADDRESS`, `CLIENT_WALLET_ADDRESS`. Use fresh, test-only keys via secret management. The two other participant secrets are not included; never assume participant addresses imply keys are accessible. Previously pasted keys are compromised; rotate before use. Official Arbitrum Sepolia chain info: https://docs.arbitrum.io/for-devs/dev-tools-and-resources/chain-info. No RPC preflight, deployment, or lifecycle transaction has been executed in this session.
 
-## Current state
-Baseline `main` was `f925b760712cc6a1fbe7fb0c6a4d3cdd951535a5`. Product-hardening work is in PR #3 (`feature/portamargin-product-hardening`), latest inspected head at 12:34 UTC on 29 Nov 2026 was `a4cd6fd35abd5aee4127c6f5ebd63fd21323d712`, with GitHub reporting mergeable. PR contains code, tests and contest preparation, but **no local test execution, CI results, runtime validation or deployment is available**. Do not claim it works until verified.
+## State checkpoint
+Working repository branch: `feature/portamargin-product-hardening`; PR #3 open and not merged to main. Latest known main baseline `f925b760712cc6a1fbe7fb0c6a4d3cdd951535a`. Code/docs/tests have been changed through GitHub writes, but no local install/test/compile, browser or API run occurred. Do not treat as checked, production-quality or deployed.
 
-## Remaining gates
-1. Run npm install/test:all in a capable runtime, fix errors, add/enable CI, and run API smoke tests plus browser interaction checks.
-2. Independently verify that frontend, backend and contract implement exactly the same canonical payload/hash/version with fixtures.
-3. Deploy the reviewed contract to Sepolia using rotated test credentials and three distinct participant wallets; verify deployment, all lifecycle paths and failed calls on-chain.
-4. Record deployment and transaction proofs in docs, polish demo reliability, rehearsal and submission materials before Buildathon.
-5. Keep production persistence/authentication outside the synthetic prototype until security and operational requirements are designed.
+## Next steps
+1. Run aggregate tests and API smoke in Node 20 runtime; fix syntax/runtime regressions.
+2. Validate canonical golden vectors across API/UI/domain and actual contract.
+3. Deploy final code on Sepolia with rotated deployer key and separate participant wallets; verify all state/events and denial paths.
+4. Capture proof and record actual artifact hashes, txs, deployment address.
+5. Rehearse short judge-facing demo and make meaningful additional work during official Buildathon period.
