@@ -674,3 +674,14 @@ Full report: [D-080](research/D080_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAI
 - **D-070 correction:** generic energy-flexibility verification/reconciliation/settlement remains NO-GO per the incumbent recheck; do not carry forward a conversational WATCH label without new primary buyer evidence.
 - **Evidence boundary:** conversation-recovered desk research only. Direct URLs and source excerpts for this follow-up were not preserved; independently verify before external use. No outreach, interviews, paid pilots or WTP confirmations.
 - Full report: [research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md](research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
+
+
+## Primary-source competitor recheck — D-071/D-075 (29 November 2026)
+
+A focused primary-source pass materially strengthened the competitor evidence for both remaining WATCH hypotheses.
+
+- **D-071:** Google's AP2 v0.2 defines signed Checkout/Payment Mandates and receipts usable in disputes; Visa Intelligent Commerce documents agent validation, consumer-approved purchase instructions, tokenized credentials and production onboarding controls; Mastercard's Agent Pay Trust Framework explicitly covers identity, intent, controls, trusted execution, intelligence and dispute-related trust. Generic agent authorization/payment/trust is therefore not a defensible product category. Only a distinct inter-company contractual accountability exception remains WATCH.
+- **D-075:** STANDAGE/Digitrad Payments publicly describes a per-trade vault where importer funds, exporter lodges eBL, shipment/inspection conditions are checked, and payment/documents are released together; licensed partners handle conversion/custody. The company says Digitrad Payments is being built with a Japanese bank. Its 500+ client companies / 7,060 registered buyers figures are explicitly attributed to Boueki Cloud, not Digitrad Payments. Caravel's indexed public description is a close documentary-escrow/title-payment-swap signal, but its live site returned a private-preview/access-code page; deployment is unverified. Trustless Work documents role-based milestone escrow, evidence, partial release and dispute resolution. CargoX documents blockchain-backed transfer of eBL and other title documents. BVNK documents API stablecoin payouts and conversion.
+- **D-075 status remains WATCH, but the generic product shape is no longer considered differentiated.** A named underserved corridor, payer/budget owner, recurring redacted exception, accountable verifier, regulated execution route and material Arbitrum advantage are required; otherwise close NO-GO.
+
+Full source URLs, evidence distinctions and limitations: [research/D071_D075_PRIMARY_SOURCE_COMPETITOR_RECHECK_2026-11-29.md](research/D071_D075_PRIMARY_SOURCE_COMPETITOR_RECHECK_2026-11-29.md). No buyer interviews, outreach or paid pilots are claimed.
