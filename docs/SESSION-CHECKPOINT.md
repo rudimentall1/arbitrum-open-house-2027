@@ -1230,3 +1230,29 @@ Continue bounded validation of existing WATCH hypotheses rather than reopening g
 - Multi-beneficiary split settlement of an insurer-approved payment remains exploratory only, not WATCH. No buyer, quantified cost, residual incumbent gap, paid pilot, legal custody/capital model or material Arbitrum need established.
 - D-072 WATCH is superseded and closed NO-GO by D-080. D-071 and D-075 remain WATCH; no product selected and no implementation GO.
 - Report: [D-080](../research/D080_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md). No outreach, code or infrastructure changes; no tests/build/lint run.
+
+
+## Research repository audit and corrective pass — 29 November 2026
+
+### Completed
+- Audited current main-branch research status, decision ledger, README, PROJECT_CONTEXT, TASKS, RESEARCH_LOG and checkpoint.
+- Found and corrected the D-078/D-079 report filename mismatch. Added canonical `research/D078_D079_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md`; retained the old D076_D077 path as an explicit superseded-filename pointer.
+- Corrected README's stale RWA-first status and stale D-072 WATCH / D-076/D-077 references.
+- Added a current canonical status and bounded D-071/D-075 validation queue to PROJECT_CONTEXT and TASKS.
+- Added an explicit current-status override to RESEARCH_LOG; retained the 27 November D-044 executive summary as historical.
+- Corrected the final D-078/D-079 status reference in DECISIONS.
+- Added `docs/RESEARCH_AUDIT_2026-11-29.md` with findings, evidence grading, limitations and remaining work.
+
+### Audit conclusions
+- Current WATCH: D-071 and D-075 only.
+- D-072 RainShield is closed NO-GO by D-080; its multi-beneficiary split-settlement variant is exploratory only, not WATCH.
+- D-073, D-078 and D-079 are NO-GO; D-074 is a research lead only; D-068–D-070 are NO-GO.
+- D-076/D-077 are unassigned; do not reuse them for D-078/D-079.
+- D-071/D-075 source material and score calculations remain incomplete. The recovered conversation report is not a substitute for missing original citations or buyer evidence.
+- No source-level exhaustive audit of D-001–D-067 was performed in this pass. Earlier reports retain their original evidence limitations.
+
+### Checks and limits
+- Documentation-only changes. No application code, dependencies, tests, build, CI, deployment or infrastructure changed.
+- No test/lint/build was run or claimed.
+- GitHub file reads and updates are remote main operations; local checkout/status was not available.
+- Every edited file must be re-fetched and cross-checked before claiming the audit corrections are complete.
