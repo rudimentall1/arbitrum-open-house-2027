@@ -599,6 +599,12 @@ Canonical state after D-068–D-071: **NO PRODUCT SELECTED · NO GO · NO IMPLEM
 Canonical status: **NO PRODUCT SELECTED · NO IMPLEMENTATION GO. D-071 and D-075 are WATCH-only research hypotheses; D-072 and D-073 are NO-GO; D-074 is a research lead only.**
 
 
+
+### Primary-source competitor recheck — 29 November 2026
+
+Official materials now confirm substantial overlap with the broad product shape: STANDAGE/Digitrad Payments describes conditional release of payment against eBL/title and shipment/inspection conditions (its page says the payment product is being built with a Japanese bank); Trustless Work documents role-based milestone escrow, evidence, tranche release and disputes; CargoX documents blockchain-backed transfer of eBL and other title documents; BVNK provides API-based stablecoin payment and conversion infrastructure. Caravel's search-indexed page describes documentary escrow and atomic title/payment swap, but its live site is private preview, so availability/deployment is unverified. STANDAGE's 500+ clients and 7,060 buyers are Boueki Cloud figures, not Digitrad Payments traction.
+
+This does not prove all trade corridors are served, but it invalidates a generic evidence-bound trade-settlement positioning. **D-075 remains WATCH only pending one specific underserved corridor and recurring buyer exception.** If the buyer, repeat cases, accountable verifier, lawful regulated execution or material Arbitrum requirement cannot be established, close NO-GO. See [D-071/D-075 primary-source recheck](research/D071_D075_PRIMARY_SOURCE_COMPETITOR_RECHECK_2026-11-29.md).
 ## D-080 — RainShield red-team follow-up (29 November 2026)
 
 - **Status:** NO-GO; closes the earlier D-072 WATCH.
