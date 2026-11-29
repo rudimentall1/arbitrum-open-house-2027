@@ -1,7 +1,17 @@
-> **Canonical status (29 November 2026): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-068 dMRV, D-069 CBAM, D-070 generic energy-flexibility verification, D-076/D-077 RainShield, D-078 EV charging roaming/clearing and D-079 generic decentralized GPU marketplace are NO-GO. D-071 agentic accountability and D-075 Evidence-Bound Trade Settlement remain WATCH-only; D-073 reinsurance collateral is NO-GO; D-074 conditional B2B stablecoin treasury is a research lead only. No product selected, no outreach or implementation authorized. See the latest research reports below.
+> **Canonical status (29 November 2026; latest buyer-first update): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-075 Evidence-Bound Trade Settlement = NO-GO; D-081 audited-baseline drift monitoring = WATCH, one bounded kill test only; D-082 financial-integrity monitoring and D-083 Stylus cache operations are not advanced. D-071 remains a separate historical WATCH, parked for the current workstream. See [D-081–D-083 report](research/D081_D083_ARBITRUM_BUYER_FIRST_DISCOVERY_2026-11-29.md).
 
 
 # Project context
+
+## Latest buyer-first discovery overlay — D-075 and D-081–D-083 (29 November 2026)
+
+- **D-075 Evidence-Bound Trade Settlement:** final NO-GO. The selected document-gated maritime escrow scenario has close competitors and no validated payer/budget, paid volume, regulated execution path, legal jurisdiction or Arbitrum-specific advantage.
+- **D-081 Audited Baseline Integrity Monitor:** WATCH only. It is the sole active validation focus from the latest three-candidate screen. Test the narrow capability of comparing an approved/audited source-build and critical configuration baseline with live proxy implementation, bytecode and privileged/oracle/token configuration changes.
+- **D-082 Protocol financial-integrity/treasury-risk monitoring:** not advanced; crowded analytics/advisory alternatives and no differentiated buyer workflow or Arbitrum requirement.
+- **D-083 Stylus contract operations/cache automation:** not advanced; Stylus-specific technical fit exists, but an open-source/grant-funded baseline tool and uncertain market/WTP undermine a hosted-service thesis.
+- **No product selected, no GO and no implementation authorized.** D-081 is not a product selection; it receives one bounded commercial/competitive kill test only. Do not resume broad market scanning or contact organisations without permission.
+- D-071 remains a separately recorded historical WATCH; it is parked while D-081 is the active focus for this discovery thread.
+
 
 ## Latest discovery update — 29 November 2026
 
@@ -27,17 +37,9 @@ Read [D-034](DECISIONS.md), [the final repository review](docs/FINAL_PROJECT_REV
 
 ## Active next step
 
-Continue **parallel RWA product discovery**, not sequential waiting and not another unbounded generic scan. D-033 collateral realisability remains problem validation; D-038 CVM DLT pilot evidence operations remains exploratory; D-039 SBCE carbon-asset/MRV infrastructure is NO-GO for Arbitrum at this stage; D-040 precatório transfer-eligibility/token-allocation control is exploratory only, not selected or WATCH. D-041 duplicata escritural operational-gap screen is NO-GO as an Arbitrum thesis due to direct incumbent coverage and no material chain role. D-042 Brazil CPR collateral screen is NO-GO: B3/BBM and authorised registrars already cover uniqueness, collateral splitting and lifecycle/API workflows. D-043 Brazil CDA/WA and warehouse inventory collateral is NO-GO as a standalone Arbitrum thesis: B3/authorised depositaries, Conab/SICARM and specialist providers cover the obvious registry, warehouse-identification and monitoring shapes. D-044 closed D-029 after finding direct competitors and no validated differentiated buyer gap; there is currently no WATCH. None of these closures blocks discovery of a different, concrete RWA workflow.
+Only the bounded D-081 kill test is active. Reuse existing research and answer six questions: (1) exact Hexens Glider overlap; (2) exact OpenZeppelin Defender/Tenderly overlap; (3) reproducible audited-baseline provenance and live-state comparison; (4) one recurring buyer-valued task/incident; (5) budget owner and plausible recurring paid pilot; (6) whether Arbitrum offers a real technical advantage or only ecosystem distribution. No broad market research, no new candidate generation, no outreach, no implementation. Kill the hypothesis if incumbents cover the workflow or there is no differentiated buyer budget.
 
-D-045 compared the remaining tracks: D-040 precatório transfer-eligibility/token-allocation control ranks first as the next discovery lead (2.7/5), followed by D-033 collateral realisability (2.4/5) and D-038 CVM evidence operations (2.2/5). These are qualitative scores, not market measurements; no track meets product-selection threshold. For D-040, test only the operator-side reconciliation exception between official legal/registry state and internal fund-unit/token allocation. Preks and Adianta Jus are access leads, not validated buyers; previous emails have no recorded replies. Prioritise hypotheses with a named economic buyer, recurring operational pain, visible alternatives, credible budget/procurement path, a bounded MVP and a material Arbitrum advantage. Do not wait indefinitely for replies, but do not select a product where evidence is insufficient. Treat outreach and public regulatory evidence as leads, not customer validation. Continue tracking the four Eurex/CME mailboxes and four CVM pilot contacts in parallel. No product is selected; no implementation is authorised without explicit GO.
-
-Read [D-035 report](research/RWA_COLLATERAL_REALISABILITY_BUYER_CHECK_2026-11-27.md), [D-037 report](research/RWA_CCP_DEFAULT_OPERATIONS_FOLLOWUP_2026-11-27.md), [D-038 report](research/CVM_DLT_PILOT_EVIDENCE_OPERATIONS_2026-11-27.md), and [D-039 report](research/BRAZIL_SBCE_CARBON_INFRASTRUCTURE_SCREEN_2026-11-27.md), plus [D-040 report](research/PRECATORIOS_TRANSFER_COMPLIANCE_AND_TOKENIZATION_2026-11-27.md) and [D-041 report](research/BRAZIL_DUPLICATA_ESCRITURAL_OPERATIONAL_GAP_SCREEN_2026-11-27.md), plus [D-042 report](research/BRAZIL_CPR_AGRICULTURAL_COLLATERAL_SCREEN_2026-11-27.md).
-
-
-
-### D-040 regulatory implementation update — 27 November 2026
-
-The latest official-source recheck confirms that Resolução CNJ 705/2026 Art. 35 mandates a Central Nacional module linked to SisPreq, while Art. 65 delays exclusive Central National registration/homologation until a future joint CNJ/BCB activation date after deployment (or a compatible transitional solution) and authorisation of at least one registry entity. CNJ has cooperation agreements with CNB/CF, B3, CERC and Núclea to develop SisPreq. The official infrastructure is being built, but the reviewed sources do not establish that the Central National API/exclusive workflow is live. This may create temporary transition work, not proven recurring product whitespace. Preks has not replied; Adianta Jus supplied only an automated receipt under protocol 44. D-040 remains the leading discovery lead only, not candidate/WATCH/GO. Monitor technical standards and activation; require a buyer-backed recurring exception beyond the official system.
+D-075 is NO-GO. D-082 and D-083 are not advanced. D-071 remains a separate WATCH but is parked for this workstream. No product is selected.
 
 ## Product selection vs implementation GO
 
