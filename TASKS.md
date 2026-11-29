@@ -1,3 +1,14 @@
+## Latest follow-up — D-076/D-077 and D-071 refinement (29 November 2026)
+
+- [x] Screen EV charging roaming/clearing: Hubject, Gireve, e-clearing.net, GreenFlux and Virta already cover material parts of roaming, session exchange, reconciliation and settlement. **D-076 NO-GO** for a generic Arbitrum layer.
+- [x] Screen decentralized GPU/compute marketplaces: Akash, VirtEngine, Gensyn and ARL Protocol already cover overlapping marketplace, escrow and verification concepts. **D-077 NO-GO** for another generic marketplace or escrow wrapper.
+- [x] Reconcile agentic-commerce follow-up with D-071: AP2, Visa Agentic Commerce and Mastercard Agent Pay Trust Framework cover substantial generic authorization/payment/trust ground. D-071 remains WATCH only for the unproven inter-company commercial accountability exception.
+- [x] Correct energy-flexibility status: D-070 remains NO-GO. Do not revive it as WATCH based on a later conversational summary absent new buyer evidence.
+- [ ] Recover and independently verify direct primary-source URLs and dated evidence for D-076/D-077 before using competitor claims in an application or pitch.
+- [ ] Continue bounded buyer-side validation of existing WATCH hypotheses only; no new generic sector scan, outreach, implementation or MVP without explicit authorization.
+
+Full report: [research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md](research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
+
 # Tasks
 
 ## D-046 — Brazil LRS catastrophe trigger and settlement infrastructure (28 November 2026)
