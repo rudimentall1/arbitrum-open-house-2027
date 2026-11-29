@@ -4,7 +4,7 @@
 
 **Repository status: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.**
 
-Current WATCH hypotheses are D-071 (inter-company agentic commercial accountability) and D-075 (Evidence-Bound Trade Settlement). WATCH means a bounded research question, not a selected product, validated market or permission to build.
+Current WATCH hypothesis is D-075 (Evidence-Bound Trade Settlement) only. D-071 (inter-company agentic commercial accountability) was closed NO-GO by D-081 after a direct A2CN competitor recheck. WATCH means a bounded research question, not a selected product, validated market or permission to build.
 
 This audit reviewed the current remote `main` versions of README.md, PROJECT_CONTEXT.md, TASKS.md, DECISIONS.md, RESEARCH_LOG.md, docs/SESSION-CHECKPOINT.md, and the latest research reports D-068–D-080. It is a repository consistency and evidence-quality audit, not a fresh source-by-source re-audit of every historical decision.
 
@@ -15,7 +15,7 @@ This audit reviewed the current remote `main` versions of README.md, PROJECT_CON
 | D-068 | Digital MRV | NO-GO | Medium-low: competitor/workflow summary exists; source set needs recovery |
 | D-069 | CBAM compliance | NO-GO | Medium-low: bounded scan; not exhaustive |
 | D-070 | Energy-flexibility verification/settlement | NO-GO | Medium-low: incumbent summary; no buyer interviews |
-| D-071 | Inter-company agentic commercial accountability | WATCH | Low: original survey/standard citations and buyer evidence missing |
+| D-071 | Inter-company agentic commercial accountability | NO-GO by D-081 | Medium for competitor overlap; low for buyer demand/adoption |
 | D-072 | RainShield / parametric climate payout rail | NO-GO, closed by D-080 | Medium: red-team report contains primary source URLs and specific legal/market checks |
 | D-073 | Reinsurance collateral coordination | NO-GO | Low: conversation-recovered competitor list; primary URLs absent |
 | D-074 | Conditional B2B stablecoin treasury | Research lead only | Low: recovered scenario and score; score method and sources absent |
@@ -50,7 +50,7 @@ This audit reviewed the current remote `main` versions of README.md, PROJECT_CON
 
 **D-068–D-070 are desk-research conclusions with incomplete source traceability in the current synthesis.** Their competitor coverage and workflow claims should not be used in a pitch until the underlying primary URLs, access dates and claim-to-source mapping are restored.
 
-**D-071 is not yet a decision-quality commercial opportunity.** The report identifies adjacent agent identity/security and payment-authority products, but the cited incident statistics, survey methodology and standards work are not fully recoverable from the current source record. No named buyer, paid workflow, budget or Arbitrum necessity has been established.
+**D-071 is closed NO-GO by D-081.** A2CN is a direct competitor covering B2B agent negotiation, mandate context, signed acts, transaction/evidence records and post-commitment dispute messages. Its Shopware tests are explicitly non-production. The residual custody/legal-dispute gap has no buyer, quantified loss, pilot willingness or Arbitrum necessity. See [D-081](../research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md).
 
 **D-073 is a low-confidence NO-GO desk-research result.** A list of banks, trustees, custodians and platforms is not a feature-by-feature competitor audit. The original source URLs and exact product capabilities are absent from the recovered record.
 
@@ -124,3 +124,8 @@ No organisations are to be contacted until the user explicitly authorizes outrea
 - Appended this audit's results and limits to docs/SESSION-CHECKPOINT.md.
 
 **Final state: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. Current WATCH: D-071 and D-075 only.**
+
+
+## D-081 update — 29 November 2026
+
+The bounded A2CN recheck closed D-071 NO-GO. The generic D-071 product shape directly overlaps A2CN's published negotiation, mandate, signed transaction/evidence and post-commitment dispute lifecycle. A2CN's Shopware evidence is development-environment testing, not production adoption. The residual independent-custody/legal-dispute gap is not a validated product opportunity: no recurring production case, buyer, budget, quantified loss, pilot willingness or material Arbitrum need was established. D-075 remains the only WATCH hypothesis. Full source mapping: [D-081 report](../research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md).
