@@ -1,3 +1,15 @@
+## Canonical product decision — D-089 PortaMargin (29 November 2026)
+
+**Selected sole hackathon build candidate: PortaMargin — Default-Day Client Portability Network. Hackathon MVP: GO. Commercial status: WATCH. Production deployment: NOT AUTHORIZED. Coding is not yet authorized; next step is focused MVP architecture and demo specification.**
+
+PortaMargin is a pre-default client-portability readiness and cross-party drill-evidence layer for CCP clearing members. Initial user hypothesis: collateral/default-management operations teams at clearing members or institutional brokers. It prepares a versioned portability package, checks evidence/collateral readiness, collects role-gated participant approvals, runs a simulated default-window drill, records exceptions/deadlines, and exports an evidence package.
+
+Keep sensitive client positions, detailed collateral schedules, legal documents and custodian records offchain. On Arbitrum, anchor package hashes/versions, participant roles/approvals, timestamps, deadlines, state transitions and exception/evidence events. Arbitrum is a shared state/evidence coordination layer, not a legal authority or CCP replacement.
+
+Position narrowly: **pre-default portability readiness and independent cross-party drill evidence**. Do not claim collateral optimization, CCP connectivity, custody, tokenized collateral marketplace or replacement of CME/Eurex/ICE/BNY.
+
+The proposal's buyer gap, commercial whitespace, legal effect and WTP are unvalidated. User-provided CME/Eurex SLA claims and Open House rules need primary-source re-verification before pitch/submission. No outreach without permission. See [D-089](research/D089_PORTAMARGIN_HACKATHON_BUILD_CANDIDATE_2026-11-29.md).
+
 ## Latest canonical update — D-088 buildathon-first execution reset (29 November 2026)
 
 **The operating mode has changed: prioritize a working Arbitrum Open House submission over further open-ended market research.** The previous workflow spent too long on research and NO-GO decisions without producing an MVP; this did not serve the user's stated goal of competing for prize money. Full PMF proof is not required before building a hackathon prototype.
