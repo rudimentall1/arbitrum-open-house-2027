@@ -23,9 +23,21 @@
 - [x] [D-082 corridor screen](research/D082_BRAZIL_CHINA_SOYBEAN_TRADE_CORRIDOR_PRELIMINARY_SCREEN_2026-11-29.md).
 - [x] [D-083 kill-test and closure report](research/D083_BRAZIL_CHINA_SOYBEAN_CORRIDOR_KILL_TEST_AND_D075_NO_GO_2026-11-29.md).
 
-## Next work
+## D-084 — Orbit upgrade readiness / cross-operator compatibility (EXPLORATORY ONLY)
 
-No product hypothesis is currently active. Start the next discovery cycle only from a new, specific operational problem supported by primary evidence. Keep it bounded: identify the affected operator, recurring failure, measurable consequence, existing workaround/incumbents and a plausible Arbitrum-specific reason before promoting a WATCH. Do not revive closed hypotheses or restart an unbounded sector scan. No outreach or implementation without explicit authorization.
+- [x] Screen current Nitro/Orbit GitHub issues for operator-side failures and release compatibility incidents.
+- [x] Verify the July 2026 Robinhood testnet version-divergence incident and maintainer-confirmed resolution.
+- [x] Review operator reports on Orbit archive-node crashes, RPC range limits and tracing correctness.
+- [x] Recheck official Arbitrum upgrade runbook, monitoring scripts, node metrics, chain verification status and RaaS provider list.
+- [x] Record that official tooling and RaaS providers already cover substantial monitoring/deployment scope.
+- [x] Create [D-084 exploratory report](research/D084_ORBIT_UPGRADE_READINESS_AND_CROSS_OPERATOR_COMPATIBILITY_2026-11-29.md).
+- [ ] Identify one named Orbit chain owner with multiple independent node/validator operators or providers during upgrades.
+- [ ] Establish a recurring compatibility/upgrade failure or costly near miss and quantify operational impact.
+- [ ] Identify the budget owner and determine whether RaaS providers already deliver equivalent readiness verification.
+- [ ] Test whether independent signed readiness attestations are useful and whether an on-chain quorum gate is materially better than a conventional workflow.
+- [ ] If no named buyer, recurring cost and differentiated gap are found, close D-084 NO-GO.
+
+D-084 is not WATCH, not selected and not GO. No outreach or implementation without explicit authorization.
 
 ## Other latest decisions
 - [x] D-072 generic RainShield closed NO-GO by D-080; split-beneficiary payout remains exploratory only.
