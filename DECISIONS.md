@@ -596,3 +596,14 @@ Canonical state after D-068–D-071: **NO PRODUCT SELECTED · NO GO · NO IMPLEM
 - **Evidence:** [Recovered research](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md).
 
 Canonical status: **NO PRODUCT SELECTED · NO IMPLEMENTATION GO. D-071, D-072 and D-075 are WATCH-only research hypotheses; D-073 is NO-GO; D-074 is a research lead only.**
+
+
+## D-072 — Brazil parametric climate-protection rail / RainShield (29 November 2026)
+
+- **Status:** NO-GO as the selected Open House product; no implementation authorized.
+- **Decision:** Do not select or build a generic Arbitrum parametric climate-insurance / oracle-triggered payout rail. The category is real, but index-triggered payouts are inherent to parametric insurance and already offered by blockchain-native providers including Etherisc; Arbol advertises automated agricultural payouts based on third-party weather data. FGV's 2025 PSR figures (158 policies, 11,953 hectares, R$41.8m insured) show an incipient market, not demand for a separate settlement layer.
+- **Key counter-evidence:** FGV identifies basis risk, data quality/coverage, contractual governance and farmer understanding as adoption barriers that a settlement contract does not solve. Pix already provides instant 24/7 BRL settlement, so USDC transfer speed alone is not a defensible Brazilian value proposition. Law 15.040/2024 reserves insurance contracting to authorised entities and claims regulation/liquidation and coverage/amount decisions to the insurer (Arts. 2, 75–76); smart contracts must not be presented as replacing those decisions.
+- **Residual lead (not WATCH):** multi-beneficiary split settlement of an insurer-approved agricultural payout among farmer, lender and/or input supplier. No evidence yet that this occurs at material volume, creates measurable recurring cost, is unsupported by existing claims/ERP/bank/Pix systems, or requires Arbitrum.
+- **Reopen only with:** named budget owner; two independent buyer/operator confirmations; redacted real payment examples; measured frequency and cost; proven gap beyond existing systems; explicit pilot willingness; legal/capital/custody review; and a material shared-state/execution requirement.
+- **Evidence:** [D-072 kill-test](research/D072_BRAZIL_PARAMETRIC_CLIMATE_PROTECTION_RAIL_KILL_TEST_2026-11-29.md). Primary sources include FGV Agro (https://agro.fgv.br/noticia/seguro-parametrico-potencial-e-desafios-no-brasil), Etherisc (https://www.etherisc.com/; https://www.etherisc.com/about/), Arbol (https://www.arbol.io/solutions/agriculture), Banco Central Pix (https://www.bcb.gov.br/estabilidadefinanceira/pix-cobranca), and Brazil Law 15.040/2024 (https://planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l15040.htm).
+- **Canonical state:** NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. D-071 remains the only WATCH. No organisations contacted.
