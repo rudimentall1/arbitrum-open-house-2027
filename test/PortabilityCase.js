@@ -35,6 +35,7 @@ describe("PortabilityCase", function () {
     expect(await ctx.contract.approvals(0)).to.equal(false);
     expect(await ctx.contract.approvals(1)).to.equal(false);
     expect(await ctx.contract.approvals(2)).to.equal(false);
+    await ctx.contract.connect(ctx.defaulting).raiseException(ethers.id("RESET_AGAIN"));
     await expect(ctx.contract.connect(ctx.defaulting).commitPackage(first)).to.be.revertedWithCustomError(ctx.contract, "DuplicateCommitment");
   });
   it("rejects unknown users, stale approval tuples and terminal transitions", async function () {
