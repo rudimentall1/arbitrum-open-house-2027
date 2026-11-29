@@ -16,7 +16,7 @@ There is credible operational evidence:
 - In October 2026, another Robinhood Chain operator reported prestate tracing missing Stylus and ArbOS storage writes.
 - A long-open deployment-script issue describes the lack of resumable checkpoints after partial rollup deployment.
 
-However, this does **not** yet prove a standalone product opportunity. Arbitrum already publishes an upgrade runbook, monitoring scripts, a chain verification script (currently WIP), and a list of RaaS providers that manage production chain infrastructure. The residual gap may be handled internally by those providers. No named buyer, recurring purchase decision, budget or pilot willingness was found.
+However, this does **not** yet prove a standalone product opportunity. Arbitrum already publishes an upgrade runbook, monitoring scripts, a chain verification script (currently WIP), and a list of RaaS providers that manage production chain infrastructure. The residual gap may be handled internally by those providers. Gelato explicitly markets automated upgrades and 24/7 monitoring/management for rollups, narrowing any generic operations gap further. No named buyer, recurring purchase decision, budget or pilot willingness was found.
 
 **Decision:** keep D-084 as an exploratory lead only. Do not mark WATCH or build. The only differentiating hypothesis worth testing is a neutral, machine-verifiable readiness attestation across independently operated nodes/providers before a chain owner schedules an irreversible upgrade.
 
@@ -77,6 +77,7 @@ Arbitrum's current documentation already covers much of the apparent workflow:
 - **Nitro node monitoring:** Prometheus metrics, RSS, feed backlog, sequencer backlog, batch-poster balance, RPC throttling and liveness checks are documented.
   https://docs.arbitrum.io/run-a-node/nitro/node-monitoring
 - **RaaS providers:** Arbitrum recommends QuickNode, Caldera, Conduit, AltLayer, Gelato, Asphere, Alchemy and Zeeve for production chain infrastructure. These providers may already perform internal release and upgrade coordination for their customers.
+- **Direct competitor confirmation — Gelato:** its official Rollups page explicitly advertises 24/7 monitoring and management, high-availability sequencers, autoscalable RPCs, automated upgrades, real-time monitoring, and a unified dashboard with monitoring, billing and alerts. This covers much of the generic upgrade/operations proposition. These are provider marketing claims, not independently verified customer outcomes. https://gelato.cloud/rollups
   https://developer.arbitrum.io/launch-arbitrum-chain/integrations/infrastructure-providers
 - **Chain SDK and upgrade actions:** the Chain SDK deploys and verifies supported Nitro-contract upgrades; Chain Actions documents common upgrade paths.
   https://developer.arbitrum.io/launch-arbitrum-chain/deploy/deploy-chain
@@ -119,7 +120,7 @@ Missing evidence:
 - no operator has quantified incident cost, engineering hours or contractual penalties;
 - no buyer budget or procurement owner is known;
 - no willingness to pay or pilot commitment is known;
-- no proof that RaaS providers do not already solve this internally;
+- no proof that RaaS providers do not already solve this internally; Gelato explicitly markets automated upgrades and 24/7 monitoring;
 - no evidence that a smart-contract quorum gate is desired or legally/operationally acceptable.
 
 The ecosystem is a niche. DefiLlama's 29 November 2026 Arbitrum Chains page listed 40 entries, but the list includes Arbitrum One and deprecated chains and is not a count of independent paying Orbit operators. Do not use 40 as the addressable customer count.
