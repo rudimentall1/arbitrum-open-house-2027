@@ -1,8 +1,9 @@
 {
-  "name": "arbitrum-open-house-2027",
+  "name": "portamargin",
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "description": "Synthetic CCP default-portability readiness and drill evidence MVP for Arbitrum Open House.",
   "scripts": {
     "test": "node --test"
   }
