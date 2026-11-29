@@ -9,6 +9,7 @@
     "test:domain": "node --test test/domain.test.js",
     "compile": "hardhat compile",
     "test:contracts": "hardhat test test/PortabilityCase.js",
+    "test:all": "npm run test:domain && npm run compile && npm run test:contracts",
     "node": "hardhat node",
     "deploy:local": "hardhat run scripts/deploy.js --network localhost",
     "deploy:sepolia": "hardhat run scripts/deploy.js --network arbitrumSepolia",
