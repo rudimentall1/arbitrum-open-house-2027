@@ -701,3 +701,10 @@ A focused primary-source pass materially strengthened the competitor evidence fo
 - **D-075 status remains WATCH, but the generic product shape is no longer considered differentiated.** A named underserved corridor, payer/budget owner, recurring redacted exception, accountable verifier, regulated execution route and material Arbitrum advantage are required; otherwise close NO-GO.
 
 Full source URLs, evidence distinctions and limitations: [research/D071_D075_PRIMARY_SOURCE_COMPETITOR_RECHECK_2026-11-29.md](research/D071_D075_PRIMARY_SOURCE_COMPETITOR_RECHECK_2026-11-29.md). No buyer interviews, outreach or paid pilots are claimed.
+
+
+## Latest update — D-085 (29 November 2026)
+
+D-084 Orbit upgrade readiness is closed NO-GO. Robinhood Chain's public docs show permissioned validators and multiple RPC/data providers, but do not establish a cross-operator validator upgrade-readiness workflow or a buyer for neutral attestations. Arbitrum's official upgrade runbook, monitoring scripts and recommended RaaS providers cover much of the apparent operations surface; Gelato also markets automated upgrades and 24/7 management. The real July 2026 Nitro mismatch incident proves technical risk, not recurring buyer demand. No named budget owner, quantified recurring cost, WTP, pilot or material on-chain quorum need was found. See [D-085](research/D085_ORBIT_UPGRADE_READINESS_BUYER_KILL_TEST_AND_D084_NO_GO_2026-11-29.md).
+
+**Current state: no active WATCH, no selected product, no GO, no implementation authorization.** Next discovery should be a bounded, primary-source, issue-driven Arbitrum operations scan with a plausible buyer. No outreach without explicit permission.
