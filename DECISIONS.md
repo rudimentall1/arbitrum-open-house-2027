@@ -552,16 +552,16 @@ Canonical state unchanged: no product selected, no WATCH, no GO, no implementati
 - **Reopen only if:** a named buyer supplies a recent, recurring, quantified exception outside incumbent coverage and demonstrates pilot willingness and a material shared-state requirement.
 - **Evidence:** [D-068–D-071 synthesis](research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md).
 
-## D-071 — AI-agent security and cross-organization commercial accountability (29 November 2026)
+## D-071 — AI-agent security and cross-organization commercial accountability (29 November 2026; closed by D-081)
 
-- **Status:** WATCH — exploratory only; not selected, not GO.
-- **Decision:** Retain one narrow hypothesis for buyer-side validation: evidence and accountability across commercial transactions performed by autonomous agents for independent organizations. Do not pursue generic agent identity, access control, payment authorization, payment rails or audit logging as a new category.
-- **Rationale:** Security incidents and unclear contractual responsibility create credible problem signals. However, Aembit, Silverfort, Zenity, Token Security, AP2, x402 and machine-payment protocol work already cover substantial adjacent capabilities. A possible residual gap between commercial authority, agreed scope, execution evidence and responsibility after an exception is not yet proven.
-- **Evidence gap:** no named economic buyer, budget, recurring paid workflow, differentiated unmet need, pilot willingness or material Arbitrum requirement. Survey statistics and the cited IETF draft require source-level revalidation.
-- **Next test:** identify one real inter-company agent transaction, quantify the cost of an authority/scope/execution exception, identify the budget owner and existing workflow, and prove that existing contracts, identity/security products, AP2/x402 and conventional evidence systems are insufficient. No outreach without explicit user permission; no implementation without a separate GO.
-- **Evidence:** [D-068–D-071 synthesis](research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md).
+- **Status:** Rejected — NO-GO.
+- **Decision:** Do not build a generic cross-company agent negotiation, mandate/authority, signed transaction/evidence or accountability protocol on Arbitrum.
+- **Rationale:** A2CN directly covers agent-to-agent B2B commercial negotiation, mandate/approval context, signed offers and acceptances, deterministic bilateral TransactionRecords, terminal SessionEvidenceRecords, external completion references, and post-commitment delivery/dispute messages. AP2, Visa and Mastercard cover substantial adjacent payment/authorization trust. A2CN's published Shopware work is explicitly development-environment testing with simulated buyers, not production adoption; this is evidence of technical competition, not proven commercial traction.
+- **Residual gap:** independent evidence custody, legal interpretation, dispute adjudication and contractual loss allocation are not fully solved by A2CN. However, no recurring production dispute, quantified loss, named buyer/budget owner, pilot willingness, differentiated workflow or material Arbitrum requirement was found. Signed records/hashes can be implemented off-chain; anchoring them on Arbitrum does not determine contract meaning or legal responsibility.
+- **Reopen only if:** a buyer supplies a concrete recurring post-commitment dispute outside A2CN and conventional CLM/identity/evidence workflows, quantifies the cost, identifies budget ownership and pilot willingness, and demonstrates a necessary shared on-chain state/execution function.
+- **Evidence:** [D-081 A2CN direct-competitor recheck](research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md).
 
-Canonical state after D-068–D-071: **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-071 is WATCH only.
+Canonical state after D-081: **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-071 is closed NO-GO; D-075 remains WATCH only.
 
 ## D-072 — Arbitrum Parametric Protection Rail / RainShield (29 November 2026)
 
@@ -635,3 +635,13 @@ This does not prove all trade corridors are served, but it invalidates a generic
 - **Evidence boundary:** Conversation-recovered desk research; direct URLs and source excerpts were not preserved. See [D-076/D-077 follow-up](research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
 
 Canonical state after D-078/D-079: **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-071 and D-075 remain WATCH; D-072, D-073, D-078 and D-079 are NO-GO. D-076 and D-077 are not assigned in this decision ledger.
+
+
+## D-081 — A2CN direct-competitor recheck and D-071 closure (29 November 2026)
+
+- **Status:** Completed — D-071 NO-GO.
+- **Decision:** Close the generic inter-company agentic commercial accountability thesis. Do not build a competing negotiation/mandate/signed-evidence protocol or generic Arbitrum audit layer.
+- **Evidence:** A2CN repository and protocol/evidence documentation directly cover commercial negotiation, mandate context, signed acts, bilateral transaction records, terminal evidence, external completion references and post-commitment dispute messages. Its Shopware case study explicitly describes development-environment tests with simulated buyers, not production adoption. Current implementation limits are documented by A2CN itself; they do not establish buyer demand for a separate product.
+- **Unresolved but insufficient:** neutral evidence custody, legal interpretation, dispute adjudication and contractual liability allocation remain possible gaps, but no real recurring production incident, buyer, budget, quantified loss, pilot willingness or material Arbitrum requirement was identified.
+- **Evidence:** [D-081 report](research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md); primary sources at https://github.com/A2CN-protocol/A2CN, https://a2cn.io/protocol, https://a2cn.io/evidence and https://a2cn.io/case-studies/shopware.
+- **Consequence:** D-075 Evidence-Bound Trade Settlement is now the sole WATCH hypothesis. No product selected, no implementation GO.
