@@ -3,8 +3,8 @@
 ## Current canonical research queue — 29 November 2026
 
 1. **D-075 WATCH (strict kill-test):** validate one concrete trade corridor/workflow with a named payer and budget owner, recurring redacted cases, accountable verifier, lawful payment/escrow/custody partner, jurisdiction-specific legal treatment and material Arbitrum shared-state/execution need. The generic concept overlaps STANDAGE/Digitrad Payments, Caravel (private-preview source signal), CargoX, Trustless Work and BVNK; no generic eBL/escrow/stablecoin payout layer is differentiated. See [D-071/D-075 primary-source recheck](research/D071_D075_PRIMARY_SOURCE_COMPETITOR_RECHECK_2026-11-29.md).
-3. **D-074 research lead:** only as a precursor scenario to D-075; do not reopen generic stablecoin treasury/payments.
-4. **D-072 residual split-settlement idea:** exploratory only, not WATCH; do not reopen generic parametric insurance.
+2. **D-074 research lead:** only as a precursor scenario to D-075; do not reopen generic stablecoin treasury/payments.
+3. **D-072 residual split-settlement idea:** exploratory only, not WATCH; do not reopen generic parametric insurance.
 
 D-071 is closed NO-GO: A2CN directly overlaps the generic negotiation/mandate/signed-evidence/post-commitment layer. Its remaining neutral-custody/legal-dispute boundary is not a validated buyer opportunity and has no demonstrated Arbitrum requirement. See [D-081](research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md).
 
@@ -21,7 +21,7 @@ See [the 29 November research audit](docs/RESEARCH_AUDIT_2026-11-29.md), [D-071/
 
 ## Latest discovery update — 29 November 2026
 
-D-078 closed generic EV charging roaming/clearing as NO-GO because incumbent roaming and charging platforms cover substantial workflow scope and no buyer-side gap or material Arbitrum requirement was established. D-079 closed another generic decentralized GPU/compute marketplace or escrow wrapper as NO-GO; this is not a rejection of every compute-verification opportunity. D-071 remains WATCH only, narrowed away from generic agent authorization/payment protocols toward a still-unproven inter-company commercial accountability exception. D-070 energy-flexibility verification/reconciliation/settlement remains NO-GO; a later conversational WATCH suggestion is not adopted. The latest follow-up is conversation-recovered desk research with missing direct URLs, not a fresh source-level audit. See [D-076/D-077 report](research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
+D-078 closed generic EV charging roaming/clearing as NO-GO because incumbent roaming and charging platforms cover substantial workflow scope and no buyer-side gap or material Arbitrum requirement was established. D-079 closed another generic decentralized GPU/compute marketplace or escrow wrapper as NO-GO; this is not a rejection of every compute-verification opportunity. D-071 was subsequently closed NO-GO by D-081 after A2CN's direct overlap with the generic negotiation/mandate/evidence thesis was established; the residual custody/legal-dispute gap lacked buyer and Arbitrum evidence. D-070 energy-flexibility verification/reconciliation/settlement remains NO-GO; a later conversational WATCH suggestion is not adopted. The latest follow-up is conversation-recovered desk research with missing direct URLs, not a fresh source-level audit. See [D-076/D-077 report](research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
 
 ## Purpose
 
@@ -254,4 +254,4 @@ D-080 closes the provisional D-072 RainShield WATCH. The generic parametric clim
 
 Multi-beneficiary split settlement of an insurer-approved payout among farmer, lender and/or input supplier remains an exploratory lead only, not WATCH, not selected and not GO. No buyer, measurable recurring cost, residual incumbent gap, paid pilot, legal capital/custody model or material Arbitrum requirement is established. Do not implement.
 
-Full report: [D-080](research/D080_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md). Canonical status: **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED**; D-071 and D-075 remain WATCH.
+Full report: [D-080](research/D080_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md). Canonical status after D-081: **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED**; D-071 is NO-GO and D-075 is the only WATCH hypothesis.
