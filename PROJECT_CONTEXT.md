@@ -1,11 +1,12 @@
-> **Canonical status — 29 November 2026 (supersedes historical status sections below): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** Current WATCH hypotheses are D-071 and D-075 only. D-072 RainShield was closed NO-GO by D-080; D-073, D-078 and D-079 are NO-GO; D-074 is a research lead only; D-068–D-070 are NO-GO. D-076/D-077 are unassigned IDs. The D-078/D-079 report's former filename was incorrect and is retained only as a pointer to the correctly named report. No outreach without explicit user permission. No implementation without separate explicit GO.
+> **Canonical status — 29 November 2026 (supersedes historical status sections below): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** Current WATCH hypothesis is D-075 only. D-071 was closed NO-GO after direct overlap with A2CN; D-072 RainShield was closed NO-GO by D-080; D-073, D-078 and D-079 are NO-GO; D-074 is a research lead only; D-068–D-070 are NO-GO. D-076/D-077 are unassigned IDs. The D-078/D-079 report's former filename was incorrect and is retained only as a pointer to the correctly named report. No outreach without explicit user permission. No implementation without separate explicit GO.
 
 ## Current canonical research queue — 29 November 2026
 
-1. **D-071 WATCH:** validate one real inter-company agent transaction where authority, scope, execution evidence or liability is disputed. Identify the party bearing measurable loss, buyer/budget owner, current alternatives and why AP2, Visa/Mastercard frameworks, identity/security vendors and conventional evidence systems do not solve it.
-2. **D-075 WATCH (strict kill-test):** validate one concrete trade corridor/workflow with a named payer and budget owner, recurring redacted cases, accountable verifier, lawful payment/escrow/custody partner, jurisdiction-specific legal treatment and material Arbitrum shared-state/execution need. The generic concept overlaps STANDAGE/Digitrad Payments, Caravel (private-preview source signal), CargoX, Trustless Work and BVNK; no generic eBL/escrow/stablecoin payout layer is differentiated. See [D-071/D-075 primary-source recheck](research/D071_D075_PRIMARY_SOURCE_COMPETITOR_RECHECK_2026-11-29.md).
+1. **D-075 WATCH (strict kill-test):** validate one concrete trade corridor/workflow with a named payer and budget owner, recurring redacted cases, accountable verifier, lawful payment/escrow/custody partner, jurisdiction-specific legal treatment and material Arbitrum shared-state/execution need. The generic concept overlaps STANDAGE/Digitrad Payments, Caravel (private-preview source signal), CargoX, Trustless Work and BVNK; no generic eBL/escrow/stablecoin payout layer is differentiated. See [D-071/D-075 primary-source recheck](research/D071_D075_PRIMARY_SOURCE_COMPETITOR_RECHECK_2026-11-29.md).
 3. **D-074 research lead:** only as a precursor scenario to D-075; do not reopen generic stablecoin treasury/payments.
 4. **D-072 residual split-settlement idea:** exploratory only, not WATCH; do not reopen generic parametric insurance.
+
+D-071 is closed NO-GO: A2CN directly overlaps the generic negotiation/mandate/signed-evidence/post-commitment layer. Its remaining neutral-custody/legal-dispute boundary is not a validated buyer opportunity and has no demonstrated Arbitrum requirement. See [D-081](research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md).
 
 These are bounded validation tasks, not product selections. No new broad sector scan, external outreach, code, dependencies, tests, CI, infrastructure or deployment without the relevant explicit permission/GO.
 
@@ -13,7 +14,7 @@ See [the 29 November research audit](docs/RESEARCH_AUDIT_2026-11-29.md), [D-071/
 
 ---
 
-> **Canonical status (29 November 2026): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-068 dMRV, D-069 CBAM, D-070 generic energy-flexibility verification, D-080 RainShield, D-078 EV charging roaming/clearing and D-079 generic decentralized GPU marketplace are NO-GO. D-071 agentic accountability and D-075 Evidence-Bound Trade Settlement remain WATCH-only; D-073 reinsurance collateral is NO-GO; D-074 conditional B2B stablecoin treasury is a research lead only. No product selected, no outreach or implementation authorized. See the latest research reports below.
+> **Canonical status (29 November 2026): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-068 dMRV, D-069 CBAM, D-070 generic energy-flexibility verification, D-080 RainShield, D-078 EV charging roaming/clearing and D-079 generic decentralized GPU marketplace are NO-GO. D-071 agentic accountability is NO-GO; D-075 Evidence-Bound Trade Settlement remains WATCH-only; D-073 reinsurance collateral is NO-GO; D-074 conditional B2B stablecoin treasury is a research lead only. No product selected, no outreach or implementation authorized. See the latest research reports below.
 
 
 # Project context
