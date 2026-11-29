@@ -127,7 +127,7 @@ Reopen the narrow split-settlement hypothesis only if all of the following are o
 
 This is a targeted desk-research kill-test, not a complete Brazilian insurance-market map, legal opinion, technical-reserve analysis or buyer-discovery study. FGV PSR figures are programme data, not total addressable market or platform revenue. Competitor product pages establish advertised capabilities, not independently audited performance or universal geographic availability. No market-size, cost-saving, conversion or win-probability estimate is made.
 
-**Canonical project state remains: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. D-071 remains the only WATCH.**
+**Canonical project state remains: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. D-071 and D-075 remain WATCH.**
 
 ---
 Research date: 29 November 2026.
