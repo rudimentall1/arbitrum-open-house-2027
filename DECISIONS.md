@@ -628,4 +628,4 @@ Canonical status: **NO PRODUCT SELECTED · NO IMPLEMENTATION GO. D-071 and D-075
 - **Evidence gap:** No named enterprise buyer, paid workload, quantified loss, budget owner, pilot commitment or material Arbitrum requirement.
 - **Evidence boundary:** Conversation-recovered desk research; direct URLs and source excerpts were not preserved. See [D-076/D-077 follow-up](research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
 
-Canonical state after D-078/D-079: **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-071 remains WATCH; D-076 and D-077 are NO-GO.
+Canonical state after D-078/D-079: **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-071 and D-075 remain WATCH; D-072, D-073, D-076 and D-077 are NO-GO.
