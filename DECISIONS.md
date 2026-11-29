@@ -562,3 +562,37 @@ Canonical state unchanged: no product selected, no WATCH, no GO, no implementati
 - **Evidence:** [D-068–D-071 synthesis](research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md).
 
 Canonical state after D-068–D-071: **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-071 is WATCH only.
+
+## D-072 — Arbitrum Parametric Protection Rail / RainShield (29 November 2026)
+
+- **Status:** WATCH only; not selected, no GO.
+- **Decision:** Do not build generic parametric climate insurance or trigger-based stablecoin payouts on Arbitrum. Retain only a narrow multi-party climate-claims escrow/evidence-and-release hypothesis for validation.
+- **Rationale:** Existing workflows/products were identified at Swiss Re, Arbol, Exante, Newe, IRB and QI Tech; Etherisc was also named as a blockchain/parametric comparator. The independent red-team found no named buyer, budget, WTP, reconciliation savings, legal/regulated execution path or material Arbitrum necessity. FGV source figures were early-market signals, not proof of blockchain demand.
+- **Source boundary:** Source names recovered; exact URLs, excerpts and full GPT 5.6 Luna transcript were not recovered. See [recovered research](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md).
+- **No implementation or outreach authorized.**
+
+## D-073 — Reinsurance collateral coordination (29 November 2026)
+
+- **Status:** Rejected — NO-GO.
+- **Decision:** Do not build generic reinsurance collateral management, collateral registry or tokenized collateral layer on Arbitrum.
+- **Rationale:** Banks/trustees/custodians and specialist platforms named in the research include BNY, Wilmington Trust, Truist, U.S. Bank, Computershare, HSBC, Resolve, ILS One, OnRe, Re/Cover Re and Tyche/dClimate. Arbitrum cannot replace trustees, custody, legal collateral rights, regulatory recognition, fiat settlement or insolvency protections. No paid-pilot demand or material shared-state need was established.
+- **Evidence boundary:** Conversation-recovered findings; original source URLs and full competitor evidence were not preserved. See [recovered research](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md).
+
+## D-074 — Conditional B2B Stablecoin Treasury (29 November 2026)
+
+- **Status:** Research lead only; score 68/100; not selected as a product, no GO.
+- **Decision:** Retain only the narrow importer → supplier payment scenario with independent logistics confirmation and financier-controlled conditional release as the precursor hypothesis to D-075. Do not reopen generic stablecoin treasury, payment rails or reconciliation.
+- **Rationale:** The scenario may connect commercial performance evidence to payment release and multi-party distribution, but no named buyer, budget, transaction volume, regulated execution route, legal applicability or Arbitrum requirement was validated.
+- **Evidence:** [Recovered conversation research](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md).
+
+## D-075 — Evidence-Bound Trade Settlement (29 November 2026)
+
+- **Status:** WATCH only; score 66/100; not GO.
+- **Decision:** Retain a narrow execution-layer hypothesis linking commercial contract conditions, eBL/title attestations, inspection/logistics evidence, partial payments and dispute holds/refunds to execution by a regulated payment/escrow provider. Do not build an eBL registry, generic trade-finance platform, stablecoin wallet or replacement for regulated providers.
+- **Competitors/adjacencies named:** Ripple + Unloq, Caravel, Cadabra, Trustless Work, CargoX, STANDAGE, DCP, Circle, BVNK, Bitso and Fireblocks. Capabilities and geography require a fresh competitor audit.
+- **Market signals mentioned but unverified:** 80–85% open-account trade; 30–90-day terms; HKMA manual/fraud/duplicate-financing issues; Brazilian freight-forwarder financing cycles of 40–60 days. Original URLs and definitions were not preserved; do not cite these figures externally.
+- **GO blockers:** named payer/budget owner; recurring transaction volume and redacted cases; differentiated gap beyond current providers; accountable verifier; regulated payment/escrow/custody partner; defined jurisdiction/legal treatment; material Arbitrum advantage over signed attestations/APIs/conventional escrow; explicit bounded-pilot willingness.
+- **Next step:** one compact validation of payer/budget, controlled execution mechanism and Arbitrum necessity. If those fail, close NO-GO. No outreach without explicit permission; no implementation without separate GO.
+- **Evidence:** [Recovered research](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md).
+
+Canonical status: **NO PRODUCT SELECTED · NO IMPLEMENTATION GO. D-071, D-072 and D-075 are WATCH-only research hypotheses; D-073 is NO-GO; D-074 is a research lead only.**
