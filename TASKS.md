@@ -12,6 +12,9 @@
 - [x] Added [D-081 research report](research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md).
 
 ## D-075 — Evidence-Bound Trade Settlement (WATCH)
+- [ ] Test Brazil–China soybean exports as one candidate corridor using D-082; do not promote it unless multiple shipments, a budget-owning buyer and quantified recurring cost are established.
+- [ ] Distinguish the March 2026 phytosanitary disruption cluster from a persistent structural workflow problem; do not extrapolate a one-off shock.
+- [ ] Identify whether the gap is documentary discrepancy, inspection/certificate timing, demurrage allocation, financing, or claims handling; do not combine these into a generic settlement product.
 - [ ] Select one specific trade corridor, commodity and transaction workflow; name the payer and budget-owning role.
 - [ ] Kill-test the exact workflow against STANDAGE/Digitrad Payments, Caravel, CargoX, Trustless Work, BVNK and incumbent eBL/bank systems. Do not treat generic conditional escrow, eBL transfer or stablecoin payout as whitespace.
 - [ ] Separate verified deployment from product claims: STANDAGE says Digitrad Payments is being built with a Japanese bank; its 500+ client / 7,060 buyer figures refer to Boueki Cloud, not Digitrad Payments. Caravel's public site is currently private preview; search-indexed descriptions are not proof of production.
