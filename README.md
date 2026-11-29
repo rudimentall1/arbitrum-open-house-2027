@@ -40,6 +40,7 @@ D-076 and D-077 are not assigned by the current decision ledger. Do not use thes
 - [Recovered D-072–D-075 research](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md)
 - [D-080 RainShield red-team](research/D080_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md)
 - [D-078/D-079 EV roaming and decentralized compute](research/D078_D079_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md)
+- [D-071/D-075 primary-source competitor recheck](research/D071_D075_PRIMARY_SOURCE_COMPETITOR_RECHECK_2026-11-29.md)
 
 The report at `research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md` is a superseded filename pointer only. Do not cite it as D-076/D-077.
 
@@ -69,7 +70,7 @@ The report at `research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-2
 
 ## Current next step
 
-Run a bounded kill-test of D-071 and D-075 only. D-071 needs one real inter-company agent transaction and a measurable accountability exception. D-075 needs a named payer/budget owner, real recurring trade cases, a responsible verifier, a lawful regulated execution route and a material Arbitrum advantage. If either fails its specific gate, close it; do not restart an unbounded market scan. No outreach without permission.
+Run a bounded kill-test of D-071 and D-075 only. D-071 needs one real inter-company agent transaction and a measurable accountability exception. D-075 now faces direct product overlap from STANDAGE/Digitrad Payments and adjacent providers; it needs a specific underserved corridor, named payer/budget owner, recurring cases, responsible verifier, lawful regulated execution route and material Arbitrum advantage. If either fails its specific gate, close it; do not restart an unbounded market scan. No outreach without permission.
 
 ## Open House São Paulo 2027
 
