@@ -1266,3 +1266,36 @@ Continue bounded validation of existing WATCH hypotheses rather than reopening g
 - D-075 remains WATCH only for a specific underserved corridor and recurring buyer exception; generic evidence-bound trade settlement is not differentiated. If no buyer, repeated cases, regulated execution route and material Arbitrum advantage can be established, close NO-GO.
 - Updated README, PROJECT_CONTEXT, TASKS, DECISIONS, RESEARCH_LOG and RESEARCH_AUDIT with the source-level findings.
 - No organisations contacted; no buyer interviews, WTP or paid pilots obtained. No code/tests/build/CI/deployment changed.
+
+
+## D-081 — A2CN direct-competitor recheck and D-071 closure (29 November 2026)
+
+### Completed
+- Reviewed the current A2CN GitHub README and implementation scope through the GitHub connector.
+- Reviewed A2CN's official protocol page, evidence model and Shopware case study.
+- Cross-checked the remaining D-071 hypothesis against TechTarget reporting on enterprise/supply-chain agents and Mayer Brown's agentic contracting analysis.
+- Created [research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md](../research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md).
+- Updated README, PROJECT_CONTEXT, TASKS, DECISIONS, RESEARCH_LOG and the research audit.
+
+### Findings
+- A2CN is a direct competitor to generic cross-company agent negotiation, mandate/authority context, signed commercial acts, bilateral transaction records, terminal evidence and post-commitment dispute-message workflows.
+- Its Shopware case study explicitly says the tests used simulated buyers in development environments and were not production deployments. Some validation results are separately scoped; the September bilateral record was not cross-verified by A2CN, and the October evidence was buyer-signed only with Shopware validation unconfirmed.
+- A2CN's published implementation limits include Level 1 reference-server conformance, no DID-VC mandate verification, expiry checked only at initiation, and no live revocation, counterparty allow-lists or payment-term bounds. These limits do not prove a separate buyer opportunity.
+- Neutral third-party custody is planned, not shipped. Legal interpretation and payment/settlement are outside A2CN's protocol boundary.
+- No real recurring production dispute, quantified loss, named buyer/budget owner, pilot willingness or material Arbitrum requirement was found for the residual custody/legal-dispute gap.
+- Signed records and hashes can be implemented off-chain. Arbitrum anchoring alone does not establish contract meaning or allocate legal responsibility.
+
+### Decision
+- **D-071 closed NO-GO** for a generic agentic accountability/negotiation/evidence product.
+- Reopen only with a buyer-backed recurring post-commitment dispute outside A2CN and conventional CLM/identity/evidence workflows, with quantified cost, budget owner, pilot willingness and material Arbitrum shared-state/execution requirement.
+- **D-075 is now the only WATCH hypothesis.** No product selected; no implementation authorized.
+
+### Evidence boundary and checks
+- A2CN repository claims about package release and test counts were not independently executed or treated as commercial traction.
+- Shopware case-study claims were taken from A2CN's own published account; no independent production customer validation is claimed.
+- No outreach was performed. No code, dependencies, tests, CI, infrastructure or deployment changed.
+- No application tests, lint or build run (documentation-only changes).
+- Remote GitHub files were updated sequentially on main. Each changed file will be re-fetched for verification; local checkout/status remains unavailable.
+
+### Next step
+Continue only the bounded D-075 kill-test. If no specific underserved trade corridor, payer/budget owner, recurring cases, accountable verifier, lawful execution route and material Arbitrum advantage can be established, close D-075 too. Do not restart a broad sector scan.
