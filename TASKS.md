@@ -1,3 +1,19 @@
+## Latest active work — D-081 audited-baseline integrity kill test (29 November 2026)
+
+- [x] Complete buyer-first screen of three Arbitrum ecosystem opportunities and record D-081–D-083.
+- [x] Select D-081 as the only candidate for a bounded follow-up; keep status WATCH, not product-selected or GO.
+- [x] Record D-082 protocol financial-integrity monitoring and D-083 Stylus cache operations as screened alternatives, not advanced.
+- [x] Close D-075 Evidence-Bound Trade Settlement as NO-GO after the final buyer/competition/Arbitrum assessment.
+- [ ] **D-081 only — competitor kill test:** compare the exact audited-baseline-to-live-implementation/configuration workflow against Hexens Glider, OpenZeppelin Defender and Tenderly using current primary product documentation.
+- [ ] **D-081 technical truth:** determine whether approved baseline provenance can be reproducibly established and whether live proxy implementation, bytecode, privileged roles, oracle addresses and critical configuration can be compared reliably.
+- [ ] **D-081 buyer test:** identify one recurring protocol-security task/incident with a clear economic buyer, current workaround and measurable cost. Do not treat ecosystem grants or security incidents as SaaS willingness to pay.
+- [ ] **D-081 commercial test:** establish plausible recurring budget/pricing and a bounded pilot path; no buyer or WTP is currently validated.
+- [ ] **D-081 Arbitrum test:** distinguish ecosystem distribution from technical necessity. Do not claim an EVM-portable monitoring product requires Arbitrum.
+- [ ] If Glider/Defender/Tenderly or internal workflows already solve the target use case, or no buyer-valued recurring gap survives, close D-081 NO-GO. Do not invent a replacement candidate in this task.
+- No broad research, new idea generation, outreach, code, dependencies, tests, infrastructure or implementation. No outreach without explicit user permission; no implementation without a separate GO.
+
+Full report: [research/D081_D083_ARBITRUM_BUYER_FIRST_DISCOVERY_2026-11-29.md](research/D081_D083_ARBITRUM_BUYER_FIRST_DISCOVERY_2026-11-29.md).
+
 ## Latest follow-up — D-078/D-079 and D-071 refinement (29 November 2026)
 
 - [x] Screen EV charging roaming/clearing: Hubject, Gireve, e-clearing.net, GreenFlux and Virta already cover material parts of roaming, session exchange, reconciliation and settlement. **D-078 NO-GO** for a generic Arbitrum layer.
@@ -664,8 +680,7 @@ Full synthesis and limitations: [research/D068_D071_LATEST_RESEARCH_SYNTHESIS_20
 - [x] Record D-073 reinsurance collateral coordination: NO-GO due to bank/trust/custody/platform coverage and legal/operational limits of Arbitrum.
 - [x] Record D-074 Conditional B2B Stablecoin Treasury: 68/100 research lead only; narrow importer–supplier–logistics verifier–financier conditional-release scenario.
 - [x] Record D-075 Evidence-Bound Trade Settlement: 66/100 WATCH only; contract/eBL/title/inspection/partial-payment/dispute evidence linked to regulated execution.
-- [ ] D-075 final validation only: identify a specific payer and budget owner, recurring real transactions and redacted exceptions, accountable verifier, regulated payment/escrow partner, applicable jurisdiction and legal treatment, and prove a material Arbitrum advantage over APIs/signed attestations/conventional escrow.
-- [ ] If the D-075 validation gate fails, record NO-GO and stop this candidate. Do not restart broad market scanning.
+- [x] D-075 final validation completed: document-gated maritime escrow has close incumbent coverage and no proven buyer, paid volume, regulated execution path, legal route or Arbitrum advantage. Record final NO-GO; do not reopen without new primary buyer evidence.
 - [ ] Recover AshnaAI export and original source URLs/underlying source excerpts to complete source-level audit. No credentials or private login are requested.
 - No outreach without explicit user permission. No implementation without separate GO.
 
