@@ -4,7 +4,7 @@
 
 **Repository status: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.**
 
-Current WATCH hypothesis is D-075 (Evidence-Bound Trade Settlement) only. D-071 (inter-company agentic commercial accountability) was closed NO-GO by D-081 after a direct A2CN competitor recheck. WATCH means a bounded research question, not a selected product, validated market or permission to build.
+No active WATCH hypothesis. D-075 (Evidence-Bound Trade Settlement) was closed NO-GO by D-083 after the Brazil–China soybean corridor failed the buyer/workflow/Arbitrum kill-test and the generic product shape overlapped existing providers. D-071 (inter-company agentic commercial accountability) was closed NO-GO by D-081 after a direct A2CN competitor recheck.
 
 This audit reviewed the current remote `main` versions of README.md, PROJECT_CONTEXT.md, TASKS.md, DECISIONS.md, RESEARCH_LOG.md, docs/SESSION-CHECKPOINT.md, and the latest research reports D-068–D-080. It is a repository consistency and evidence-quality audit, not a fresh source-by-source re-audit of every historical decision.
 
@@ -19,7 +19,7 @@ This audit reviewed the current remote `main` versions of README.md, PROJECT_CON
 | D-072 | RainShield / parametric climate payout rail | NO-GO, closed by D-080 | Medium: red-team report contains primary source URLs and specific legal/market checks |
 | D-073 | Reinsurance collateral coordination | NO-GO | Low: conversation-recovered competitor list; primary URLs absent |
 | D-074 | Conditional B2B stablecoin treasury | Research lead only | Low: recovered scenario and score; score method and sources absent |
-| D-075 | Evidence-Bound Trade Settlement | WATCH | Low: recovered hypothesis and competitor names; source URLs, score method and buyer evidence absent |
+| D-075 | Evidence-Bound Trade Settlement | NO-GO by D-083 | Low: no buyer evidence; generic overlap and corridor kill-test documented |
 | D-078 | EV charging roaming/clearing | NO-GO | Low: conversation-recovered competitor/workflow summary; primary URLs absent |
 | D-079 | Generic decentralized GPU/compute marketplace | NO-GO | Low: conversation-recovered competitor/workflow summary; primary URLs absent |
 | D-080 | RainShield red-team closure | NO-GO | Medium: source-level kill-test documented in D-080 report |
@@ -114,9 +114,14 @@ No organisations are to be contacted until the user explicitly authorizes outrea
 - Corrected the final D-078/D-079 status reference in DECISIONS.
 - Appended this audit's results and limits to docs/SESSION-CHECKPOINT.md.
 
-**Final state: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. Current WATCH: D-075 only. D-071 is NO-GO by D-081.**
+**Final state: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. No active WATCH hypothesis. D-071 is NO-GO by D-081; D-075 is NO-GO by D-083.**
 
 
 ## D-081 update — 29 November 2026
 
 The bounded A2CN recheck closed D-071 NO-GO. The generic D-071 product shape directly overlaps A2CN's published negotiation, mandate, signed transaction/evidence and post-commitment dispute lifecycle. A2CN's Shopware evidence is development-environment testing, not production adoption. The residual independent-custody/legal-dispute gap is not a validated product opportunity: no recurring production case, buyer, budget, quantified loss, pilot willingness or material Arbitrum need was established. D-075 remains the only WATCH hypothesis. Full source mapping: [D-081 report](../research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md).
+
+
+## D-083 update — 29 November 2026
+
+The D-075 Brazil–China soybean corridor kill-test found that the March 2026 phytosanitary disruption was described as resolved by MAPA's responsible official on 8 September 2026. MAPA documents electronic certificate systems SIGVIG 3.0 and SHIVA, official authenticity verification and IPPC ePhyto interoperability. USDA's September 2026 report attributes freight increases to volume/demand, minimum freight policy, truck availability and congestion, not a documentary settlement gap. No buyer-backed recurring exception or material Arbitrum requirement was found. D-075 is therefore NO-GO; there is no active WATCH hypothesis. See [D-083 report](../research/D083_BRAZIL_CHINA_SOYBEAN_CORRIDOR_KILL_TEST_AND_D075_NO_GO_2026-11-29.md).
