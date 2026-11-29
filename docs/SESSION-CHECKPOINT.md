@@ -1428,3 +1428,29 @@ Begin one bounded, issue-driven Arbitrum operational-problem discovery pass from
 ### Verification
 - Created D-086 report and updated README, PROJECT_CONTEXT, TASKS, DECISIONS, RESEARCH_LOG and this checkpoint on remote main.
 - Documentation-only changes; no app tests, lint or build run.
+
+
+## D-087 — D-074 conditional B2B stablecoin treasury kill-test (29 November 2026)
+
+### Completed
+- Recovered the exact D-074 hypothesis: importer → supplier payment, independent logistics confirmation, financier-controlled conditional release and multi-party distribution. The 68/100 score has no recoverable rubric and is not evidence.
+- Reviewed PayKeeper's official site, 2-step escrow flow, API reference, licensing disclosures and FAQ. It directly covers segregated escrow, condition verification, conditional release, cross-border trade with fiat/stablecoin, multi-party disbursement and dispute holds. Licensing, banking, SOC 2 and integration claims remain vendor claims, not independently verified.
+- Reviewed Tempest's trade-finance product claims: eBL, inspection/document conditions, conditional stablecoin payments, multi-party approvals, partial settlement and ERP synchronization. No production customer volume independently verified.
+- Reviewed Taysiro's PO locking, signed conditions, delivery-triggered release and receivables financing. Its published architecture explicitly states “0 blockchain required”; customer traction and financial claims not independently verified.
+- Reviewed Circle treasury management and Fireblocks treasury policy/approval controls; generic stablecoin treasury features are already served.
+- Reviewed SRC Ecosystem as an adjacent end-to-end trade-finance workflow; deployment/traction remains unverified.
+- Created [D-087 report](../research/D087_D074_CONDITIONAL_B2B_STABLECOIN_TREASURY_NO_GO_2026-11-29.md).
+
+### Decision
+- **D-074: NO-GO.** Its generic conditional treasury/payment workflow directly overlaps vendor offerings; no buyer-specific recurring gap, budget, WTP, pilot, verifier/legal route or material Arbitrum shared-state requirement was established.
+- D-075 was already closed NO-GO by D-083. D-074's closure removes its predecessor as a residual research lead.
+- **No active WATCH, no selected product, no GO, no implementation authorization.** Do not continue generic stablecoin treasury, conditional escrow or trade-settlement scans.
+
+### Evidence boundary and verification
+- Competitor capability descriptions are vendor-published. PayKeeper's license/bank/SOC 2/integration claims and Tempest/Taysiro/SRC production/customer claims were not independently verified.
+- No outreach, buyer interviews, paid pilots or WTP confirmations.
+- Research/documentation only. No code, dependencies, tests, CI, infrastructure or deployment changed. No application tests, lint or build run.
+- Remote GitHub files updated sequentially; re-fetch all edited paths and verify the canonical state before claiming completion. Local checkout/status remains unavailable.
+
+### Next step
+Stop this product stream. Do not manufacture D-088 from another generic category. The next valid move is a genuinely different market/problem with a named reachable buyer and a costly recurring workflow, or new primary buyer evidence that invalidates a recorded NO-GO. No outreach without explicit permission.
