@@ -41,7 +41,7 @@ D-076 and D-077 are not assigned by the current decision ledger. Do not use thes
 - [D-080 RainShield red-team](research/D080_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md)
 - [D-078/D-079 EV roaming and decentralized compute](research/D078_D079_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md)
 - [D-071/D-075 primary-source competitor recheck](research/D071_D075_PRIMARY_SOURCE_COMPETITOR_RECHECK_2026-11-29.md)
-- [D-081 A2CN direct-competitor recheck and D-071 closure](research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_2026-11-29.md)
+- [D-081 A2CN direct-competitor recheck and D-071 closure](research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md)
 
 The report at `research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md` is a superseded filename pointer only. Do not cite it as D-076/D-077.
 
