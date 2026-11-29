@@ -1,3 +1,13 @@
+## Process correction — D-088 (29 November 2026)
+
+The project is moving from open-ended product discovery to buildathon-first execution. The prior process spent too long researching and rejecting ideas without producing a working MVP; this was poorly matched to the user's goal of competing for prize money. Complete PMF proof is not a prerequisite for a hackathon prototype.
+
+Next work is bounded to at most three existing directions/reusable assets, followed by a provisional selection and an end-to-end Arbitrum-native demo. No broad market scan or serial NO-GO loop. D-004's explicit Verigate exclusion remains active unless the user explicitly reopens it. This update does not claim product selection, implementation, customer validation or likely prize success.
+
+See [D-088](research/D088_BUILDATHON_FIRST_EXECUTION_RESET_2026-11-29.md).
+
+---
+
 > **Current canonical status — 29 November 2026 (supersedes the historical executive summary below): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. No active WATCH hypothesis.** D-075 is closed NO-GO by D-083 after the corridor kill-test. D-071 is closed NO-GO by D-081. D-072 RainShield is closed NO-GO by D-080. D-073, D-074, D-078 and D-079 are NO-GO. D-068–D-070 are NO-GO. D-076/D-077 are unassigned IDs. No outreach without explicit permission.
 
 ## Latest update — D-087 (29 November 2026)
