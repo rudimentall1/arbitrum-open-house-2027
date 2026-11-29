@@ -610,16 +610,16 @@ Canonical status: **NO PRODUCT SELECTED · NO IMPLEMENTATION GO. D-071 and D-075
 
 
 
-## D-076 — EV charging roaming and clearing (29 November 2026)
+## D-078 — EV charging roaming and clearing (29 November 2026)
 
 - **Status:** Rejected — NO-GO for a generic Arbitrum product.
 - **Decision:** Do not build a generic EV charging roaming, clearing, reconciliation or settlement layer on Arbitrum.
 - **Rationale:** The reviewed market already includes roaming/clearing providers Hubject, Gireve and e-clearing.net, plus operational platforms such as GreenFlux and Virta. They cover material portions of session exchange, clearing, reconciliation, dispute handling and settlement. Charging-session truth originates off-chain; no legally meaningful shared-state action requiring Arbitrum was identified.
 - **Evidence gap:** No named CPO/eMSP buyer, redacted recurring exception outside incumbent coverage, incremental cost, budget owner, pilot willingness or material Arbitrum requirement.
 - **Reopen only if:** A named operator proves a recurring exception outside existing platforms, quantifies the incremental cost and demonstrates why APIs/signed evidence/clearing systems are insufficient.
-- **Evidence boundary:** Conversation-recovered desk research; direct URLs and source excerpts were not preserved. See [D-076/D-077 follow-up](research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
+- **Evidence boundary:** Conversation-recovered desk research; direct URLs and source excerpts were not preserved. See [D-078/D-079 follow-up](research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
 
-## D-077 — Decentralized GPU/compute marketplace (29 November 2026)
+## D-079 — Decentralized GPU/compute marketplace (29 November 2026)
 
 - **Status:** Rejected — NO-GO for a generic marketplace.
 - **Decision:** Do not build another generic decentralized GPU/ML compute marketplace, provider-discovery layer or escrow wrapper.
@@ -628,4 +628,4 @@ Canonical status: **NO PRODUCT SELECTED · NO IMPLEMENTATION GO. D-071 and D-075
 - **Evidence gap:** No named enterprise buyer, paid workload, quantified loss, budget owner, pilot commitment or material Arbitrum requirement.
 - **Evidence boundary:** Conversation-recovered desk research; direct URLs and source excerpts were not preserved. See [D-076/D-077 follow-up](../research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
 
-Canonical state after D-076/D-077: **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-071 remains WATCH; D-076 and D-077 are NO-GO.
+Canonical state after D-078/D-079: **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-071 remains WATCH; D-076 and D-077 are NO-GO.
