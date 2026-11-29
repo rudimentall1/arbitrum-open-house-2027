@@ -631,3 +631,15 @@ Full evidence and caveats: [D-066 report](research/D066_AIRCRAFT_ENGINE_LEASE_RE
 - Full synthesis: [research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md](research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md).
 
 Canonical status: **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-071 is WATCH only.
+
+## Recovered prior-chat research — D-072 to D-075 (29 November 2026)
+
+The previous D-068–D-071 synthesis omitted later research conversations and was not a complete record of the latest four chats. A corrective report, `research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md`, now records the recovered conversation history and evidence limitations.
+
+- **D-072 RainShield / Arbitrum Parametric Protection Rail:** initially rated 27/30; red-team revised to WATCH. Swiss Re, Arbol, Exante, Newe, IRB and QI Tech were named as existing comparables; Etherisc was also referenced. No buyer/WTP, legal model, regulated execution path, reconciliation savings or Arbitrum necessity established. FGV Agro, IRB, Swiss Re, AIDA, IDB Invest, nstech, EPE, Arbitrum docs and official Open House materials were source leads, but exact URLs and excerpts were not recovered.
+- **D-073 reinsurance collateral coordination:** NO-GO. Named incumbents include BNY, Wilmington Trust, Truist, U.S. Bank, Computershare, HSBC, Resolve, ILS One, OnRe, Re/Cover Re and Tyche/dClimate. Legal collateral, trustees, custody, regulation, fiat settlement and insolvency protection remain outside what Arbitrum can replace.
+- **D-074 Conditional B2B Stablecoin Treasury:** 68/100, research lead only. Narrow scenario: importer pays supplier; independent logistics verification and financier-controlled conditional release; potential multi-party distribution. Generic treasury/payments remain undifferentiated.
+- **D-075 Evidence-Bound Trade Settlement:** 66/100, WATCH only. Links contract conditions, eBL/title attestations, inspection evidence, partial payments and dispute holds/refunds to a regulated payment/escrow provider. Competitor names and unverified market claims are preserved in the report. GO blockers remain payer/budget, recurring real cases/volume, differentiated gap, verifier, regulated partner, legal jurisdiction, Arbitrum necessity and pilot willingness.
+- The 25 November initial funnel is also recorded: receivables/private-credit operations, RWA collateral verification, agentic financial infrastructure, AI-powered RWA credit infrastructure and LatAm agentic PayFi. These were exploratory and are not revived as generic product candidates.
+
+**Evidence limits:** this is recovered ChatGPT conversation content, not the AshnaAI export or a source-level re-audit. Full source URLs, full Luna transcript and underlying score calculations are unavailable. Do not use the unverified numeric claims externally. No outreach, customer interviews, paid pilots or WTP confirmations are claimed. No product selected and no implementation GO.
