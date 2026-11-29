@@ -1,3 +1,17 @@
+# Selected hackathon candidate — D-089: PortaMargin (29 November 2026)
+
+**PortaMargin — Default-Day Client Portability Network.**
+- Hackathon build candidate: **GO**
+- Commercial product: **WATCH**
+- Production deployment: **NOT AUTHORIZED**
+- Coding: **not yet authorized**; next step is MVP architecture and demo specification.
+
+PortaMargin prepares and drills client-portability cases for CCP clearing-member default scenarios. It is not a CCP, collateral optimizer, custodian, marketplace or legal-process replacement. The MVP uses synthetic data, keeps sensitive positions/documents offchain, and anchors package hashes, participant approvals, deadlines, state transitions and evidence events on Arbitrum.
+
+Positioning: **pre-default portability readiness and independent cross-party drill evidence.**
+
+The commercial gap and buyer demand remain unvalidated. User-provided CME/Eurex timing claims and event rules must be rechecked against primary official sources before public use. See [D-089](research/D089_PORTAMARGIN_HACKATHON_BUILD_CANDIDATE_2026-11-29.md).
+
 # Current execution reset — D-088 (29 November 2026)
 
 **Buildathon-first delivery is now the priority.** The prior research-heavy process did not produce a working submission and was poorly matched to the user's objective of competing for Open House prize money. Stop broad scans and repeated NO-GO loops. Reuse existing evidence/assets, compare no more than three concrete buildable directions, select provisionally, and build an end-to-end Arbitrum-native MVP. Full PMF proof is not a prerequisite for a hackathon prototype.
