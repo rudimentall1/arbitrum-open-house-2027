@@ -1,6 +1,6 @@
 > **Canonical status (29 November 2026; recovered conversation update): NO PRODUCT SELECTED · NO IMPLEMENTATION GO.** D-071 AI-agent accountability = WATCH; D-072 RainShield = WATCH only after red-team; D-073 reinsurance collateral = NO-GO; D-074 conditional B2B stablecoin treasury = research lead only (68/100); D-075 Evidence-Bound Trade Settlement = WATCH only (66/100). D-075 is the latest bounded validation lead, not an approved product. See [recovered research D-072–D-075](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md). The earlier D-068–D-071 synthesis was incomplete and is superseded as the latest-chat summary, not deleted.
 
-> **Current canonical status (29 November 2026; supersedes earlier dated status below): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-068 dMRV = NO-GO; D-069 CBAM = NO-GO as Arbitrum thesis; D-070 generic energy-flexibility verification/settlement = NO-GO; D-071 AI-agent security / cross-organization commercial accountability = WATCH only. No product has been selected. See [latest synthesis](research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md).
+> **Current canonical status (29 November 2026; supersedes earlier dated status below): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-068 dMRV = NO-GO; D-069 CBAM = NO-GO as Arbitrum thesis; D-070 generic energy-flexibility verification/settlement = NO-GO; D-071 AI-agent security / cross-organization commercial accountability = WATCH only; D-072 RainShield / generic parametric climate payout rail = NO-GO, with split settlement retained as an exploratory lead (not WATCH). No product has been selected. See [latest synthesis](research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md) and [D-072](research/D072_BRAZIL_PARAMETRIC_CLIMATE_PROTECTION_RAIL_KILL_TEST_2026-11-29.md).
 
 # Project context
 
@@ -227,3 +227,12 @@ Canonical state remains **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTH
 
 General average is a real multi-party process: after a casualty, cargo interests provide bonds and insurer guarantees or cash deposits to secure eventual contributions and obtain cargo release; the appointed adjuster later collects evidence and prepares the adjustment. **NO-GO** for a generic Arbitrum portal, registry, tokenized guarantee/deposit or settlement layer. RHL already has a security-collection portal; Charles Taylor describes dedicated technology and a client portal; CMI/IUMI/ICS provide approved standard forms; carriers and marine claims administrators cover adjacent operations. The adjuster remains the professional decision-maker and deposits require legally compliant custody. No residual buyer exception, quantified cost, budget owner, WTP or material shared-state requirement established. Full report: [D-067](research/D067_GENERAL_AVERAGE_SECURITY_COLLECTION_AND_ADJUSTMENT_2026-11-28.md). No outreach or implementation. Canonical status unchanged.
 
+
+
+## Latest decision — D-072 RainShield parametric climate protection (29 November 2026)
+
+RainShield is **NO-GO as the selected product**. Parametric trigger-and-payout workflows already exist, including blockchain-native offerings from Etherisc and agricultural products from Arbol. FGV's PSR statistics confirm a small, growing Brazilian segment but not demand for another settlement layer; FGV identifies basis risk, data quality/coverage and farmer understanding as core adoption barriers. Pix weakens a speed-only stablecoin thesis. Brazil Law 15.040/2024 reserves insurance contracting and claims/coverage decisions to authorised insurers.
+
+A possible downstream workflow—splitting an insurer-approved payout among farmer, lender and input supplier—is an exploratory lead only, not WATCH. No buyer, quantified cost, residual incumbent gap, paid pilot, legal capital/custody model or material Arbitrum requirement is established. Do not implement.
+
+Full report: [D-072](research/D072_BRAZIL_PARAMETRIC_CLIMATE_PROTECTION_RAIL_KILL_TEST_2026-11-29.md). Canonical status remains **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED**; D-071 remains the only WATCH.
