@@ -1,6 +1,16 @@
 # Current project state — 29 November 2026
 
-**Canonical state: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. No active WATCH hypothesis.** D-084 is closed NO-GO by D-085; D-075 is closed NO-GO by D-083; D-071 is closed NO-GO by D-081. No outreach without explicit permission.
+**Canonical state: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. No active WATCH hypothesis.** D-086 confirms no new product candidate from the latest Nitro issue scan. D-084 is closed NO-GO by D-085; D-075 is closed NO-GO by D-083; D-071 is closed NO-GO by D-081. No outreach without explicit permission.
+
+## Latest completed reconciliation — D-086
+- [x] Reviewed Nitro #4736, #4785, #4729, #4788 and #4770 issue bodies and available comments.
+- [x] Mapped archive-node tracing/memory and reconnect defects to existing D-011/D-013 decisions.
+- [x] Mapped wrong-height eth_getLogs to existing D-024; no new candidate created.
+- [x] Rechecked official Arbitrum monitoring and sequencer troubleshooting plus RouteMesh, Alchemy and RPCNode alternatives.
+- [x] Confirmed no new independent buyer, quantified recurring loss, budget owner, WTP or pilot evidence.
+- [x] Created [D-086 reconciliation report](research/D086_NITRO_ISSUE_SCAN_RECONCILIATION_NO_NEW_PRODUCT_2026-11-29.md).
+
+**Stop rule:** do not continue scanning Nitro issues or generic RPC categories. Reopen only on new primary evidence meeting the buyer/problem/cost/substitute/pilot gate. No implementation without explicit GO.
 
 ## Completed latest kill-tests
 
