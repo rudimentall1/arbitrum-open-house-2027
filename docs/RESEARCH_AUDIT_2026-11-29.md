@@ -70,6 +70,10 @@ This audit reviewed the current remote `main` versions of README.md, PROJECT_CON
 6. **Do not restart broad scanning after every NO-GO.** Validate D-071 and D-075 with bounded kill-tests; if both fail, record the result and decide deliberately whether to reopen discovery.
 7. **No outreach without explicit user permission.** No code, dependencies, tests, CI, infrastructure or deployment without separate implementation authorization.
 
+## Additional primary-source recheck — D-071/D-075
+
+A subsequent focused source pass is recorded in [D071_D075_PRIMARY_SOURCE_COMPETITOR_RECHECK_2026-11-29.md](../research/D071_D075_PRIMARY_SOURCE_COMPETITOR_RECHECK_2026-11-29.md). It verifies AP2 signed mandates/receipts, Visa Intelligent Commerce controls and Mastercard's Agent Pay Trust Framework. For D-075 it identifies a particularly close STANDAGE/Digitrad conditional payment + eBL workflow, a Caravel documentary-escrow signal (site private preview; deployment unverified), Trustless Work milestone escrow, CargoX title-document transfer and BVNK payment infrastructure. This strengthens the competitive kill-test but does not itself establish that every trade corridor is served. D-075 remains WATCH only until one specific underserved corridor and recurring buyer exception are proven.
+
 ## Required next work
 
 ### D-071 — one real inter-company agent transaction
