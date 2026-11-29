@@ -1408,3 +1408,23 @@ Continue only the bounded D-075 kill-test. If no specific underserved trade corr
 
 ### Next step
 Begin one bounded, issue-driven Arbitrum operational-problem discovery pass from fresh primary-source evidence. Require a plausible named buyer and a specific costly workflow before promoting any hypothesis. No outreach without explicit permission.
+
+
+## D-086 — Nitro issue-scan reconciliation (29 November 2026)
+
+### Completed
+- Reviewed GitHub issues #4736, #4785, #4729, #4788 and #4770, including available comments.
+- Reconciled them against existing decisions D-009–D-026 instead of creating duplicate hypotheses.
+- Checked current official Arbitrum monitoring, Nitro node monitoring and sequencer troubleshooting documentation.
+- Checked current public RPC correctness/freshness and benchmarking alternatives (RouteMesh, Alchemy, RPCNode.IO).
+- Created [D-086](../research/D086_NITRO_ISSUE_SCAN_RECONCILIATION_NO_NEW_PRODUCT_2026-11-29.md).
+
+### Decision
+- **D-086: NO-GO for a new generic Nitro/RPC reliability product.** No new WATCH created.
+- D-011/D-013/D-024 already cover the technical classes surfaced; D-026 buyer-validation stop rule remains applicable.
+- No new buyer, quantified recurring cost, budget owner, WTP or pilot evidence.
+- No outreach, implementation or infrastructure changes.
+
+### Verification
+- Created D-086 report and updated README, PROJECT_CONTEXT, TASKS, DECISIONS, RESEARCH_LOG and this checkpoint on remote main.
+- Documentation-only changes; no app tests, lint or build run.
