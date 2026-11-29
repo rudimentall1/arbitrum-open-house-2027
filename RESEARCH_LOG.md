@@ -655,7 +655,7 @@ Law 15.040/2024 is a material boundary: only authorised entities may contract in
 
 **Decision:** NO-GO for RainShield as selected product or generic Arbitrum parametric payout rail. A narrower multi-beneficiary split-settlement workflow (farmer/lender/input supplier) is retained only as an exploratory lead, not WATCH. There is no buyer, budget, measured cost, real workflow, pilot willingness or material Arbitrum requirement yet. If conventional claims/ERP/bank/Pix systems solve it, do not use blockchain.
 
-Full report: [D-080](research/D080_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md). Sources and limitations are recorded in the report. No outreach or implementation. Canonical status remains **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED**; D-071 remains the only WATCH.
+Full report: [D-080](research/D080_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md). Sources and limitations are recorded in the report. No outreach or implementation. Canonical status remains **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED**; D-071 and D-075 remain WATCH.
 
 
 ## Follow-up research — D-078/D-079 (29 November 2026)
