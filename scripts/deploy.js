@@ -1,23 +1,24 @@
 import hre from "hardhat";
 
-if (hre.network.name !== "arbitrumSepolia" && hre.network.name !== "localhost" && hre.network.name !== "hardhat") {
-  throw new Error(`Unsupported deployment network: ${hre.network.name}`);
-}
-if (hre.network.name === "arbitrumSepolia" && (!process.env.ARBITRUM_SEPOLIA_RPC_URL || !process.env.DEPLOYER_PRIVATE_KEY)) {
-  throw new Error("Arbitrum Sepolia deployment requires ARBITRUM_SEPOLIA_RPC_URL and DEPLOYER_PRIVATE_KEY");
-}
-const [deployer, replacement, client] = await hre.ethers.getSigners();
-if (!deployer || !replacement || !client) throw new Error("Three distinct test wallets are required for demo deployment");
-const addresses = [deployer.address, replacement.address, client.address].map((x) => x.toLowerCase());
-if (new Set(addresses).size !== 3) throw new Error("Deployment requires three distinct participant wallet addresses");
+const networkName = hre.network.name;
+if (!["arbitrumSepolia", "localhost", "hardhat"].includes(networkName)) throw new Error(`Unsupported deployment network: ${networkName}`);
+if (networkName === "arbitrumSepolia" && (!process.env.ARBITRUM_SEPOLIA_RPC_URL || !process.env.DEPLOYER_PRIVATE_KEY)) throw new Error("Arbitrum Sepolia requires ARBITRUM_SEPOLIA_RPC_URL and DEPLOYER_PRIVATE_KEY");
+const [deployer, localReplacement, localClient] = await hre.ethers.getSigners();
+if (!deployer) throw new Error("A deployer signer is required");
+const replacementAddress = process.env.REPLACEMENT_MEMBER_ADDRESS ?? (networkName === "arbitrumSepolia" ? "" : localReplacement?.address);
+const clientAddress = process.env.CLIENT_WALLET_ADDRESS ?? (networkName === "arbitrumSepolia" ? "" : localClient?.address);
+if (!replacementAddress || !clientAddress) throw new Error("Set distinct REPLACEMENT_MEMBER_ADDRESS and CLIENT_WALLET_ADDRESS for testnet (or use local Hardhat signers)");
+const participants = [deployer.address, hre.ethers.getAddress(replacementAddress), hre.ethers.getAddress(clientAddress)];
+if (new Set(participants.map((x) => x.toLowerCase())).size !== 3) throw new Error("Deployment requires three distinct participant wallet addresses");
 const latest = await hre.ethers.provider.getBlock("latest");
 const deadline = BigInt(latest.timestamp) + 86400n;
 const caseId = hre.ethers.id(process.env.CASE_ID ?? "PORTAMARGIN-SYNTHETIC-DEMO-001");
 const Factory = await hre.ethers.getContractFactory("PortabilityCase");
-const contract = await Factory.deploy(caseId, deployer.address, replacement.address, client.address, deadline);
+const contract = await Factory.deploy(caseId, participants[0], participants[1], participants[2], deadline);
 await contract.waitForDeployment();
 const deploymentTx = contract.deploymentTransaction();
 const receipt = await deploymentTx.wait();
 const network = await hre.ethers.provider.getNetwork();
-if (hre.network.name === "arbitrumSepolia" && network.chainId !== 421614n) throw new Error(`Wrong chain ID ${network.chainId}; expected 421614`);
-console.log(JSON.stringify({ network: hre.network.name, chainId: network.chainId.toString(), address: await contract.getAddress(), caseId, deadline: deadline.toString(), participants: addresses, deploymentTx: deploymentTx.hash, blockNumber: receipt.blockNumber, explorer: `https://sepolia.arbiscan.io/address/${await contract.getAddress()}` }, null, 2));
+if (networkName === "arbitrumSepolia" && network.chainId !== 421614n) throw new Error(`Wrong chain ID ${network.chainId}; expected 421614`);
+const address = await contract.getAddress();
+console.log(JSON.stringify({ network: networkName, chainId: network.chainId.toString(), address, caseId, deadline: deadline.toString(), participants, deploymentTx: deploymentTx.hash, blockNumber: receipt.blockNumber, explorer: `https://sepolia.arbiscan.io/address/${address}` }, null, 2));
