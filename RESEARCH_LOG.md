@@ -656,3 +656,13 @@ Law 15.040/2024 is a material boundary: only authorised entities may contract in
 **Decision:** NO-GO for RainShield as selected product or generic Arbitrum parametric payout rail. A narrower multi-beneficiary split-settlement workflow (farmer/lender/input supplier) is retained only as an exploratory lead, not WATCH. There is no buyer, budget, measured cost, real workflow, pilot willingness or material Arbitrum requirement yet. If conventional claims/ERP/bank/Pix systems solve it, do not use blockchain.
 
 Full report: [D-072](research/D072_BRAZIL_PARAMETRIC_CLIMATE_PROTECTION_RAIL_KILL_TEST_2026-11-29.md). Sources and limitations are recorded in the report. No outreach or implementation. Canonical status remains **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED**; D-071 remains the only WATCH.
+
+
+## Follow-up research — D-076/D-077 (29 November 2026)
+
+- **D-076 EV charging roaming/clearing:** NO-GO for a generic Arbitrum product. Hubject, Gireve and e-clearing.net plus GreenFlux and Virta cover material parts of roaming, session exchange, reconciliation, disputes and settlement. No named buyer-side exception, incremental cost, budget owner or material shared-state requirement established.
+- **D-077 decentralized GPU/compute marketplace:** NO-GO for another generic marketplace/provider-discovery/escrow wrapper. Akash, VirtEngine, Gensyn and ARL Protocol already overlap marketplace, escrow, usage verification or compute verification capabilities. No paid buyer workload, differentiated gap or Arbitrum-specific advantage established.
+- **D-071 agentic commerce follow-up:** AP2, Visa Agentic Commerce and Mastercard Agent Pay Trust Framework make generic agent authorization/payment/trust infrastructure a poor thesis. D-071 remains WATCH only for the unproven inter-company commercial accountability exception.
+- **D-070 correction:** generic energy-flexibility verification/reconciliation/settlement remains NO-GO per the incumbent recheck; do not carry forward a conversational WATCH label without new primary buyer evidence.
+- **Evidence boundary:** conversation-recovered desk research only. Direct URLs and source excerpts for this follow-up were not preserved; independently verify before external use. No outreach, interviews, paid pilots or WTP confirmations.
+- Full report: [research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md](research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
