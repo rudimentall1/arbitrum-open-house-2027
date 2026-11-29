@@ -1,3 +1,21 @@
+## D-089 — Select PortaMargin as the sole hackathon build candidate (29 November 2026)
+
+- **Status:** Accepted; hackathon candidate GO.
+- **Decision:** Select PortaMargin — Default-Day Client Portability Network — as the sole Arbitrum Open House São Paulo 2027 hackathon build candidate.
+- **Product boundary:** Pre-default portability readiness and independent cross-party drill evidence for CCP clearing-member default scenarios. Not a CCP replacement, collateral optimizer, custody product, token marketplace or legal-process replacement.
+- **Hackathon status:** GO for product selection and MVP design.
+- **Commercial status:** WATCH; no buyer interviews, WTP, pilot or validated market gap are established by this decision.
+- **Production status:** NOT AUTHORIZED.
+- **Implementation authorization:** This decision authorizes the focused architecture/data-model/threat-model/screen-flow/demo-script phase only. Coding and deployment require a separate explicit GO.
+- **Arbitrum role:** Shared state machine and evidence/event layer for package commitments, role-gated approvals, deadlines, state transitions and exceptions; sensitive positions and documents remain offchain.
+- **Demo:** Synthetic data; successful porting path, missing/stale evidence block, unauthorized actor rejection, package hash/version mismatch, and deadline/exception outcome.
+- **Evidence boundary:** CME/Eurex timing claims, event terms and competitor gap are user-provided research claims and must be checked against primary sources before public use. No legal or production effectiveness is implied.
+- **Constraints:** No outreach, paid services, mainnet deployment, real assets or real-fund handling without explicit permission.
+- **Rationale:** Strong hackathon demonstration and institutional risk/collateral relevance while keeping a narrow, buildable workflow; commercial whitespace remains a hypothesis.
+- See [D-089 report](research/D089_PORTAMARGIN_HACKATHON_BUILD_CANDIDATE_2026-11-29.md).
+
+---
+
 ## D-088 — Buildathon-first execution reset (29 November 2026)
 
 - **Status:** Accepted as the current operating mode.
