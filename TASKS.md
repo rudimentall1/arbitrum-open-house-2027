@@ -1,6 +1,15 @@
 # Current project state — 29 November 2026
 
-**Canonical state: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. No active WATCH hypothesis.** D-086 confirms no new product candidate from the latest Nitro issue scan. D-084 is closed NO-GO by D-085; D-075 is closed NO-GO by D-083; D-071 is closed NO-GO by D-081. No outreach without explicit permission.
+**Canonical state: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. No active WATCH hypothesis.** D-087 closes D-074 NO-GO; D-086 confirms no new product candidate from the latest Nitro issue scan. D-084 is closed NO-GO by D-085; D-075 is closed NO-GO by D-083; D-071 is closed NO-GO by D-081. No outreach without explicit permission.
+
+## Latest completed kill-test — D-087
+- [x] Rechecked conditional B2B stablecoin treasury against PayKeeper's escrow API, licensing disclosures and trade use case.
+- [x] Compared Tempest's conditional trade-finance/eBL/inspection/ERP proposition and Taysiro's signed PO/delivery-release workflow.
+- [x] Confirmed Circle and Fireblocks already market generic corporate treasury controls and approvals.
+- [x] Tested whether a buyer-specific recurring gap, budget, pilot, verifier/legal route or material Arbitrum requirement is evidenced; none was found.
+- [x] Closed D-074 NO-GO; see [D-087 report](research/D087_D074_CONDITIONAL_B2B_STABLECOIN_TREASURY_NO_GO_2026-11-29.md).
+
+**Stop rule:** do not continue generic stablecoin treasury, conditional escrow, trade-settlement or vendor scans. Reopen only on new primary evidence from a named buyer meeting the existing problem/cost/budget/pilot/Arbitrum gate.
 
 ## Latest completed reconciliation — D-086
 - [x] Reviewed Nitro #4736, #4785, #4729, #4788 and #4770 issue bodies and available comments.
@@ -52,7 +61,7 @@ D-084 is closed. No active WATCH or selected product remains. No outreach or imp
 ## Other latest decisions
 - [x] D-072 generic RainShield closed NO-GO by D-080; split-beneficiary payout remains exploratory only.
 - [x] D-073 reinsurance collateral coordination NO-GO.
-- [x] D-074 conditional B2B stablecoin treasury remains a research lead only (68/100 conversational score, not validated).
+- [x] D-074 conditional B2B stablecoin treasury closed NO-GO by D-087; 68/100 conversational score was unrevalidated.
 - [x] D-078 EV charging roaming/clearing NO-GO.
 - [x] D-079 generic decentralized GPU/compute marketplace NO-GO.
 - [x] D-070 energy-flexibility verification/settlement NO-GO.
