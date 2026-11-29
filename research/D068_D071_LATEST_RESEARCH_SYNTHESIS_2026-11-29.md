@@ -1,3 +1,5 @@
+> **Correction (29 November 2026):** This report was not a complete consolidation of the latest four research conversations. It omitted later D-072–D-075 research and the 25 November initial candidate funnel. It is retained as the D-068–D-071 report only. The corrective report is [RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md](RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md).
+
 # Latest research synthesis — D-068 to D-071 (29 November 2026)
 
 ## Scope and evidence boundary
