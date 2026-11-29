@@ -677,3 +677,15 @@ Canonical state after D-078/D-079: **NO PRODUCT SELECTED · NO GO · NO IMPLEMEN
 - **Arbitrum fit:** possible if independent operators require an enforceable shared readiness state; not established. Signed attestations/CI/dashboard may be sufficient.
 - **Next gate:** validate one named chain owner with multiple independent operators/providers, recurring costly coordination, and a material need for independent attestation. If absent, close NO-GO. No outreach without explicit permission.
 - **Evidence:** [D-084 report](research/D084_ORBIT_UPGRADE_READINESS_AND_CROSS_OPERATOR_COMPATIBILITY_2026-11-29.md); Nitro #4717 https://github.com/OffchainLabs/nitro/issues/4717; #4736 https://github.com/OffchainLabs/nitro/issues/4736; #4771 https://github.com/OffchainLabs/nitro/issues/4771; nitro-contracts #287 https://github.com/OffchainLabs/nitro-contracts/issues/287; official upgrade runbook https://developer.arbitrum.io/launch-arbitrum-chain/operate/upgrade-runbook; monitoring https://developer.arbitrum.io/launch-arbitrum-chain/operate/monitoring.
+
+
+## D-085 — D-084 Orbit readiness buyer/operator-model kill-test (29 November 2026)
+
+- **Status:** NO-GO; closes D-084.
+- **Decision:** Do not build a generic Orbit upgrade-readiness dashboard, checklist, attestation registry or on-chain quorum gate.
+- **Evidence:** Robinhood Chain's official node guide documents a permissioned BoLD validator set requiring allowlist inclusion and a 1 WETH bond. Its separate RPC provider list names infrastructure endpoints but does not establish independent validator operators coordinating upgrades. Arbitrum's official RaaS directory, upgrade runbook and monitoring suite cover substantial operations scope; Gelato also markets automated upgrades and 24/7 management. The July 2026 Robinhood Nitro release mismatch was real and maintainer-confirmed, but it does not prove a recurring buyer-paid readiness gap.
+- **Missing:** named buyer, multi-operator validator workflow, repeated costly incidents, quantified loss, budget owner, WTP, pilot willingness and material Arbitrum quorum requirement.
+- **Evidence boundary:** public docs and GitHub issue evidence only; no customer contact, interview, pilot or spend data. Failure to find public evidence is not proof no private pain exists.
+- **Primary report:** [D-085](research/D085_ORBIT_UPGRADE_READINESS_BUYER_KILL_TEST_AND_D084_NO_GO_2026-11-29.md).
+
+Canonical state remains **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. No active WATCH hypothesis.** Next discovery must be a bounded, issue-driven search for a new Arbitrum operational problem; do not revive closed hypotheses or conduct outreach without explicit permission.
