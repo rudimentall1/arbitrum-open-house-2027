@@ -6,7 +6,7 @@ This report records the follow-up desk research summarized in the 29 November re
 
 The report also records an update to D-071 (agentic commerce). It does not create a new candidate or change D-071's WATCH status.
 
-## D-076 — EV charging roaming and clearing
+## D-078 — EV charging roaming and clearing
 
 ### Hypothesis screened
 
@@ -29,7 +29,7 @@ Charging-session facts originate in chargers, roaming platforms and operator sys
 
 Reopen only if a named operator demonstrates a recurring exception outside existing roaming/clearing providers, quantifies the incremental cost and identifies a multi-party action for which public shared state is materially better than existing APIs and clearing arrangements.
 
-## D-077 — Decentralized GPU/compute marketplace
+## D-079 — Decentralized GPU/compute marketplace
 
 ### Hypothesis screened
 
