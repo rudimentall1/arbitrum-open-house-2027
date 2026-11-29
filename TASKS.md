@@ -1,3 +1,38 @@
+# Current execution state — D-089 PortaMargin (29 November 2026)
+
+**Selected sole hackathon candidate: PortaMargin. Hackathon MVP: GO. Commercial: WATCH. Production: NOT AUTHORIZED. Coding: NOT YET AUTHORIZED.** Next step is MVP architecture and demo specification, not more market scanning and not immediate coding.
+
+## Product scope
+Pre-default client-portability readiness and cross-party drill evidence for CCP clearing members. Keep sensitive positions/documents offchain; anchor package commitments, participant approvals, deadlines, state transitions and evidence events on Arbitrum. Synthetic demo only.
+
+## Next tasks — design phase
+- [ ] Define actor/role matrix: defaulting member, client, replacement member, custodian, CCP observer/admin.
+- [ ] Define case state machine, allowed transitions, terminal states and exception states.
+- [ ] Define synthetic portability package schema and version/hash commitment format.
+- [ ] Define deterministic readiness rules, freshness windows and duplicate/stale evidence behavior.
+- [ ] Define threat model: unauthorized transitions, replay, role confusion, package substitution, deadline manipulation and misleading evidence.
+- [ ] Specify Arbitrum Sepolia contract boundaries and offchain demo service/UI without unnecessary dependencies.
+- [ ] Finalize screen flow and demo script with success, missing/stale evidence, unauthorized actor and package-tampering paths.
+- [ ] Verify official Open House rules and primary CME/Eurex timing sources before public claims.
+
+## After explicit implementation GO
+- [ ] Implement the smallest end-to-end Arbitrum Sepolia vertical slice.
+- [ ] Test role gating, state transitions, deadline boundaries, replay/duplicate handling and hash/version mismatch.
+- [ ] Demonstrate successful PORTING_COMPLETED and blocked/exception/SLA outcome.
+- [ ] Export reproducible evidence package and document setup/demo.
+- [ ] Prepare pitch and submission materials.
+
+## Constraints
+- No external outreach without explicit permission.
+- No paid services, paid infrastructure, mainnet deployment, real assets or real-fund handling without explicit permission.
+- Do not upload sensitive positions, legal documents or client records onchain.
+- Do not claim buyer validation, legal enforceability, production adoption or prize likelihood.
+- Do not treat a short demo countdown as a literal CME/Eurex operational SLA.
+
+See [D-089](research/D089_PORTAMARGIN_HACKATHON_BUILD_CANDIDATE_2026-11-29.md).
+
+---
+
 # Current execution state — D-088 (29 November 2026)
 
 **Priority: deliver a working Arbitrum Open House MVP. Stop unbounded research.** The previous process over-emphasized PMF proof and repeated NO-GO decisions before producing a buildable artifact. This was a process failure relative to the user's goal of competing for prize money. A hackathon prototype may proceed on a provisional product choice; buyer validation is not a prerequisite for the first working demo.
