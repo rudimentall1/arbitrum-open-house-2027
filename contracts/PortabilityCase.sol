@@ -67,5 +67,15 @@ contract PortabilityCase {
             && approvedPackageHash[Role.REPLACEMENT_MEMBER] == caseData.packageHash && approvedPackageVersion[Role.REPLACEMENT_MEMBER] == caseData.packageVersion
             && approvedPackageHash[Role.CLIENT] == caseData.packageHash && approvedPackageVersion[Role.CLIENT] == caseData.packageVersion;
     }
-    function _transition(State next, bytes32 reason) internal { State previous = caseData.state; caseData.state = next; emit StateTransition(previous, next, msg.sender, reason); }
+    function _transition(State next, bytes32 reason) internal {
+        State previous = caseData.state;
+        bool allowed =
+            (previous == State.DRAFT && (next == State.COMMITTED || next == State.EXCEPTION)) ||
+            (previous == State.COMMITTED && (next == State.PORTING_WINDOW_OPEN || next == State.EXCEPTION)) ||
+            (previous == State.PORTING_WINDOW_OPEN && (next == State.PORTING_COMPLETED || next == State.EXCEPTION || next == State.SLA_BREACHED)) ||
+            (previous == State.EXCEPTION && next == State.COMMITTED);
+        if (!allowed) revert InvalidState();
+        caseData.state = next;
+        emit StateTransition(previous, next, msg.sender, reason);
+    }
 }
