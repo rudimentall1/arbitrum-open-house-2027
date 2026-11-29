@@ -1,39 +1,40 @@
-# Current bounded queue — 29 November 2026
+# Current project state — 29 November 2026
 
-**Canonical state: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-075 is the only remaining WATCH hypothesis. D-071 is closed NO-GO after the A2CN direct-competitor recheck. No outreach without explicit permission.
+**Canonical state: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. No active WATCH hypothesis.** D-075 is closed NO-GO by D-083. D-071 is closed NO-GO by D-081. No outreach without explicit permission.
 
-## D-071 — inter-company agentic commercial accountability (CLOSED — NO-GO)
+## Completed latest kill-tests
+
+### D-071 — inter-company agentic commercial accountability (CLOSED — NO-GO)
 - [x] Rechecked primary A2CN repository, protocol, evidence model and Shopware case study.
 - [x] Confirmed direct overlap with cross-company negotiation, mandate context, signed acts, bilateral transaction records, terminal evidence and post-commitment dispute messages.
 - [x] Distinguished technical experiments from production adoption: Shopware tests used simulated buyers and were not production deployments.
-- [x] Recorded residual limits: neutral custody planned; legal interpretation/payment settlement outside protocol; reference implementation Level 1 with documented enforcement gaps.
 - [x] Found no recurring production dispute, quantified buyer loss, named budget owner, pilot willingness or material Arbitrum requirement.
-- [x] Closed generic D-071 product thesis NO-GO. Reopen only on a buyer-backed post-commitment dispute outside A2CN and conventional enterprise systems.
-- [x] Added [D-081 research report](research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md).
+- [x] Closed generic D-071 product thesis NO-GO. Reopen only on new buyer-backed evidence outside A2CN and conventional enterprise systems.
+- [x] [D-081 research report](research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md).
 
-## D-075 — Evidence-Bound Trade Settlement (WATCH)
-- [x] Screen Brazil–China soybean exports as one candidate corridor; result is preliminary only, not product validation. See [D-082 report](research/D082_BRAZIL_CHINA_SOYBEAN_TRADE_CORRIDOR_PRELIMINARY_SCREEN_2026-11-29.md).
-- [ ] Validate multiple shipments, a budget-owning buyer and quantified recurring cost before promoting this corridor.
-- [ ] Distinguish the March 2026 phytosanitary disruption cluster from a persistent structural workflow problem; do not extrapolate a one-off shock.
-- [ ] Identify whether the gap is documentary discrepancy, inspection/certificate timing, demurrage allocation, financing, or claims handling; do not combine these into a generic settlement product.
-- [ ] Select one specific trade corridor, commodity and transaction workflow; name the payer and budget-owning role.
-- [ ] Kill-test the exact workflow against STANDAGE/Digitrad Payments, Caravel, CargoX, Trustless Work, BVNK and incumbent eBL/bank systems. Do not treat generic conditional escrow, eBL transfer or stablecoin payout as whitespace.
-- [ ] Separate verified deployment from product claims: STANDAGE says Digitrad Payments is being built with a Japanese bank; its 500+ client / 7,060 buyer figures refer to Boueki Cloud, not Digitrad Payments. Caravel's public site is currently private preview; search-indexed descriptions are not proof of production.
-- [ ] Obtain redacted recurring cases involving delivery/title/inspection conditions, partial payment, disputes or reconciliation; quantify frequency, delay, loss and manual work.
-- [ ] Identify the accountable independent verifier and contractual responsibility for erroneous or disputed evidence.
-- [ ] Identify the regulated payment/escrow/custody provider and validate the jurisdiction-specific legal treatment of conditional release, holds, refunds and partial settlement.
-- [ ] Recheck direct competitors and adjacent providers against the exact workflow, not category labels.
-- [ ] Demonstrate why existing eBL platforms, APIs, signed attestations, bank rails and conventional escrow are insufficient and why Arbitrum shared execution is materially required.
-- [ ] If payer/budget, real workflow, regulated execution or chain-necessity gates fail, close NO-GO. No outreach without permission.
+### D-075 — Evidence-Bound Trade Settlement (CLOSED — NO-GO)
+- [x] Rechecked primary-source competitors: STANDAGE/Digitrad Payments, Caravel, CargoX, Trustless Work, BVNK, banks and eBL/document workflows.
+- [x] Screened Brazil–China soybean exports as a candidate corridor in D-082.
+- [x] Confirmed the March 2026 phytosanitary disruption was described as resolved by MAPA's responsible official in September 2026.
+- [x] Confirmed MAPA already operates SIGVIG 3.0 and SHIVA electronic certificate systems, official authenticity checks and ePhyto interoperability.
+- [x] Distinguished USDA-reported freight inflation/congestion drivers from a software/documentary settlement problem.
+- [x] Found no buyer-backed recurring exception, budget owner, quantified addressable loss, pilot willingness, lawful product execution route or material Arbitrum requirement.
+- [x] Closed D-082 corridor and D-075 generic thesis NO-GO.
+- [x] [D-082 corridor screen](research/D082_BRAZIL_CHINA_SOYBEAN_TRADE_CORRIDOR_PRELIMINARY_SCREEN_2026-11-29.md).
+- [x] [D-083 kill-test and closure report](research/D083_BRAZIL_CHINA_SOYBEAN_CORRIDOR_KILL_TEST_AND_D075_NO_GO_2026-11-29.md).
+
+## Next work
+
+No product hypothesis is currently active. Start the next discovery cycle only from a new, specific operational problem supported by primary evidence. Keep it bounded: identify the affected operator, recurring failure, measurable consequence, existing workaround/incumbents and a plausible Arbitrum-specific reason before promoting a WATCH. Do not revive closed hypotheses or restart an unbounded sector scan. No outreach or implementation without explicit authorization.
 
 ## Other latest decisions
-- [x] D-072 generic RainShield closed NO-GO by D-080; split-beneficiary payout remains exploratory only, not WATCH.
+- [x] D-072 generic RainShield closed NO-GO by D-080; split-beneficiary payout remains exploratory only.
 - [x] D-073 reinsurance collateral coordination NO-GO.
-- [x] D-074 conditional B2B stablecoin treasury retained as a precursor research lead only (68/100 conversational score, not validated).
+- [x] D-074 conditional B2B stablecoin treasury remains a research lead only (68/100 conversational score, not validated).
 - [x] D-078 EV charging roaming/clearing NO-GO.
 - [x] D-079 generic decentralized GPU/compute marketplace NO-GO.
-- [x] D-070 energy-flexibility verification/settlement remains NO-GO.
-- [x] Correct D-078/D-079 report filename and links; D-076/D-077 remain unassigned.
+- [x] D-070 energy-flexibility verification/settlement NO-GO.
+- [x] D-076/D-077 remain unassigned IDs.
 
 Full current audit: [docs/RESEARCH_AUDIT_2026-11-29.md](docs/RESEARCH_AUDIT_2026-11-29.md).
 
