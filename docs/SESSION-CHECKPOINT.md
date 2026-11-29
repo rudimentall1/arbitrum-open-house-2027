@@ -1371,6 +1371,7 @@ Continue only the bounded D-075 kill-test. If no specific underserved trade corr
 - Additional operator reports document archive-node crashes/RPC memory growth and tracing correctness issues on Orbit chain 4663, but these do not establish recurring demand for a separate product.
 - Official Arbitrum already documents a five-part upgrade compatibility runbook, monitoring scripts, node metrics and a WIP chain verification script.
 - RaaS providers listed by Arbitrum include QuickNode, Caldera, Conduit, AltLayer, Gelato, Asphere, Alchemy and Zeeve.
+- Gelato's official Rollups page explicitly advertises 24/7 monitoring/management, automated upgrades, autoscalable RPCs and unified monitoring/alerts; this further narrows generic product whitespace, though these are provider claims rather than independently verified customer outcomes.
 - A narrow possible gap is independent readiness attestation across separately operated nodes/providers before irreversible ArbOS upgrades. No buyer, recurring budget, WTP or need for an on-chain quorum has been established.
 
 ### Decision and next step
