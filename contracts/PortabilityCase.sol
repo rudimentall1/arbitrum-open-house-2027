@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
+/// @notice Synthetic portability lifecycle evidence. No client positions or documents are stored here.
 contract PortabilityCase {
     enum State { DRAFT, COMMITTED, PORTING_WINDOW_OPEN, PORTING_COMPLETED, EXCEPTION, SLA_BREACHED }
     enum Role { DEFAULTING_MEMBER, REPLACEMENT_MEMBER, CLIENT }
@@ -17,7 +18,8 @@ contract PortabilityCase {
 
     bytes32 public immutable caseId;
     CaseData private caseData;
-    mapping(Role => bool) public approvals;
+    mapping(Role => bytes32) public approvedPackageHash;
+    mapping(Role => uint64) public approvedPackageVersion;
     mapping(bytes32 => bool) public usedCommitments;
     mapping(address => Role) private roles;
     mapping(address => bool) public participant;
@@ -57,62 +59,73 @@ contract PortabilityCase {
         _;
     }
 
+    modifier beforeDeadline() {
+        if (block.timestamp >= caseData.deadline) revert DeadlinePassed();
+        _;
+    }
+
     function getCase() external view returns (CaseData memory) { return caseData; }
     function roleOf(address account) external view returns (Role) { return roles[account]; }
+    function approvals(Role role) external view returns (bool) {
+        return approvedPackageHash[role] == caseData.packageHash && approvedPackageVersion[role] == caseData.packageVersion && caseData.packageVersion != 0;
+    }
 
-    function commitPackage(bytes32 packageHash) external onlyRole(Role.DEFAULTING_MEMBER) {
+    function commitPackage(bytes32 packageHash) external onlyRole(Role.DEFAULTING_MEMBER) beforeDeadline {
         if (caseData.state != State.DRAFT && caseData.state != State.EXCEPTION) revert InvalidState();
         if (packageHash == bytes32(0)) revert EmptyCommitment();
         if (usedCommitments[packageHash]) revert DuplicateCommitment();
-        if (block.timestamp >= caseData.deadline) revert DeadlinePassed();
         usedCommitments[packageHash] = true;
         caseData.packageHash = packageHash;
         caseData.packageVersion += 1;
-        approvals[Role.DEFAULTING_MEMBER] = false;
-        approvals[Role.REPLACEMENT_MEMBER] = false;
-        approvals[Role.CLIENT] = false;
         _transition(State.COMMITTED, keccak256("PACKAGE_COMMITTED"));
         emit PackageCommitted(packageHash, caseData.packageVersion, msg.sender);
     }
 
-    function approvePackage(bytes32 packageHash, uint64 version) external {
-        if (!participant[msg.sender]) revert Unauthorized();
+    function approvePackage(bytes32 packageHash, uint64 version) external onlyRole(Role.DEFAULTING_MEMBER) beforeDeadline { _approve(Role.DEFAULTING_MEMBER, packageHash, version); }
+    function approvePackage(bytes32 packageHash, uint64 version) external onlyRole(Role.REPLACEMENT_MEMBER) beforeDeadline { _approve(Role.REPLACEMENT_MEMBER, packageHash, version); }
+    function approvePackage(bytes32 packageHash, uint64 version) external onlyRole(Role.CLIENT) beforeDeadline { _approve(Role.CLIENT, packageHash, version); }
+
+    function _approve(Role role, bytes32 packageHash, uint64 version) internal {
         if (caseData.state != State.COMMITTED && caseData.state != State.PORTING_WINDOW_OPEN) revert InvalidState();
         if (packageHash != caseData.packageHash || version != caseData.packageVersion) revert StalePackage();
-        approvals[roles[msg.sender]] = true;
-        emit ParticipantApproved(roles[msg.sender], packageHash, version, msg.sender);
+        approvedPackageHash[role] = packageHash;
+        approvedPackageVersion[role] = version;
+        emit ParticipantApproved(role, packageHash, version, msg.sender);
     }
 
-    function startDrill() external onlyRole(Role.REPLACEMENT_MEMBER) {
+    function startDrill() external onlyRole(Role.REPLACEMENT_MEMBER) beforeDeadline {
         if (caseData.state != State.COMMITTED) revert InvalidState();
-        if (block.timestamp >= caseData.deadline) revert DeadlinePassed();
+        if (!_allApproved()) revert MissingApproval();
         _transition(State.PORTING_WINDOW_OPEN, keccak256("DRILL_STARTED"));
     }
 
     function evaluateDeadline() external {
         if (caseData.state != State.PORTING_WINDOW_OPEN) revert InvalidState();
-        if (block.timestamp <= caseData.deadline) {
-            emit DeadlineEvaluated(false, caseData.deadline, msg.sender);
-            revert DeadlineNotPassed();
-        }
+        if (block.timestamp < caseData.deadline) revert DeadlineNotPassed();
         _transition(State.SLA_BREACHED, keccak256("SLA_BREACH"));
         emit ExceptionRaised(keccak256("SLA_BREACH"), msg.sender);
         emit DeadlineEvaluated(true, caseData.deadline, msg.sender);
     }
 
-    function completePorting(bytes32 packageHash, uint64 version) external onlyRole(Role.REPLACEMENT_MEMBER) {
+    function completePorting(bytes32 packageHash, uint64 version) external onlyRole(Role.REPLACEMENT_MEMBER) beforeDeadline {
         if (caseData.state != State.PORTING_WINDOW_OPEN) revert InvalidState();
         if (packageHash != caseData.packageHash || version != caseData.packageVersion) revert StalePackage();
-        if (block.timestamp >= caseData.deadline) revert DeadlinePassed();
-        if (!approvals[Role.DEFAULTING_MEMBER] || !approvals[Role.REPLACEMENT_MEMBER] || !approvals[Role.CLIENT]) revert MissingApproval();
+        if (!_allApproved()) revert MissingApproval();
         _transition(State.PORTING_COMPLETED, keccak256("PORTING_COMPLETED"));
     }
 
     function raiseException(bytes32 code) external {
         if (!participant[msg.sender]) revert Unauthorized();
         if (caseData.state == State.PORTING_COMPLETED || caseData.state == State.SLA_BREACHED) revert InvalidState();
+        if (code == bytes32(0)) revert EmptyCommitment();
         _transition(State.EXCEPTION, code);
         emit ExceptionRaised(code, msg.sender);
+    }
+
+    function _allApproved() internal view returns (bool) {
+        return approvedPackageHash[Role.DEFAULTING_MEMBER] == caseData.packageHash && approvedPackageVersion[Role.DEFAULTING_MEMBER] == caseData.packageVersion
+            && approvedPackageHash[Role.REPLACEMENT_MEMBER] == caseData.packageHash && approvedPackageVersion[Role.REPLACEMENT_MEMBER] == caseData.packageVersion
+            && approvedPackageHash[Role.CLIENT] == caseData.packageHash && approvedPackageVersion[Role.CLIENT] == caseData.packageVersion;
     }
 
     function _transition(State next, bytes32 reason) internal {
