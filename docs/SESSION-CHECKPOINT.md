@@ -1197,3 +1197,27 @@ Full report: [research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md](../res
 
 ### Next step
 Perform only the bounded D-075 validation in TASKS.md: named payer/budget owner, recurring real transaction and redacted exceptions, verifier, regulated execution partner, legal jurisdiction, and material Arbitrum advantage. If the gate fails, close NO-GO rather than restarting broad scanning.
+
+
+## Follow-up research — 29 November 2026 (D-076/D-077)
+
+### Completed
+- Screened EV charging roaming/clearing and recorded D-076 NO-GO for a generic Arbitrum product.
+- Screened decentralized GPU/compute marketplaces and recorded D-077 NO-GO for another generic marketplace or escrow wrapper.
+- Refined D-071: AP2, Visa Agentic Commerce and Mastercard Agent Pay Trust Framework cover substantial generic agent authorization/payment/trust capabilities. Only the unproven inter-company commercial accountability exception remains WATCH.
+- Reconciled energy-flexibility status: D-070 remains NO-GO; no WATCH promotion is supported by the current record.
+- Added [research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md](../research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
+
+### Decisions
+- D-076 EV charging roaming/clearing: NO-GO.
+- D-077 generic decentralized GPU/compute marketplace: NO-GO; this does not reject every compute-verification product.
+- D-071 agentic accountability: WATCH only; no product selected.
+- Canonical state remains **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED**.
+
+### Evidence limitations
+- The previous research conversation's citation markers did not preserve direct URLs or complete source excerpts in this update session. The report explicitly marks findings as conversation-recovered desk research, not a fresh source-level audit.
+- No organizations contacted; no buyer interviews, paid pilots or WTP confirmations.
+- No application code, dependencies, tests, build, CI, deployment or infrastructure changed. No tests/lint/build run or claimed.
+
+### Next step
+Continue bounded validation of existing WATCH hypotheses rather than reopening generic EV roaming, GPU marketplace, energy-flexibility or agent-payment infrastructure. Recover primary source URLs before using these findings in external submissions.
