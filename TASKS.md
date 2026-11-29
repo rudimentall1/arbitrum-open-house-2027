@@ -1,3 +1,31 @@
+# Current execution state — D-088 (29 November 2026)
+
+**Priority: deliver a working Arbitrum Open House MVP. Stop unbounded research.** The previous process over-emphasized PMF proof and repeated NO-GO decisions before producing a buildable artifact. This was a process failure relative to the user's goal of competing for prize money. A hackathon prototype may proceed on a provisional product choice; buyer validation is not a prerequisite for the first working demo.
+
+## Immediate execution queue
+
+- [ ] Review no more than three already-researched directions and reusable code/assets; do not start a broad market scan.
+- [ ] Respect D-004: Verigate remains excluded unless the user explicitly reopens it.
+- [ ] Select one provisional direction using: Arbitrum-native necessity, demo clarity, technical differentiation, achievable end-to-end MVP, and delivery risk.
+- [ ] Define the smallest vertical slice and measurable demo acceptance criteria.
+- [ ] Implement the end-to-end testnet flow; include a successful path and a meaningful rejection/failure path.
+- [ ] Add only necessary dependencies and infrastructure.
+- [ ] Run relevant tests/build/lint and record actual results.
+- [ ] Prepare setup instructions, architecture/security limitations, pitch, and demo script.
+- [ ] Recheck official event eligibility, dates, prize tracks and submission terms before applying.
+
+## Operating constraints
+
+- No more broad discovery loops or serial NO-GO decisions.
+- Provisional selection is allowed; do not reopen absent material new evidence or a concrete blocker.
+- No paid services, external outreach, mainnet deployment, real-fund handling or spending without explicit permission.
+- No claims of customer validation, production adoption, revenue or prize likelihood without evidence.
+- Current product selection and implementation status remain **not yet selected / not started** until the bounded comparison and actual code work are completed.
+
+See [D-088](research/D088_BUILDATHON_FIRST_EXECUTION_RESET_2026-11-29.md).
+
+---
+
 # Current project state — 29 November 2026
 
 **Canonical state: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. No active WATCH hypothesis.** D-087 closes D-074 NO-GO; D-086 confirms no new product candidate from the latest Nitro issue scan. D-084 is closed NO-GO by D-085; D-075 is closed NO-GO by D-083; D-071 is closed NO-GO by D-081. No outreach without explicit permission.
