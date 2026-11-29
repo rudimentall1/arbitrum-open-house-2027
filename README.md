@@ -1,17 +1,28 @@
 # PortaMargin
 
-PortaMargin is a pre-default client portability readiness and independent cross-party drill evidence network for synthetic demonstrations. It is not a CCP, custodian, collateral optimizer, marketplace, legal record, or replacement for default-management procedures.
+**Pre-default portfolio portability readiness and cross-party drill evidence.** PortaMargin helps clearing-member and institutional broker teams rehearse client portfolio portability before a default and create a shared, verifiable record of readiness, approvals, timing, and drill outcomes. Product demos use synthetic data only.
 
-## Architecture and boundaries
+PortaMargin is not a CCP, custodian, collateral optimizer, marketplace, legal record, or replacement for regulated default-management procedures. It does not establish that offchain evidence is truthful, complete, legally valid, or that assets have moved.
 
-- Solidity lifecycle contract: participant authorization, canonical commitment hash + version, approvals, deadline and auditable lifecycle events.
-- Node API/domain: in-memory synthetic demo only. It is not persistent storage, production authentication, or a trusted wallet identity service.
-- Browser dashboard: synthetic API mode or real injected-wallet mode for Arbitrum Sepolia. Onchain actions submit transactions; there is no synthetic fallback after transaction failure.
-- Positions, legal documents, instructions, collateral custody details and private keys must remain offchain. Use only non-sensitive synthetic values.
+## Why build it for Open House São Paulo 2027
 
-## Requirements and local run
+The team-provided program page describes an online Buildathon, 8–28 February 2027, and a separate in-person Founder House with dates to be announced. Official Buildathon terms state work must be functional, demonstrable, submitted on time, and deployed to Arbitrum Sepolia, Arbitrum One, or a custom Orbit chain. Judging includes innovation, technical implementation, Arbitrum use, potential impact, presentation, and a novelty bonus. See [the competition execution plan](docs/OPEN_HOUSE_SAO_PAULO_2027.md) and [official Buildathon terms](https://openhouse.arbitrum.io/sao_paulo_version_open_house_buildathon_terms_and_conditions.pdf). Program and award details can change; verify the organizer's current application and submission checklist.
 
-Node.js 20 or newer and npm are recommended.
+**Demo proof:** one synthetic package with a deterministic commitment; three distinct participant wallets each approve the exact hash/version; Arbitrum records the commitment, drill transitions and evidence events; the dashboard links to actual testnet transactions. Never describe a hash as proof of underlying evidence truth.
+
+## Current technical shape
+
+- Solidity lifecycle contract with role ownership, version/hash-bound approvals, deadlines, exception handling, transitions and events.
+- Shared canonical package serialization in the domain and browser helpers; package hash is `keccak256(UTF8(canonical JSON))`.
+- Node API and in-memory synthetic state for local demonstration only; it has no real authentication or durable persistence.
+- Browser dashboard with synthetic mode and injected-wallet Arbitrum Sepolia mode. Onchain actions should only be reported successful after a mined transaction receipt.
+- Sensitive positions, customer identifiers, legal documents, collateral custody facts, and private keys remain offchain.
+
+This repository's latest hardening work is in open [PR #3](https://github.com/rudimentall1/portamargin/pull/3), not yet merged to `main`. Do not treat the PR or current dashboard as production ready.
+
+## Local setup
+
+Use Node.js 20+ and npm.
 
 ```sh
 npm install
@@ -19,28 +30,31 @@ npm run test:domain
 npm run compile
 npm run test:contracts
 npm run verify:frontend
+npm run test:all
 npm run start:api
 ```
 
-Open `http://localhost:3000`. Synthetic mode is an ephemeral demo; reset or restart can clear state. The API currently accepts demo actor labels and must not be exposed as an authenticated production service.
+Open `http://localhost:3000`. Synthetic mode is an ephemeral, local-only demo. Restart/reset may clear data. Do not expose the current API publicly or use its demo actor labels as authentication.
 
-## Canonical commitment
+## Canonical package commitment
 
-The commitment is `keccak256(UTF8(canonical JSON))`. The canonical JSON has keys in this order: `caseId`, `packageVersion`, `evidence`, `collateral`. Each record has recursively sorted object keys; evidence and collateral are sorted by `id`. The package version included in the JSON is the next contract version (`current version + 1`). Backend and browser helper must use the same package shape and serialization. Verify hashes before commit; never include private or personal operational data.
+The payload is JSON with ordered top-level keys `caseId`, `packageVersion`, `evidence`, `collateral`. The version is the next version to be committed. Every record object uses recursively sorted keys; the two record arrays are sorted by bytewise record `id`. Commitment: Keccak-256 of the UTF-8 encoded canonical JSON. Backend API exposes canonical bytes and a proposed hash; browser should independently derive the same value before submitting. Any package update requires a new version and fresh approvals. Do not put secrets or sensitive operational data in a package.
 
-## Arbitrum Sepolia only
+## Arbitrum Sepolia deployment
 
-Network chain ID is `421614`. Use a dedicated test wallet and a funded testnet address for the three distinct participant roles. The exposed key from prior chat history must not be used; rotate it and store the replacement in an environment secret manager.
+Target chain ID: `421614` only. Never use mainnet or real assets. Use a new test-only deployment wallet and two distinct participant wallet addresses. The private key disclosed in previous chat is compromised; rotate it and do not use it.
 
 ```sh
-export ARBITRUM_SEPOLIA_RPC_URL="https://<trusted-arbitrum-sepolia-rpc>"
-export DEPLOYER_PRIVATE_KEY="<rotated-testnet-private-key>"
+export ARBITRUM_SEPOLIA_RPC_URL="https://<trusted-provider>"
+export DEPLOYER_PRIVATE_KEY="<fresh-testnet-key>"
+export REPLACEMENT_MEMBER_ADDRESS="0x..."
+export CLIENT_WALLET_ADDRESS="0x..."
 npm run compile
 npm run deploy:sepolia
 ```
 
-The deployment script prints the contract address and deployment context. Configure the dashboard with that deployed address, connect the appropriate participant wallet, and confirm the Sepolia network before enabling onchain mode. Never use mainnet or real assets. Never commit `.env` or keys.
+Keep all credentials in a secret manager or local environment excluded from Git. Deployment and the full Sepolia lifecycle have not been performed or verified in this execution. No live contract address or transaction is claimed.
 
-## Product limitations
+## Status and next gates
 
-The current backend is process-memory synthetic state. There is no production persistence or authenticated API. Smart contract participant addresses are fixed at deployment; to demonstrate the full three-party flow each role must use its own configured wallet. Contract deployment and onchain flow must be independently tested on Sepolia before claiming a live deployment. This is a demonstration system, not a production clearing integration or legal/regulatory workflow.
+The PR adds lifecycle guards, package commitment consistency, a wallet-aware dashboard, expanded tests, and contest preparation. **None of its tests or compile checks have been run here**, and it is not in `main`. Next gates: run checks/CI; fix issues; verify API and frontend in a browser; deploy the reviewed contract to Sepolia using rotated credentials; complete and independently verify a three-wallet lifecycle; record the actual address and transaction links; rehearse the event demo. See `PROJECT_CONTEXT.md`, `TASKS.md`, and `docs/OPEN_HOUSE_SAO_PAULO_2027.md`.
