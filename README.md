@@ -1,3 +1,9 @@
+# Current execution reset — D-088 (29 November 2026)
+
+**Buildathon-first delivery is now the priority.** The prior research-heavy process did not produce a working submission and was poorly matched to the user's objective of competing for Open House prize money. Stop broad scans and repeated NO-GO loops. Reuse existing evidence/assets, compare no more than three concrete buildable directions, select provisionally, and build an end-to-end Arbitrum-native MVP. Full PMF proof is not a prerequisite for a hackathon prototype.
+
+This is a process reset, not a claim that a product is already selected or implemented. The prior explicit Verigate exclusion (D-004) remains in force unless the user explicitly reopens it. No paid services, external outreach, real-fund handling, or mainnet deployment without explicit permission. See [D-088](research/D088_BUILDATHON_FIRST_EXECUTION_RESET_2026-11-29.md).
+
 # Arbitrum Open House 2027 — Buildathon Lab
 
 Research and product-discovery workspace for Arbitrum Open House São Paulo 2027.
