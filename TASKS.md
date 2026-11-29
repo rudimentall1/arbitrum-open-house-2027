@@ -630,3 +630,18 @@ Full evidence: [D-066 report](research/D066_AIRCRAFT_ENGINE_LEASE_RETURN_AND_TRA
 
 Full evidence: [research/D067_GENERAL_AVERAGE_SECURITY_COLLECTION_AND_ADJUSTMENT_2026-11-28.md](research/D067_GENERAL_AVERAGE_SECURITY_COLLECTION_AND_ADJUSTMENT_2026-11-28.md).
 
+
+
+## D-068–D-071 — Latest cross-sector synthesis (29 November 2026)
+
+- [x] Complete buyer-first dMRV screen across developers, providers, registry access and Arbitrum necessity; record D-068 NO-GO.
+- [x] Complete bounded CBAM compliance software screen; record D-069 NO-GO as an Arbitrum thesis.
+- [x] Recheck energy-flexibility measurement/reconciliation against Piclo, NODES, Sympower and adjacent providers; record D-070 NO-GO for a generic Arbitrum layer.
+- [x] Review AI-agent security, agent payment protocols and cross-organization accountability signals; record D-071 WATCH only.
+- [ ] For D-071, identify one real inter-company agent transaction and the party bearing measurable loss/investigation cost when authority, scope or completion is disputed.
+- [ ] Identify the economic buyer, current system/workaround, recurring frequency, measurable cost and budget source; do not infer WTP from surveys or vendor marketing.
+- [ ] Recheck AP2, x402, machine-payment protocols, agent identity/security vendors and the cited IETF draft before claiming a gap.
+- [ ] Prove whether any required shared state/action materially needs Arbitrum rather than signed messages, APIs, conventional databases or existing payment rails.
+- [ ] No outreach, code, dependencies, tests, CI, infrastructure or implementation without explicit authorization and a separate GO.
+
+Full synthesis and limitations: [research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md](research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md).
