@@ -42,7 +42,7 @@ This audit reviewed the current remote `main` versions of README.md, PROJECT_CON
 - PROJECT_CONTEXT began with the new D-078/D-079 result but then presented D-044's 27 November RWA state as current and repeated that there was no WATCH.
 - RESEARCH_LOG's executive summary still stated the D-044 position as current.
 - TASKS started with D-078/D-079 but retained a large older RWA task backlog without a clear current queue.
-- These files now carry an explicit canonical status and a bounded D-071/D-075 queue. Historical research is retained rather than deleted.
+- These files now carry an explicit canonical status and a bounded D-075 queue. Historical research is retained rather than deleted.
 
 ### 3. Evidence quality
 
@@ -67,7 +67,7 @@ This audit reviewed the current remote `main` versions of README.md, PROJECT_CON
 3. **Do not treat public statistics as buyer evidence.** Market size, adoption surveys, regulations, incidents and vendor marketing establish context, not a buyer's budget, urgency or willingness to pilot.
 4. **Do not turn internal scores into probabilities.** Preserve scoring criteria and raw inputs or label the score as an informal conversation estimate.
 5. **Do not force Arbitrum into an ordinary workflow.** If signed attestations, APIs, conventional escrow, bank rails or a private system solve the problem, public-chain execution is not justified.
-6. **Do not restart broad scanning after every NO-GO.** Validate D-071 and D-075 with bounded kill-tests; if both fail, record the result and decide deliberately whether to reopen discovery.
+6. **Do not restart broad scanning after every NO-GO.** D-071 is closed by D-081. Complete only the bounded D-075 kill-test; if it fails, record the result and decide deliberately whether to reopen discovery.
 7. **No outreach without explicit user permission.** No code, dependencies, tests, CI, infrastructure or deployment without separate implementation authorization.
 
 ## Additional primary-source recheck — D-071/D-075
@@ -76,18 +76,9 @@ A subsequent focused source pass is recorded in [D071_D075_PRIMARY_SOURCE_COMPET
 
 ## Required next work
 
-### D-071 — one real inter-company agent transaction
+### D-071 — closed by D-081
 
-Required evidence:
-- a real transaction involving agents acting for independent organisations;
-- a redacted authority/scope/execution/completion exception;
-- measurable investigation, loss or operational cost;
-- the party that owns the budget and can buy a solution;
-- current contractual, identity, security, payment and evidence-system alternatives;
-- a specific unmet cross-company workflow;
-- a material shared-state requirement that cannot be met more simply by signed messages, APIs or conventional systems.
-
-If no such transaction and buyer can be identified, close D-071 NO-GO.
+D-071 is NO-GO. A2CN directly overlaps the generic inter-company negotiation, mandate, signed transaction/evidence and post-commitment dispute-message thesis. The remaining custody/legal-dispute gap has no buyer-backed recurring case or material Arbitrum requirement. Reopen only on new primary evidence from a named buyer; do not continue generic research.
 
 ### D-075 — one concrete trade corridor and transaction
 
@@ -123,7 +114,7 @@ No organisations are to be contacted until the user explicitly authorizes outrea
 - Corrected the final D-078/D-079 status reference in DECISIONS.
 - Appended this audit's results and limits to docs/SESSION-CHECKPOINT.md.
 
-**Final state: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. Current WATCH: D-071 and D-075 only.**
+**Final state: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. Current WATCH: D-075 only. D-071 is NO-GO by D-081.**
 
 
 ## D-081 update — 29 November 2026
