@@ -1180,14 +1180,14 @@ Full report: [research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md](../res
 - The earlier synthesis incorrectly described itself as consolidating the latest four research conversations. It omitted D-072–D-075 and the 25 November initial candidate funnel. It is retained as historical, but no longer treated as complete.
 
 ### Recovered decisions
-- D-072 RainShield / Arbitrum Parametric Protection Rail: WATCH only after red-team. Swiss Re, Arbol, Exante, Newe, IRB, QI Tech and Etherisc were identified as comparables; buyer/WTP, legal model, regulated execution and Arbitrum necessity are unproven.
+- D-072 RainShield / Arbitrum Parametric Protection Rail: the recovered chat had retained WATCH provisionally. D-076 now closes that WATCH as NO-GO after source-level red-team: Etherisc already offers blockchain-native parametric insurance/crop protection, Arbol offers automatic weather-triggered agricultural products, Pix weakens speed-only stablecoin differentiation, and Brazilian law reserves insurance/claims decisions to authorised insurers.
 - D-073 reinsurance collateral coordination: NO-GO; BNY, Wilmington Trust, Truist, U.S. Bank, Computershare, HSBC, Resolve, ILS One, OnRe, Re/Cover Re and Tyche/dClimate already cover material trust/custody/platform functions.
 - D-074 Conditional B2B Stablecoin Treasury: 68/100, research lead only. Scenario: importer → supplier, independent logistics verification, financier-controlled conditional release and multi-party distribution.
 - D-075 Evidence-Bound Trade Settlement: 66/100, WATCH only. Links contract conditions, eBL/title attestations, inspection evidence, partial payments and dispute holds/refunds to a regulated payment/escrow provider.
 - The 25 November funnel (receivables/private-credit, RWA collateral verification, agentic financial infrastructure, AI-powered RWA credit and LatAm agentic PayFi) is preserved as exploratory history, not revived as selected products.
 
 ### Current state
-**NO PRODUCT SELECTED · NO IMPLEMENTATION GO.** D-071, D-072 and D-075 are WATCH-only; D-073 is NO-GO; D-074 is a research lead only. D-075 is the latest bounded validation lead.
+**NO PRODUCT SELECTED · NO IMPLEMENTATION GO.** D-071 and D-075 are WATCH-only; D-072 (RainShield) and D-073 are NO-GO; D-074 is a research lead only. D-075 remains the latest bounded validation lead.
 
 ### Evidence limits
 - Recovered content is from ChatGPT conversation history, not the authenticated AshnaAI export.
@@ -1221,3 +1221,12 @@ Perform only the bounded D-075 validation in TASKS.md: named payer/budget owner,
 
 ### Next step
 Continue bounded validation of existing WATCH hypotheses rather than reopening generic EV roaming, GPU marketplace, energy-flexibility or agent-payment infrastructure. Recover primary source URLs before using these findings in external submissions.
+
+
+## D-076 — RainShield red-team follow-up (29 November 2026)
+
+- Added a source-level kill-test of the provisional D-072 RainShield WATCH. Broad parametric climate payout infrastructure is closed NO-GO; the trigger/oracle/automatic payout proposition is already served by Etherisc and Arbol.
+- FGV's PSR figures confirm an early market, not demand for another settlement layer; FGV identifies basis risk, data quality/coverage and farmer understanding as adoption barriers. Pix supports instant 24/7 BRL settlement. Law 15.040/2024 reserves insurance contracting and claims/coverage decisions to authorised insurers.
+- Multi-beneficiary split settlement of an insurer-approved payment remains exploratory only, not WATCH. No buyer, quantified cost, residual incumbent gap, paid pilot, legal custody/capital model or material Arbitrum need established.
+- D-072 WATCH is superseded and closed NO-GO by D-076. D-071 and D-075 remain WATCH; no product selected and no implementation GO.
+- Report: [D-076](../research/D076_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md). No outreach, code or infrastructure changes; no tests/build/lint run.
