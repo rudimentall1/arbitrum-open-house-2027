@@ -1,3 +1,15 @@
+## D-089 — PortaMargin selected for hackathon build (29 November 2026)
+
+The user selected PortaMargin as the sole hackathon build candidate: a pre-default client-portability readiness and cross-party drill-evidence layer for CCP clearing members. Hackathon candidate GO; commercial WATCH; production NOT AUTHORIZED. This selects the hackathon thesis but does not establish buyer demand, WTP, legal effect or competitive whitespace.
+
+The MVP concept uses synthetic data; keeps positions and sensitive documents offchain; anchors package hashes/versions, participant approvals, deadlines, state transitions and exception/evidence events on Arbitrum. Position narrowly as pre-default portability readiness and independent cross-party drill evidence—not collateral optimization, CCP connectivity, custody, tokenization marketplace or CCP replacement.
+
+Next phase is architecture/data model/threat model/screen flow/demo script. Coding and deployment are not yet authorized. User-provided CME/Eurex timing claims and event rules require primary-source verification before public claims. No outreach without permission.
+
+See [D-089](research/D089_PORTAMARGIN_HACKATHON_BUILD_CANDIDATE_2026-11-29.md).
+
+---
+
 ## Process correction — D-088 (29 November 2026)
 
 The project is moving from open-ended product discovery to buildathon-first execution. The prior process spent too long researching and rejecting ideas without producing a working MVP; this was poorly matched to the user's goal of competing for prize money. Complete PMF proof is not a prerequisite for a hackathon prototype.
