@@ -1,3 +1,18 @@
+> **Canonical status — 29 November 2026 (supersedes historical status sections below): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** Current WATCH hypotheses are D-071 and D-075 only. D-072 RainShield was closed NO-GO by D-080; D-073, D-078 and D-079 are NO-GO; D-074 is a research lead only; D-068–D-070 are NO-GO. D-076/D-077 are unassigned IDs. The D-078/D-079 report's former filename was incorrect and is retained only as a pointer to the correctly named report. No outreach without explicit user permission. No implementation without separate explicit GO.
+
+## Current canonical research queue — 29 November 2026
+
+1. **D-071 WATCH:** validate one real inter-company agent transaction where authority, scope, execution evidence or liability is disputed. Identify the party bearing measurable loss, buyer/budget owner, current alternatives and why AP2, Visa/Mastercard frameworks, identity/security vendors and conventional evidence systems do not solve it.
+2. **D-075 WATCH:** validate one concrete trade corridor/workflow with a named payer and budget owner, recurring redacted cases, accountable verifier, lawful payment/escrow/custody partner, jurisdiction-specific legal treatment and material Arbitrum shared-state/execution need.
+3. **D-074 research lead:** only as a precursor scenario to D-075; do not reopen generic stablecoin treasury/payments.
+4. **D-072 residual split-settlement idea:** exploratory only, not WATCH; do not reopen generic parametric insurance.
+
+These are bounded validation tasks, not product selections. No new broad sector scan, external outreach, code, dependencies, tests, CI, infrastructure or deployment without the relevant explicit permission/GO.
+
+See [the 29 November research audit](docs/RESEARCH_AUDIT_2026-11-29.md), [D-071/D-075 source reports](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md), [D-080](research/D080_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md) and [D-078/D-079](research/D078_D079_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
+
+---
+
 > **Canonical status (29 November 2026): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-068 dMRV, D-069 CBAM, D-070 generic energy-flexibility verification, D-080 RainShield, D-078 EV charging roaming/clearing and D-079 generic decentralized GPU marketplace are NO-GO. D-071 agentic accountability and D-075 Evidence-Bound Trade Settlement remain WATCH-only; D-073 reinsurance collateral is NO-GO; D-074 conditional B2B stablecoin treasury is a research lead only. No product selected, no outreach or implementation authorized. See the latest research reports below.
 
 
@@ -11,7 +26,7 @@ D-078 closed generic EV charging roaming/clearing as NO-GO because incumbent roa
 
 Source-of-truth repository for evidence-based product discovery and preparation for Arbitrum Open House São Paulo 2027. It preserves research, winner analysis, decisions, exclusions and future implementation context.
 
-## Canonical current conclusion — D-044 (27 November 2026)
+## Historical context — D-044 snapshot (27 November 2026; superseded by canonical status above)
 
 **No product selected. No GO decision. No implementation or MVP authorized. RWA is the user's priority research sector.**
 
@@ -25,7 +40,7 @@ Source-of-truth repository for evidence-based product discovery and preparation 
 
 Read [D-034](DECISIONS.md), [the final repository review](docs/FINAL_PROJECT_REVIEW_2026-11-27.md), [D-029 initial scan](research/GLOBAL_NONPAYMENT_NICHE_SCAN_2026-11-27.md), [D-044 competitive recheck](research/D029_COMPETITIVE_RECHECK_NO_GO_2026-11-27.md), and [D-033 report](research/RWA_INFRASTRUCTURE_SCAN_2026-11-27.md).
 
-## Active next step
+## Historical RWA discovery context — not the current active queue
 
 Continue **parallel RWA product discovery**, not sequential waiting and not another unbounded generic scan. D-033 collateral realisability remains problem validation; D-038 CVM DLT pilot evidence operations remains exploratory; D-039 SBCE carbon-asset/MRV infrastructure is NO-GO for Arbitrum at this stage; D-040 precatório transfer-eligibility/token-allocation control is exploratory only, not selected or WATCH. D-041 duplicata escritural operational-gap screen is NO-GO as an Arbitrum thesis due to direct incumbent coverage and no material chain role. D-042 Brazil CPR collateral screen is NO-GO: B3/BBM and authorised registrars already cover uniqueness, collateral splitting and lifecycle/API workflows. D-043 Brazil CDA/WA and warehouse inventory collateral is NO-GO as a standalone Arbitrum thesis: B3/authorised depositaries, Conab/SICARM and specialist providers cover the obvious registry, warehouse-identification and monitoring shapes. D-044 closed D-029 after finding direct competitors and no validated differentiated buyer gap; there is currently no WATCH. None of these closures blocks discovery of a different, concrete RWA workflow.
 
