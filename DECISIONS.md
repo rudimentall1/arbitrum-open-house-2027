@@ -700,3 +700,15 @@ Canonical state remains **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTH
 - **Missing:** new independent buyer, quantified recurring loss, budget owner, willingness to pay, pilot, and unmet workflow beyond upstream/provider/indexer controls.
 - **Primary report:** [D-086](research/D086_NITRO_ISSUE_SCAN_RECONCILIATION_NO_NEW_PRODUCT_2026-11-29.md).
 - **Stop:** do not continue scanning Nitro issues to manufacture a candidate. Reopen only on new buyer-backed evidence.
+
+
+## D-087 — D-074 conditional B2B stablecoin treasury competitor and Arbitrum kill-test (29 November 2026)
+
+- **Status:** CLOSED — NO-GO.
+- **Decision:** Close D-074 as a standalone product direction. Do not revive generic stablecoin treasury, conditional payments, trade escrow, payment orchestration or reconciliation as a new Arbitrum product.
+- **Rationale:** PayKeeper directly markets segregated escrow, independent condition verification, conditional release, cross-border trade using fiat/stablecoins, multi-party disbursement, dispute holds and an API/sandbox. Tempest markets the same trade-finance bundle with eBL, inspection and ERP integration. Taysiro markets signed PO conditions, ring-fenced payment, delivery-triggered release and receivables financing, while explicitly stating its architecture requires no blockchain. Circle and Fireblocks cover generic treasury movement, policy controls and approvals. These are vendor-published capability claims, not independently verified market traction, but they make the proposed generic product shape undifferentiated.
+- **Buyer evidence:** No named buyer, budget owner, recurring real cases, quantified workflow cost, WTP, pilot, accountable verifier or corridor-specific legal/escrow route was established.
+- **Arbitrum fit:** Smart-contract escrow is technically feasible, but no buyer need for neutral public shared state or execution beyond regulated escrow/API workflows was demonstrated. Custody, licensing, inspection liability, disputes, fiat conversion and ERP integration remain off-chain dependencies.
+- **Consequences:** D-074 is closed NO-GO. D-075 was already closed NO-GO by D-083; this closes its predecessor hypothesis as well. No active WATCH, no product selected, no GO, no implementation authorization.
+- **Primary report:** [D-087](research/D087_D074_CONDITIONAL_B2B_STABLECOIN_TREASURY_NO_GO_2026-11-29.md).
+- **Limits:** PayKeeper licensing/banking/SOC 2/integration statements and Tempest/Taysiro/SRC customer or deployment claims were not independently verified. No outreach, buyer interviews, WTP or pilots are claimed.
