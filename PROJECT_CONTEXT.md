@@ -11,7 +11,7 @@ The next research cycle must start from a new, specific operational problem supp
 See [D-083 — D-075 kill-test and closure](research/D083_BRAZIL_CHINA_SOYBEAN_CORRIDOR_KILL_TEST_AND_D075_NO_GO_2026-11-29.md), [D-082](research/D082_BRAZIL_CHINA_SOYBEAN_TRADE_CORRIDOR_PRELIMINARY_SCREEN_2026-11-29.md), [D-081](research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md), [the 29 November research audit](docs/RESEARCH_AUDIT_2026-11-29.md), [D-080](research/D080_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md) and [D-078/D-079](research/D078_D079_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
 ---
 
-> **Canonical status (29 November 2026): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-068 dMRV, D-069 CBAM, D-070 generic energy-flexibility verification, D-080 RainShield, D-078 EV charging roaming/clearing and D-079 generic decentralized GPU marketplace are NO-GO. D-071 agentic accountability is NO-GO; D-075 Evidence-Bound Trade Settlement remains WATCH-only; D-073 reinsurance collateral is NO-GO; D-074 conditional B2B stablecoin treasury is a research lead only. No product selected, no outreach or implementation authorized. See the latest research reports below.
+> **Historical status snapshot — 29 November 2026, superseded by D-083 below:** D-075 was then WATCH-only. The current canonical state at the top of this file closes D-075 NO-GO and records no active WATCH hypothesis. Retained only to preserve the original project chronology.
 
 
 # Project context
@@ -251,4 +251,4 @@ D-080 closes the provisional D-072 RainShield WATCH. The generic parametric clim
 
 Multi-beneficiary split settlement of an insurer-approved payout among farmer, lender and/or input supplier remains an exploratory lead only, not WATCH, not selected and not GO. No buyer, measurable recurring cost, residual incumbent gap, paid pilot, legal capital/custody model or material Arbitrum requirement is established. Do not implement.
 
-Full report: [D-080](research/D080_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md). Canonical status after D-081: **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED**; D-071 is NO-GO and D-075 is the only WATCH hypothesis.
+Full report: [D-080](research/D080_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md). Historical status after D-081, superseded by D-083: D-071 is NO-GO and D-075 was then the only WATCH hypothesis.
