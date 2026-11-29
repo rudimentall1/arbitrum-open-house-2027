@@ -1,3 +1,42 @@
+# Session checkpoint — 29 November 2026 (D-089 PortaMargin)
+
+## Canonical decision
+- Sole hackathon build candidate: **PortaMargin — Default-Day Client Portability Network**.
+- Hackathon MVP: **GO**.
+- Commercial product: **WATCH**.
+- Production deployment: **NOT AUTHORIZED**.
+- Coding: **not yet authorized**. The next step is MVP architecture and demo specification.
+- No broad market research loops; use the supplied existing research and only verify concrete blockers/claims.
+
+## Product
+Pre-default client-portability readiness and independent cross-party drill evidence for CCP clearing members. Synthetic case package; deterministic readiness checks; role-gated approvals; configurable drill deadline; exception/SLA outcomes; tamper-evident timeline and downloadable evidence package.
+
+Sensitive positions, detailed collateral schedules, legal documents and custodian records remain offchain. Arbitrum anchors package hashes/versions, approvals, roles, timestamps, deadlines, state transitions and exception/evidence events. Do not claim Arbitrum is legally authoritative or replaces CCP procedures.
+
+## Demo acceptance paths
+1. Happy path: required evidence and approvals -> PORTING_COMPLETED before demo deadline.
+2. Missing/stale evidence or participant rejection -> blocked/exception outcome.
+3. Package mutation after commitment -> hash/version mismatch.
+4. Unapproved participant attempts restricted transition -> rejected.
+5. Deadline expires -> SLA_BREACHED or defined exception state.
+
+The demo clock is illustrative, not a literal CME/Eurex SLA.
+
+## Immediate next step — design only
+Define actor/role matrix, state machine, package schema, readiness rules, threat model, Arbitrum Sepolia contract boundaries, UI flow and demo script. Then request explicit implementation GO.
+
+## Commercial and evidence boundary
+No buyer interviews, WTP, pilot, legal enforceability or production adoption established. User-provided CME/Eurex timing claims, event terms and competitor whitespace must be rechecked against primary sources before public pitch/submission. No outreach without explicit permission. No paid services, mainnet or real funds.
+
+## Verification
+- Documentation-only update; no code or dependencies changed.
+- No tests/build/lint run.
+- GitHub main files re-read after update for verification.
+
+See [D-089](research/D089_PORTAMARGIN_HACKATHON_BUILD_CANDIDATE_2026-11-29.md).
+
+---
+
 # Session checkpoint — 29 November 2026 (D-088)
 
 ## Important process change
