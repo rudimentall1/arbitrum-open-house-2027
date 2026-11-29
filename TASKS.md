@@ -1,3 +1,37 @@
+# Current bounded queue — 29 November 2026
+
+**Canonical state: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** Only D-071 and D-075 remain WATCH. No outreach without explicit permission.
+
+## D-071 — inter-company agentic commercial accountability (WATCH)
+- [ ] Identify one real transaction between independent organisations in which autonomous agents act on behalf of the parties.
+- [ ] Obtain a redacted example of a disputed authority, scope, execution or completion event; identify who bears the measurable cost.
+- [ ] Identify economic buyer, budget owner, recurrence, current system/workaround and procurement path.
+- [ ] Compare the exact exception against Aembit, Silverfort, Zenity, Token Security, AP2, x402, Visa Agentic Commerce, Mastercard Agent Pay Trust Framework and conventional signed evidence/API systems.
+- [ ] Prove a material shared-state requirement for Arbitrum; otherwise close NO-GO.
+- [ ] No outreach without explicit permission; no implementation without separate GO.
+
+## D-075 — Evidence-Bound Trade Settlement (WATCH)
+- [ ] Select one specific trade corridor, commodity and transaction workflow; name the payer and budget-owning role.
+- [ ] Obtain redacted recurring cases involving delivery/title/inspection conditions, partial payment, disputes or reconciliation; quantify frequency, delay, loss and manual work.
+- [ ] Identify the accountable independent verifier and contractual responsibility for erroneous or disputed evidence.
+- [ ] Identify the regulated payment/escrow/custody provider and validate the jurisdiction-specific legal treatment of conditional release, holds, refunds and partial settlement.
+- [ ] Recheck direct competitors and adjacent providers against the exact workflow, not category labels.
+- [ ] Demonstrate why existing eBL platforms, APIs, signed attestations, bank rails and conventional escrow are insufficient and why Arbitrum shared execution is materially required.
+- [ ] If payer/budget, real workflow, regulated execution or chain-necessity gates fail, close NO-GO. No outreach without permission.
+
+## Other latest decisions
+- [x] D-072 generic RainShield closed NO-GO by D-080; split-beneficiary payout remains exploratory only, not WATCH.
+- [x] D-073 reinsurance collateral coordination NO-GO.
+- [x] D-074 conditional B2B stablecoin treasury retained as a precursor research lead only (68/100 conversational score, not validated).
+- [x] D-078 EV charging roaming/clearing NO-GO.
+- [x] D-079 generic decentralized GPU/compute marketplace NO-GO.
+- [x] D-070 energy-flexibility verification/settlement remains NO-GO.
+- [x] Correct D-078/D-079 report filename and links; D-076/D-077 remain unassigned.
+
+Full current audit: [docs/RESEARCH_AUDIT_2026-11-29.md](docs/RESEARCH_AUDIT_2026-11-29.md).
+
+---
+
 ## Latest follow-up — D-078/D-079 and D-071 refinement (29 November 2026)
 
 - [x] Screen EV charging roaming/clearing: Hubject, Gireve, e-clearing.net, GreenFlux and Virta already cover material parts of roaming, session exchange, reconciliation and settlement. **D-078 NO-GO** for a generic Arbitrum layer.
