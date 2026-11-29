@@ -1,3 +1,37 @@
+# Session checkpoint — 29 November 2026 (D-088)
+
+## Important process change
+
+The user stated that the research-heavy approach cost time and may have deprived them of a chance to compete for prize money. The previous workflow over-emphasized PMF proof and serial NO-GO decisions before producing a working artifact. This was a poor fit for the stated objective. The operating mode is now **buildathon-first**: stop broad scans, reuse existing research/assets, compare at most three buildable directions, choose provisionally, and build a working Arbitrum-native MVP. Do not restart discovery loops absent material new evidence or a concrete blocker.
+
+## Current truth
+
+- Product: not yet selected.
+- Implementation in this repository: not started.
+- Goal: credible, working submission for Arbitrum Open House São Paulo 2027.
+- Complete PMF proof is not a prerequisite for a hackathon prototype.
+- D-004 still explicitly excludes Verigate unless the user explicitly reopens it.
+- No paid services, outreach, mainnet deployment, real-fund handling or spending without permission.
+- No guarantee of prize money or customer demand is implied.
+
+## Next actions
+
+1. Inspect at most three existing candidate records and reusable project assets; no new broad market scan.
+2. Respect existing explicit exclusions, including D-004.
+3. Select a provisional direction on Arbitrum fit, technical differentiation, demo clarity and delivery feasibility.
+4. Implement the smallest end-to-end testnet slice, with ALLOW and meaningful BLOCK/failure demonstration where relevant.
+5. Run actual tests/build checks and record results.
+6. Prepare setup docs, pitch and demo script in parallel with implementation.
+
+## Verification
+
+- Documentation-only change.
+- No application code, dependencies, tests, CI or infrastructure changed.
+- No tests, lint or build run.
+- GitHub main updated sequentially; local checkout is not available in this session.
+
+---
+
 # Session checkpoint — 27 November 2026
 
 ## Completed
