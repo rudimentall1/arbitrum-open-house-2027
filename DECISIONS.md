@@ -565,10 +565,11 @@ Canonical state after D-068–D-071: **NO PRODUCT SELECTED · NO GO · NO IMPLEM
 
 ## D-072 — Arbitrum Parametric Protection Rail / RainShield (29 November 2026)
 
-- **Status:** WATCH only; not selected, no GO.
-- **Decision:** Do not build generic parametric climate insurance or trigger-based stablecoin payouts on Arbitrum. Retain only a narrow multi-party climate-claims escrow/evidence-and-release hypothesis for validation.
-- **Rationale:** Existing workflows/products were identified at Swiss Re, Arbol, Exante, Newe, IRB and QI Tech; Etherisc was also named as a blockchain/parametric comparator. The independent red-team found no named buyer, budget, WTP, reconciliation savings, legal/regulated execution path or material Arbitrum necessity. FGV source figures were early-market signals, not proof of blockchain demand.
-- **Source boundary:** Source names recovered; exact URLs, excerpts and full GPT 5.6 Luna transcript were not recovered. See [recovered research](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md).
+- **Status:** Closed — NO-GO by D-076; the earlier WATCH was provisional and is superseded by the source-level red-team.
+- **Decision:** Do not build generic parametric climate insurance, oracle-triggered crop payouts or a generic stablecoin settlement rail on Arbitrum. The core workflow is not novel; existing providers include Etherisc (blockchain-native parametric insurance/crop protection) and Arbol (agricultural parametric products with automatic weather-triggered payouts).
+- **Rationale:** FGV confirms an incipient Brazilian PSR market, not demand for a separate settlement layer, and identifies basis risk/data quality/farmer-understanding barriers. Pix weakens a speed-only stablecoin thesis. Law 15.040/2024 reserves insurance contracting and claims/coverage decisions to authorised insurers. No buyer, measurable residual workflow, WTP, pilot or material Arbitrum requirement was evidenced.
+- **Residual lead:** Multi-beneficiary split settlement of an insurer-approved payout remains exploratory only, not WATCH, not selected and not GO. Reopen only on buyer evidence and legal/technical proof as detailed in D-076.
+- **Evidence:** [D-076 red-team](research/D076_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md); earlier recovered conversation research: [D-072–D-075](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md).
 - **No implementation or outreach authorized.**
 
 ## D-073 — Reinsurance collateral coordination (29 November 2026)
@@ -595,18 +596,18 @@ Canonical state after D-068–D-071: **NO PRODUCT SELECTED · NO GO · NO IMPLEM
 - **Next step:** one compact validation of payer/budget, controlled execution mechanism and Arbitrum necessity. If those fail, close NO-GO. No outreach without explicit permission; no implementation without separate GO.
 - **Evidence:** [Recovered research](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md).
 
-Canonical status: **NO PRODUCT SELECTED · NO IMPLEMENTATION GO. D-071, D-072 and D-075 are WATCH-only research hypotheses; D-073 is NO-GO; D-074 is a research lead only.**
+Canonical status: **NO PRODUCT SELECTED · NO IMPLEMENTATION GO. D-071 and D-075 are WATCH-only research hypotheses; D-072 and D-073 are NO-GO; D-074 is a research lead only.**
 
 
-## D-072 — Brazil parametric climate-protection rail / RainShield (29 November 2026)
+## D-076 — RainShield red-team follow-up (29 November 2026)
 
-- **Status:** NO-GO as the selected Open House product; no implementation authorized.
-- **Decision:** Do not select or build a generic Arbitrum parametric climate-insurance / oracle-triggered payout rail. The category is real, but index-triggered payouts are inherent to parametric insurance and already offered by blockchain-native providers including Etherisc; Arbol advertises automated agricultural payouts based on third-party weather data. FGV's 2025 PSR figures (158 policies, 11,953 hectares, R$41.8m insured) show an incipient market, not demand for a separate settlement layer.
-- **Key counter-evidence:** FGV identifies basis risk, data quality/coverage, contractual governance and farmer understanding as adoption barriers that a settlement contract does not solve. Pix already provides instant 24/7 BRL settlement, so USDC transfer speed alone is not a defensible Brazilian value proposition. Law 15.040/2024 reserves insurance contracting to authorised entities and claims regulation/liquidation and coverage/amount decisions to the insurer (Arts. 2, 75–76); smart contracts must not be presented as replacing those decisions.
-- **Residual lead (not WATCH):** multi-beneficiary split settlement of an insurer-approved agricultural payout among farmer, lender and/or input supplier. No evidence yet that this occurs at material volume, creates measurable recurring cost, is unsupported by existing claims/ERP/bank/Pix systems, or requires Arbitrum.
-- **Reopen only with:** named budget owner; two independent buyer/operator confirmations; redacted real payment examples; measured frequency and cost; proven gap beyond existing systems; explicit pilot willingness; legal/capital/custody review; and a material shared-state/execution requirement.
-- **Evidence:** [D-072 kill-test](research/D072_BRAZIL_PARAMETRIC_CLIMATE_PROTECTION_RAIL_KILL_TEST_2026-11-29.md). Primary sources include FGV Agro (https://agro.fgv.br/noticia/seguro-parametrico-potencial-e-desafios-no-brasil), Etherisc (https://www.etherisc.com/; https://www.etherisc.com/about/), Arbol (https://www.arbol.io/solutions/agriculture), Banco Central Pix (https://www.bcb.gov.br/estabilidadefinanceira/pix-cobranca), and Brazil Law 15.040/2024 (https://planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l15040.htm).
-- **Canonical state:** NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. D-071 remains the only WATCH. No organisations contacted.
+- **Status:** NO-GO; closes the earlier D-072 WATCH.
+- **Decision:** Do not select or build RainShield / a generic Arbitrum parametric climate-insurance payout rail. Oracle-triggered parametric crop payouts already exist, including blockchain-native offerings. FGV's early-market figures do not demonstrate demand for another settlement layer; basis risk, data quality and farmer understanding remain more fundamental adoption barriers. Pix already provides instant 24/7 BRL settlement, and Law 15.040/2024 reserves insurance contracting and coverage/liquidation decisions to authorised insurers.
+- **Residual lead:** multi-beneficiary split settlement of an insurer-approved payout (farmer/lender/input supplier) is exploratory only, not WATCH. No evidence of material volume, buyer budget, recurring cost, incumbent gap, pilot willingness or Arbitrum necessity.
+- **Reopen only with:** named budget owner, two independent buyer confirmations, redacted real workflows, measured frequency/cost, proof existing claims/ERP/bank/Pix systems fail, explicit pilot willingness, legal/capital/custody review and material shared-state requirement.
+- **Evidence:** [D-076](research/D076_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md).
+- **Canonical state:** NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. D-071 and D-075 remain WATCH; D-072 is closed NO-GO. No outreach.
+
 
 
 ## D-076 — EV charging roaming and clearing (29 November 2026)
