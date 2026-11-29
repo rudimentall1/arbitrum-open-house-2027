@@ -67,7 +67,7 @@ This audit reviewed the current remote `main` versions of README.md, PROJECT_CON
 3. **Do not treat public statistics as buyer evidence.** Market size, adoption surveys, regulations, incidents and vendor marketing establish context, not a buyer's budget, urgency or willingness to pilot.
 4. **Do not turn internal scores into probabilities.** Preserve scoring criteria and raw inputs or label the score as an informal conversation estimate.
 5. **Do not force Arbitrum into an ordinary workflow.** If signed attestations, APIs, conventional escrow, bank rails or a private system solve the problem, public-chain execution is not justified.
-6. **Do not restart broad scanning after every NO-GO.** D-071 is closed by D-081. Complete only the bounded D-075 kill-test; if it fails, record the result and decide deliberately whether to reopen discovery.
+6. **Do not restart broad scanning after every NO-GO.** D-071 is closed by D-081 and D-075 is closed by D-083. Start a new bounded discovery cycle only from a new, specific primary-source operational problem.
 7. **No outreach without explicit user permission.** No code, dependencies, tests, CI, infrastructure or deployment without separate implementation authorization.
 
 ## Additional primary-source recheck — D-071/D-075
@@ -80,21 +80,9 @@ A subsequent focused source pass is recorded in [D071_D075_PRIMARY_SOURCE_COMPET
 
 D-071 is NO-GO. A2CN directly overlaps the generic inter-company negotiation, mandate, signed transaction/evidence and post-commitment dispute-message thesis. The remaining custody/legal-dispute gap has no buyer-backed recurring case or material Arbitrum requirement. Reopen only on new primary evidence from a named buyer; do not continue generic research.
 
-### D-075 — one concrete trade corridor and transaction
+### D-075 — closed by D-083
 
-Required evidence:
-- named payer and budget-owning role;
-- one defined corridor, commodity and repeatable transaction workflow;
-- redacted real cases with frequency and quantified delay, loss, manual work or financing cost;
-- accountable verifier and contractual responsibility for evidence errors/disputes;
-- regulated payment/escrow/custody provider and jurisdiction-specific legal route;
-- exact capability comparison with eBL, trade-finance, logistics, escrow and payment providers;
-- proof that APIs, signed attestations, bank rails and conventional escrow are insufficient;
-- explicit pilot willingness and material Arbitrum shared execution value.
-
-If payer/budget, recurring real cases, lawful execution or chain necessity fails, close D-075 NO-GO.
-
-No organisations are to be contacted until the user explicitly authorizes outreach.
+D-075 is NO-GO. The Brazil–China soybean corridor's March 2026 phytosanitary disruption was described as resolved by MAPA's responsible official in September; official digital certificate verification and ePhyto interoperability already exist; USDA attributes 2026 freight increases to volume, demand, policy, truck availability and congestion rather than a documentary settlement failure. No buyer-backed recurring exception or material Arbitrum requirement was found. See [D-083](../research/D083_BRAZIL_CHINA_SOYBEAN_CORRIDOR_KILL_TEST_AND_D075_NO_GO_2026-11-29.md).
 
 ## Scope limitations
 
@@ -109,7 +97,7 @@ No organisations are to be contacted until the user explicitly authorizes outrea
 - Added canonical D-078/D-079 report and marked the misnumbered path as superseded.
 - Replaced stale README status with a consistent decision table and correct links.
 - Added a canonical status/validation queue at the top of PROJECT_CONTEXT and clearly marked the older RWA context as historical.
-- Replaced the TASKS active header with the bounded D-071/D-075 queue; older task history remains below.
+- Replaced the TASKS active header first with a bounded D-071/D-075 queue, then closed both hypotheses through D-081/D-083; older task history remains below.
 - Added current-status override to RESEARCH_LOG and retained the D-044 summary as historical.
 - Corrected the final D-078/D-079 status reference in DECISIONS.
 - Appended this audit's results and limits to docs/SESSION-CHECKPOINT.md.
