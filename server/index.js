@@ -2,7 +2,7 @@ import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { addCollateral, addEvidence, approve, commitPackage, completePorting, createCase, evaluateDeadline, packageCommitment, raiseException, runReadinessChecks, startDrill } from "../src/domain.js";
+import { addCollateral, addEvidence, approve, canonicalPackage, commitPackage, completePorting, createCase, evaluateDeadline, packageCommitment, raiseException, runReadinessChecks, startDrill } from "../src/domain.js";
 
 const PORT = Number(process.env.PORT ?? 3000);
 const PUBLIC_DIR = resolve(fileURLToPath(new URL("../public", import.meta.url)));
@@ -25,7 +25,10 @@ function route(req, body) {
  }
  if (parts[0] !== "api" || parts[1] !== "cases" || !parts[2]) throw new Error("Route not found");
  const value = caseOrThrow(parts[2]);
- if (req.method === "GET" && parts[3] === "package") return { canonical: value.packageVersion ? undefined : undefined, nextVersion: value.packageVersion + 1, proposedHash: packageCommitment(value), evidence: value.evidence, collateral: value.collateral };
+ if (req.method === "GET" && parts[3] === "package") {
+  const nextVersion = value.packageVersion + 1;
+  return { canonical: canonicalPackage(value, nextVersion), nextVersion, proposedHash: packageCommitment(value, nextVersion), evidence: value.evidence, collateral: value.collateral };
+ }
  if (req.method !== "POST") throw new Error("Method not allowed");
  if (parts[3] === "evidence") return addEvidence(value, body);
  if (parts[3] === "collateral") return addCollateral(value, body);
