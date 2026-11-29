@@ -645,3 +645,17 @@ Full evidence: [research/D067_GENERAL_AVERAGE_SECURITY_COLLECTION_AND_ADJUSTMENT
 - [ ] No outreach, code, dependencies, tests, CI, infrastructure or implementation without explicit authorization and a separate GO.
 
 Full synthesis and limitations: [research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md](research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md).
+
+## Latest recovered research — 29 November 2026
+
+- [x] Recover additional prior ChatGPT research threads omitted from the earlier D-068–D-071 synthesis.
+- [x] Record D-072 RainShield: WATCH only after red-team; existing parametric competitors and no proven buyer, legal model, WTP or Arbitrum necessity.
+- [x] Record D-073 reinsurance collateral coordination: NO-GO due to bank/trust/custody/platform coverage and legal/operational limits of Arbitrum.
+- [x] Record D-074 Conditional B2B Stablecoin Treasury: 68/100 research lead only; narrow importer–supplier–logistics verifier–financier conditional-release scenario.
+- [x] Record D-075 Evidence-Bound Trade Settlement: 66/100 WATCH only; contract/eBL/title/inspection/partial-payment/dispute evidence linked to regulated execution.
+- [ ] D-075 final validation only: identify a specific payer and budget owner, recurring real transactions and redacted exceptions, accountable verifier, regulated payment/escrow partner, applicable jurisdiction and legal treatment, and prove a material Arbitrum advantage over APIs/signed attestations/conventional escrow.
+- [ ] If the D-075 validation gate fails, record NO-GO and stop this candidate. Do not restart broad market scanning.
+- [ ] Recover AshnaAI export and original source URLs/underlying source excerpts to complete source-level audit. No credentials or private login are requested.
+- No outreach without explicit user permission. No implementation without separate GO.
+
+Full recovered findings and evidence boundaries: [research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md).
