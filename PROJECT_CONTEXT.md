@@ -1,3 +1,5 @@
+> **Canonical status (29 November 2026; recovered conversation update): NO PRODUCT SELECTED · NO IMPLEMENTATION GO.** D-071 AI-agent accountability = WATCH; D-072 RainShield = WATCH only after red-team; D-073 reinsurance collateral = NO-GO; D-074 conditional B2B stablecoin treasury = research lead only (68/100); D-075 Evidence-Bound Trade Settlement = WATCH only (66/100). D-075 is the latest bounded validation lead, not an approved product. See [recovered research D-072–D-075](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md). The earlier D-068–D-071 synthesis was incomplete and is superseded as the latest-chat summary, not deleted.
+
 > **Current canonical status (29 November 2026; supersedes earlier dated status below): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-068 dMRV = NO-GO; D-069 CBAM = NO-GO as Arbitrum thesis; D-070 generic energy-flexibility verification/settlement = NO-GO; D-071 AI-agent security / cross-organization commercial accountability = WATCH only. No product has been selected. See [latest synthesis](research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md).
 
 # Project context
