@@ -4,9 +4,9 @@ Research and product-discovery workspace for Arbitrum Open House São Paulo 2027
 
 > **Canonical status — 29 November 2026: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.**
 >
-> D-086 reconciles the latest Nitro issue scan with earlier decisions: no new product candidate. D-084 is closed NO-GO by D-085. No active WATCH or authorized implementation.
+> D-087 closes D-074 conditional B2B stablecoin treasury NO-GO after direct competitor and Arbitrum-fit review. D-086 reconciles the latest Nitro issue scan with earlier decisions. No active WATCH or authorized implementation.
 >
-> No active WATCH hypothesis. **D-075 Evidence-Bound Trade Settlement is closed NO-GO by D-083** after its generic product shape overlapped existing providers and its only concrete corridor test (Brazil–China soybeans) failed the buyer/workflow/Arbitrum kill-test. D-071 is also NO-GO after the A2CN recheck. D-072 RainShield is NO-GO by D-080. D-073, D-078 and D-079 are NO-GO. D-074 remains a research lead only. D-068–D-070 are NO-GO. No product selected, no GO, no implementation authorization. No outreach without explicit permission.
+> No active WATCH hypothesis. **D-075 Evidence-Bound Trade Settlement is closed NO-GO by D-083** after its generic product shape overlapped existing providers and its only concrete corridor test (Brazil–China soybeans) failed the buyer/workflow/Arbitrum kill-test. D-071 is also NO-GO after the A2CN recheck. D-072 RainShield is NO-GO by D-080. D-073, D-074, D-078 and D-079 are NO-GO. D-068–D-070 are NO-GO. No product selected, no GO, no implementation authorization. No outreach without explicit permission.
 
 ## Current decision state
 
@@ -18,7 +18,7 @@ Research and product-discovery workspace for Arbitrum Open House São Paulo 2027
 | D-071 | Inter-company agentic commercial accountability | NO-GO; direct overlap with A2CN |
 | D-072 | RainShield / parametric climate payout rail | NO-GO; closed by D-080 |
 | D-073 | Reinsurance collateral coordination | NO-GO |
-| D-074 | Conditional B2B stablecoin treasury | Research lead only; 68/100 is an unrevalidated conversational score |
+| D-074 | Conditional B2B stablecoin treasury | NO-GO by D-087; direct overlap with conditional escrow/trade-finance vendors and no buyer/Arbitrum gap |
 | D-075 | Evidence-Bound Trade Settlement | NO-GO by D-083; 66/100 was an unrevalidated conversational score |
 | D-078 | EV charging roaming/clearing | NO-GO |
 | D-079 | Generic decentralized GPU/compute marketplace | NO-GO |
@@ -50,6 +50,7 @@ D-076 and D-077 are not assigned by the current decision ledger. Do not use thes
 - [D-084 Orbit upgrade readiness exploratory screen](research/D084_ORBIT_UPGRADE_READINESS_AND_CROSS_OPERATOR_COMPATIBILITY_2026-11-29.md)
 - [D-085 D-084 buyer/operator-model kill-test and NO-GO](research/D085_ORBIT_UPGRADE_READINESS_BUYER_KILL_TEST_AND_D084_NO_GO_2026-11-29.md)
 - [D-086 Nitro issue-scan reconciliation — no new product](research/D086_NITRO_ISSUE_SCAN_RECONCILIATION_NO_NEW_PRODUCT_2026-11-29.md)
+- [D-087 D-074 conditional B2B stablecoin treasury — NO-GO](research/D087_D074_CONDITIONAL_B2B_STABLECOIN_TREASURY_NO_GO_2026-11-29.md)
 
 The report at `research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md` is a superseded filename pointer only. Do not cite it as D-076/D-077.
 
@@ -79,7 +80,7 @@ The report at `research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-2
 
 ## Current next step
 
-D-075 is closed NO-GO by D-083. Its generic product shape overlaps existing trade-document, escrow and payment providers; the Brazil–China soybean corridor's March 2026 inspection disruption was resolved by September, and official digital phytosanitary certificate verification already exists. No buyer-backed recurring gap or material Arbitrum requirement was found. There is currently no active WATCH or selected product. D-084 is closed NO-GO by D-085. D-086 confirms that recent Nitro issue reports duplicate existing D-009–D-024 problem classes and do not justify another RPC reliability candidate. Robinhood's public operator model does not establish independent validator coordination; its validators are permissioned, while listed RPC providers are not proof of separate validator operators. Official Arbitrum tooling and RaaS cover substantial upgrade operations. No buyer, recurring cost, budget or Arbitrum quorum requirement was established. Do not revive closed ideas or run an unbounded sector scan. No outreach without permission.
+D-074 is closed NO-GO by D-087. PayKeeper directly markets regulated escrow, independent verification, conditional release, cross-border stablecoin trade payments and multi-party payout; Tempest markets conditional trade-finance settlement with eBL/inspection/ERP integrations; Taysiro markets signed delivery-triggered payment and explicitly says blockchain is not required. Circle and Fireblocks cover generic treasury controls. No buyer, recurring cost, budget, pilot or material Arbitrum need was established. D-075 is also closed NO-GO by D-083. Its generic product shape overlaps existing trade-document, escrow and payment providers; the Brazil–China soybean corridor's March 2026 inspection disruption was resolved by September, and official digital phytosanitary certificate verification already exists. No buyer-backed recurring gap or material Arbitrum requirement was found. There is currently no active WATCH or selected product. D-084 is closed NO-GO by D-085. D-086 confirms that recent Nitro issue reports duplicate existing D-009–D-024 problem classes and do not justify another RPC reliability candidate. Robinhood's public operator model does not establish independent validator coordination; its validators are permissioned, while listed RPC providers are not proof of separate validator operators. Official Arbitrum tooling and RaaS cover substantial upgrade operations. No buyer, recurring cost, budget or Arbitrum quorum requirement was established. Do not revive closed ideas or run an unbounded sector scan. No outreach without permission.
 
 ## Open House São Paulo 2027
 
