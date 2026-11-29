@@ -1,10 +1,21 @@
 {
   "name": "portamargin",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Synthetic CCP default-portability readiness and drill evidence MVP for Arbitrum Open House.",
+  "description": "Synthetic CCP default-portability readiness and drill evidence MVP for Arbitrum.",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "test:domain": "node --test test/domain.test.js",
+    "compile": "hardhat compile",
+    "test:contracts": "hardhat test test/PortabilityCase.js",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network arbitrumSepolia",
+    "start:api": "node server/index.js"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.22.15"
   }
 }
