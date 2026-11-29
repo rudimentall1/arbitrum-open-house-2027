@@ -645,3 +645,13 @@ Canonical state after D-078/D-079: **NO PRODUCT SELECTED · NO GO · NO IMPLEMEN
 - **Unresolved but insufficient:** neutral evidence custody, legal interpretation, dispute adjudication and contractual liability allocation remain possible gaps, but no real recurring production incident, buyer, budget, quantified loss, pilot willingness or material Arbitrum requirement was identified.
 - **Evidence:** [D-081 report](research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md); primary sources at https://github.com/A2CN-protocol/A2CN, https://a2cn.io/protocol, https://a2cn.io/evidence and https://a2cn.io/case-studies/shopware.
 - **Consequence:** D-075 Evidence-Bound Trade Settlement is now the sole WATCH hypothesis. No product selected, no implementation GO.
+
+
+## D-082 — Brazil–China soybean trade corridor preliminary screen (29 November 2026)
+
+- **Status:** Preliminary corridor lead under D-075; not selected, no GO.
+- **Finding:** USDA's Brazil Soybean Transportation Guide reports 85.4 million metric tons and $34.5 billion in Brazilian soybean exports to China in 2025. Reuters documented a March 2026 phytosanitary inspection disruption that delayed certificates at Brazilian ports and increased demurrage costs. Brazil's official Siscomex guidance already describes open-account, documentary collection and letter-of-credit mechanisms.
+- **Interpretation:** The corridor is large and a real operating disruption occurred, but the evidence is one disruption cluster, not proof of recurring settlement failure or a buyer-funded software gap. Existing banks, inspection/certification bodies, eBL and ERP workflows remain to be tested against a specific case.
+- **Arbitrum fit:** not demonstrated. Physical cargo quality and official certification remain off-chain; signed evidence/API workflows may be sufficient. No multi-party on-chain execution requirement is established.
+- **Next test:** named exporter/importer/financier with multiple redacted shipments, quantified demurrage/document/financing loss, budget owner, current workflow failure, accountable verifier and lawful execution route. No outreach without explicit permission.
+- **Evidence:** [D-082 report](research/D082_BRAZIL_CHINA_SOYBEAN_TRADE_CORRIDOR_PRELIMINARY_SCREEN_2026-11-29.md); USDA https://ams-prod.azureedge.us/sites/default/files/media/Brazil_Soybean_Transportation_Guide_2025_.pdf; Reuters https://www.reuters.com/world/china/tighter-checks-disrupt-brazilian-soybean-exports-china-2026-03-13/; Siscomex https://www.gov.br/siscomex/pt-br/servicos/aprendendo-a-exportar/7-negociacao-com-o-importador/modalidades-de-pagamento.
