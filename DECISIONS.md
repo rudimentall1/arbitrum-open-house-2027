@@ -526,3 +526,39 @@ Canonical state unchanged: no product selected, no WATCH, no GO, no implementati
 
 Canonical state unchanged: no product selected, no WATCH, no GO, no implementation authorized.
 
+
+
+## D-068 — Digital MRV as an Arbitrum product thesis (29 November 2026)
+
+- **Status:** Rejected — NO-GO.
+- **Decision:** Do not build a generic dMRV platform, evidence layer, registry integration layer or carbon-credit workflow on Arbitrum.
+- **Rationale:** The market and recurring operating costs are real, but Charm/Mangrove, PowerSolve, EP Carbon/Drawn Carbon, Perennial, BlueLayer, Restoration Scope, Open Forest Protocol and registry ecosystems already cover substantial dMRV workflows. The reviewed Charm/Mangrove case is evidence of incumbent value, not whitespace. Registry production integrations are governed; Arbitrum does not validate physical measurements, methodology, VVB conclusions or issuance.
+- **Evidence gap:** no independent buyer gap, two-buyer corroboration, paid pilot, willingness to pay for another layer or material public shared-state requirement.
+- **Evidence:** [D-068–D-071 synthesis](research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md). Source URLs and numeric claims require recovery/re-audit before external citation.
+
+## D-069 — EU CBAM compliance operations (29 November 2026)
+
+- **Status:** Rejected — NO-GO as an Arbitrum thesis.
+- **Decision:** Do not build generic CBAM supplier-data collection, embedded-emissions calculation, declaration preparation or compliance workflow on Arbitrum.
+- **Rationale:** Recurring compliance work and software budgets exist, but the declarant remains legally responsible; sensitive supplier data and calculations fit conventional compliance SaaS, ERP, customs and EU registry workflows. No material public shared-state or on-chain execution need was identified.
+- **Scope caveat:** bounded market screen only; not a claim that every CBAM vendor or procurement segment was exhaustively audited.
+- **Evidence:** [D-068–D-071 synthesis](research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md).
+
+## D-070 — Energy flexibility verification and settlement (29 November 2026)
+
+- **Status:** Rejected — NO-GO for a generic Arbitrum product.
+- **Decision:** Do not build a generic flexibility measurement, verification, reconciliation or settlement layer on Arbitrum.
+- **Rationale:** The operational problem is real, but Piclo, NODES, Sympower and other market platforms/aggregators already cover material parts of meter-data processing, delivery verification, reporting, invoicing, reconciliation and settlement. No specific uncovered buyer exception or legally meaningful Arbitrum shared-state requirement was established.
+- **Reopen only if:** a named buyer supplies a recent, recurring, quantified exception outside incumbent coverage and demonstrates pilot willingness and a material shared-state requirement.
+- **Evidence:** [D-068–D-071 synthesis](research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md).
+
+## D-071 — AI-agent security and cross-organization commercial accountability (29 November 2026)
+
+- **Status:** WATCH — exploratory only; not selected, not GO.
+- **Decision:** Retain one narrow hypothesis for buyer-side validation: evidence and accountability across commercial transactions performed by autonomous agents for independent organizations. Do not pursue generic agent identity, access control, payment authorization, payment rails or audit logging as a new category.
+- **Rationale:** Security incidents and unclear contractual responsibility create credible problem signals. However, Aembit, Silverfort, Zenity, Token Security, AP2, x402 and machine-payment protocol work already cover substantial adjacent capabilities. A possible residual gap between commercial authority, agreed scope, execution evidence and responsibility after an exception is not yet proven.
+- **Evidence gap:** no named economic buyer, budget, recurring paid workflow, differentiated unmet need, pilot willingness or material Arbitrum requirement. Survey statistics and the cited IETF draft require source-level revalidation.
+- **Next test:** identify one real inter-company agent transaction, quantify the cost of an authority/scope/execution exception, identify the budget owner and existing workflow, and prove that existing contracts, identity/security products, AP2/x402 and conventional evidence systems are insufficient. No outreach without explicit user permission; no implementation without a separate GO.
+- **Evidence:** [D-068–D-071 synthesis](research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md).
+
+Canonical state after D-068–D-071: **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-071 is WATCH only.
