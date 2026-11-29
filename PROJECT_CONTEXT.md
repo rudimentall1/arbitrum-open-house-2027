@@ -3,7 +3,7 @@
 ## Current canonical research queue — 29 November 2026
 
 1. **D-071 WATCH:** validate one real inter-company agent transaction where authority, scope, execution evidence or liability is disputed. Identify the party bearing measurable loss, buyer/budget owner, current alternatives and why AP2, Visa/Mastercard frameworks, identity/security vendors and conventional evidence systems do not solve it.
-2. **D-075 WATCH:** validate one concrete trade corridor/workflow with a named payer and budget owner, recurring redacted cases, accountable verifier, lawful payment/escrow/custody partner, jurisdiction-specific legal treatment and material Arbitrum shared-state/execution need.
+2. **D-075 WATCH (strict kill-test):** validate one concrete trade corridor/workflow with a named payer and budget owner, recurring redacted cases, accountable verifier, lawful payment/escrow/custody partner, jurisdiction-specific legal treatment and material Arbitrum shared-state/execution need. The generic concept overlaps STANDAGE/Digitrad Payments, Caravel (private-preview source signal), CargoX, Trustless Work and BVNK; no generic eBL/escrow/stablecoin payout layer is differentiated. See [D-071/D-075 primary-source recheck](research/D071_D075_PRIMARY_SOURCE_COMPETITOR_RECHECK_2026-11-29.md).
 3. **D-074 research lead:** only as a precursor scenario to D-075; do not reopen generic stablecoin treasury/payments.
 4. **D-072 residual split-settlement idea:** exploratory only, not WATCH; do not reopen generic parametric insurance.
 
