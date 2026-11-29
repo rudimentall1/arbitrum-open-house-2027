@@ -586,18 +586,14 @@ Canonical state after D-068–D-071: **NO PRODUCT SELECTED · NO GO · NO IMPLEM
 - **Rationale:** The scenario may connect commercial performance evidence to payment release and multi-party distribution, but no named buyer, budget, transaction volume, regulated execution route, legal applicability or Arbitrum requirement was validated.
 - **Evidence:** [Recovered conversation research](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md).
 
-## D-075 — Evidence-Bound Trade Settlement (29 November 2026)
+## D-075 — Evidence-Bound Trade Settlement (29 November 2026; final decision)
 
-- **Status:** WATCH only; score 66/100; not GO.
-- **Decision:** Retain a narrow execution-layer hypothesis linking commercial contract conditions, eBL/title attestations, inspection/logistics evidence, partial payments and dispute holds/refunds to execution by a regulated payment/escrow provider. Do not build an eBL registry, generic trade-finance platform, stablecoin wallet or replacement for regulated providers.
-- **Competitors/adjacencies named:** Ripple + Unloq, Caravel, Cadabra, Trustless Work, CargoX, STANDAGE, DCP, Circle, BVNK, Bitso and Fireblocks. Capabilities and geography require a fresh competitor audit.
-- **Market signals mentioned but unverified:** 80–85% open-account trade; 30–90-day terms; HKMA manual/fraud/duplicate-financing issues; Brazilian freight-forwarder financing cycles of 40–60 days. Original URLs and definitions were not preserved; do not cite these figures externally.
-- **GO blockers:** named payer/budget owner; recurring transaction volume and redacted cases; differentiated gap beyond current providers; accountable verifier; regulated payment/escrow/custody partner; defined jurisdiction/legal treatment; material Arbitrum advantage over signed attestations/APIs/conventional escrow; explicit bounded-pilot willingness.
-- **Next step:** one compact validation of payer/budget, controlled execution mechanism and Arbitrum necessity. If those fail, close NO-GO. No outreach without explicit permission; no implementation without separate GO.
+- **Status:** Rejected — NO-GO.
+- **Decision:** Do not build document-gated escrow or an evidence-bound trade-settlement execution layer for this Open House product.
+- **Rationale:** The selected maritime document-gated escrow workflow is closely covered by Caravel, Cadabra, Ripple + Unloq, Trustless Work and CargoX-related initiatives. The problem is real, but no named paying buyer, budget, recurring paid volume, differentiated workflow, regulated execution partner, jurisdiction-specific legal path or material Arbitrum advantage was established. A technically strong demo would require mocked eBL, inspection, carrier, payment-provider and dispute counterparties.
+- **Evidence boundary:** Final decision report supplied in the 29 November conversation; original source URLs and excerpts were not independently re-audited in this update. Do not treat its market statistics as independently verified.
+- **Reopen only with:** primary evidence from a named buyer of a recurring uncovered exception, quantified cost, pilot willingness and material Arbitrum advantage. No outreach or implementation authorized.
 - **Evidence:** [Recovered research](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md).
-
-Canonical status: **NO PRODUCT SELECTED · NO IMPLEMENTATION GO. D-071 and D-075 are WATCH-only research hypotheses; D-072 and D-073 are NO-GO; D-074 is a research lead only.**
-
 
 ## D-080 — RainShield red-team follow-up (29 November 2026)
 
@@ -629,3 +625,35 @@ Canonical status: **NO PRODUCT SELECTED · NO IMPLEMENTATION GO. D-071 and D-075
 - **Evidence boundary:** Conversation-recovered desk research; direct URLs and source excerpts were not preserved. See [D-076/D-077 follow-up](../research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
 
 Canonical state after D-078/D-079: **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-071 remains WATCH; D-076 and D-077 are NO-GO.
+
+
+## D-081 — Continuous post-deployment security / audited-baseline drift monitoring (29 November 2026)
+
+- **Status:** WATCH — one bounded commercial/competitive kill test only; not selected, no GO.
+- **Decision:** Retain the narrow hypothesis **Audited Baseline Integrity Monitor**: compare an explicitly approved/audited source/build and critical configuration baseline with live proxy implementation, bytecode and selected privileged/oracle/token configuration changes. Do not build a generic scanner, audit firm, security dashboard or transaction-monitoring clone.
+- **Buyer hypothesis:** mid-sized Arbitrum DeFi protocols; likely budget owner CTO, Head of Security, protocol risk lead or security council. These are hypotheses, not validated buyers or procurement paths.
+- **Problem evidence:** Arbitrum ecosystem discussion reportedly identifies limited audit capacity and post-audit code drift. Hexens Glider integration/funding is evidence of ecosystem security investment, not proof of separate SaaS willingness to pay.
+- **Competitive risk:** Hexens Glider may already cover the proposed wedge; also compare Forta, OpenZeppelin Defender, Tenderly, audit firms, internal scripts and multisig/timelock workflows. No competitor capability gap is asserted until source-level comparison.
+- **Arbitrum fit:** ecosystem concentration/distribution and chain-specific deployment context; core monitoring is EVM-portable. This is not a proven technical moat or exclusive blockchain requirement.
+- **GO blockers:** exact Glider/Defender/Tenderly overlap; reproducible baseline provenance; recurring buyer-valued workflow; budget and paid-pilot path; false-positive/liability handling; material product differentiation.
+- **Next step:** perform only the bounded kill test in the report. NO-GO if incumbents already solve the workflow or no buyer-valued gap/budget exists. No outreach or implementation authorized.
+- **Evidence:** [D-081–D-083 report](research/D081_D083_ARBITRUM_BUYER_FIRST_DISCOVERY_2026-11-29.md). Conversation-recovered research; exact primary URLs and source excerpts require verification before external use.
+
+## D-082 — Protocol financial-integrity and treasury-risk monitoring (29 November 2026)
+
+- **Status:** Not advanced; screened alternative only.
+- **Decision:** Do not advance a generic protocol financial-integrity/treasury-risk monitor.
+- **Rationale:** The proposed exposure graph, reserve/collateral, depeg, bridge, oracle, bad-debt and liquidity monitoring overlaps analytics, risk-advisory and existing treasury workflows. No differentiated buyer workflow, recurring subscription demand or material Arbitrum shared-state requirement was established.
+- **Score:** 68/100, low–medium confidence; subjective comparative score, not a market measurement.
+- **Evidence:** [D-081–D-083 report](research/D081_D083_ARBITRUM_BUYER_FIRST_DISCOVERY_2026-11-29.md). Findings are conversation-recovered and require primary-source verification.
+
+## D-083 — Stylus contract operations and cache automation (29 November 2026)
+
+- **Status:** Not advanced; screened alternative only.
+- **Decision:** Do not advance a hosted Stylus cache/reliability service without evidence of a paying operator segment.
+- **Rationale:** Stylus Cache Sentinel reportedly already provides an indexer, state reconstruction, CLI, monitoring and automated cache management. A hosted/SLA/multi-team layer is only a hypothesis; Stylus adoption and addressable market size may be limiting.
+- **Arbitrum fit:** strongest technical specificity among this screen because Stylus CacheManager is Arbitrum-native; technical specificity does not prove commercial demand.
+- **Score:** 61/100, low confidence. A cited grant of at least $25,000 is ecosystem funding evidence, not commercial WTP.
+- **Evidence:** [D-081–D-083 report](research/D081_D083_ARBITRUM_BUYER_FIRST_DISCOVERY_2026-11-29.md). Exact primary source URL and grant scope need verification.
+
+Canonical state after D-081–D-083: **NO PRODUCT SELECTED · NO IMPLEMENTATION GO.** D-071 and D-081 are WATCH-only hypotheses; D-072, D-073, D-075, D-077, D-078 and D-079 are NO-GO; D-074 is a historical research lead; D-082 and D-083 are not advanced.
