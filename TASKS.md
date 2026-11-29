@@ -35,11 +35,11 @@ Full current audit: [docs/RESEARCH_AUDIT_2026-11-29.md](docs/RESEARCH_AUDIT_2026
 
 ---
 
-## Latest follow-up — D-078/D-079 and D-071 refinement (29 November 2026)
+## Archived follow-up — D-078/D-079 and initial D-071 refinement (29 November 2026; D-071 status superseded by D-081)
 
 - [x] Screen EV charging roaming/clearing: Hubject, Gireve, e-clearing.net, GreenFlux and Virta already cover material parts of roaming, session exchange, reconciliation and settlement. **D-078 NO-GO** for a generic Arbitrum layer.
 - [x] Screen decentralized GPU/compute marketplaces: Akash, VirtEngine, Gensyn and ARL Protocol already cover overlapping marketplace, escrow and verification concepts. **D-079 NO-GO** for another generic marketplace or escrow wrapper.
-- [x] Reconcile agentic-commerce follow-up with D-071: AP2, Visa Agentic Commerce and Mastercard Agent Pay Trust Framework cover substantial generic authorization/payment/trust ground. D-071 remains WATCH only for the unproven inter-company commercial accountability exception.
+- [x] Reconcile agentic-commerce follow-up with D-071: AP2, Visa Agentic Commerce and Mastercard Agent Pay Trust Framework cover substantial generic authorization/payment/trust ground. D-071 was then WATCH only for the unproven inter-company commercial accountability exception; this provisional status was superseded by D-081 NO-GO after the A2CN direct-competitor recheck.
 - [x] Correct energy-flexibility status: D-070 remains NO-GO. Do not revive it as WATCH based on a later conversational summary absent new buyer evidence.
 - [ ] Recover and independently verify direct primary-source URLs and dated evidence for D-076/D-077 before using competitor claims in an application or pitch.
 - [ ] Continue bounded buyer-side validation of existing WATCH hypotheses only; no new generic sector scan, outreach, implementation or MVP without explicit authorization.
@@ -680,7 +680,7 @@ Full evidence: [research/D067_GENERAL_AVERAGE_SECURITY_COLLECTION_AND_ADJUSTMENT
 
 
 
-## D-068–D-071 — Latest cross-sector synthesis (29 November 2026)
+## Archived research tasks — D-068–D-071 cross-sector synthesis (29 November 2026; D-071 closed by D-081)
 
 - [x] Complete buyer-first dMRV screen across developers, providers, registry access and Arbitrum necessity; record D-068 NO-GO.
 - [x] Complete bounded CBAM compliance software screen; record D-069 NO-GO as an Arbitrum thesis.
