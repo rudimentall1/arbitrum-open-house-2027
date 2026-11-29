@@ -23,6 +23,7 @@ This audit reviewed the current remote `main` versions of README.md, PROJECT_CON
 | D-078 | EV charging roaming/clearing | NO-GO | Low: conversation-recovered competitor/workflow summary; primary URLs absent |
 | D-079 | Generic decentralized GPU/compute marketplace | NO-GO | Low: conversation-recovered competitor/workflow summary; primary URLs absent |
 | D-080 | RainShield red-team closure | NO-GO | Medium: source-level kill-test documented in D-080 report |
+| D-084 | Orbit upgrade readiness / cross-operator compatibility | Exploratory lead only; not WATCH | Medium for one multi-provider incident; low/absent for buyer demand and recurrence |
 
 **D-076 and D-077 are not assigned in the current decision ledger.** Do not refer to the EV roaming or compute decisions as D-076/D-077. The original D-078/D-079 report filename was wrong; the canonical report now uses the correct IDs. The old filename remains only as a pointer to the corrected report.
 
@@ -113,3 +114,8 @@ The bounded A2CN recheck closed D-071 NO-GO. The generic D-071 product shape dir
 ## D-083 update — 29 November 2026
 
 The D-075 Brazil–China soybean corridor kill-test found that the March 2026 phytosanitary disruption was described as resolved by MAPA's responsible official on 8 September 2026. MAPA documents electronic certificate systems SIGVIG 3.0 and SHIVA, official authenticity verification and IPPC ePhyto interoperability. USDA's September 2026 report attributes freight increases to volume/demand, minimum freight policy, truck availability and congestion, not a documentary settlement gap. No buyer-backed recurring exception or material Arbitrum requirement was found. D-075 is therefore NO-GO; there is no active WATCH hypothesis. See [D-083 report](../research/D083_BRAZIL_CHINA_SOYBEAN_CORRIDOR_KILL_TEST_AND_D075_NO_GO_2026-11-29.md).
+
+
+## D-084 update — 29 November 2026
+
+A bounded issue-driven pass identified an exploratory Orbit upgrade-readiness lead. Nitro issue #4717 records a July 2026 Robinhood testnet release mismatch that affected six independent nodes and multiple infrastructure partners; Offchain Labs confirmed the incident was resolved after deploying a fixed release. Other operator issues (#4736 and #4771) document Orbit archive-node and tracing failures, but do not prove demand for a separate product. Official Arbitrum already publishes an upgrade runbook, monitoring scripts, Prometheus metrics, a WIP chain-verification script, Chain SDK/Chain Actions and a list of RaaS providers. A neutral cross-operator readiness attestation is a possible differentiation, but no named buyer, recurring budget, WTP or material on-chain quorum requirement has been established. D-084 is exploratory only, not WATCH or selected. See [D-084 report](../research/D084_ORBIT_UPGRADE_READINESS_AND_CROSS_OPERATOR_COMPATIBILITY_2026-11-29.md).
