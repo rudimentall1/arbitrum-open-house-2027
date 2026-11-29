@@ -666,3 +666,33 @@ Full report: [D-080](research/D080_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAI
 - **D-070 correction:** generic energy-flexibility verification/reconciliation/settlement remains NO-GO per the incumbent recheck; do not carry forward a conversational WATCH label without new primary buyer evidence.
 - **Evidence boundary:** conversation-recovered desk research only. Direct URLs and source excerpts for this follow-up were not preserved; independently verify before external use. No outreach, interviews, paid pilots or WTP confirmations.
 - Full report: [research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md](research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
+
+
+## Latest buyer-first discovery — D-081–D-083 (29 November 2026)
+
+The latest ecosystem buyer-first screen produced three candidates; none qualifies for GO.
+
+- **D-081 Continuous post-deployment security / audited-baseline drift monitoring — WATCH, one bounded kill test only.** Potential ICP: mid-sized Arbitrum DeFi protocol; potential budget owner: CTO, Head of Security, protocol risk lead or security council. Narrow concept: compare an explicitly approved/audited source-build and critical configuration baseline with live proxy implementation, bytecode and selected privileged/oracle/token configuration changes. The reported Arbitrum audit-capacity/post-audit drift discussion and Hexens Glider ecosystem funding are problem/ecosystem-investment signals, not proof of paid SaaS demand. Glider is the critical competitor; also compare Forta, OpenZeppelin Defender, Tenderly, audit firms, internal scripts and multisig/timelock workflows. Core monitoring is EVM-portable; Arbitrum advantage may be distribution rather than technical exclusivity.
+- **D-082 Protocol financial-integrity and treasury-risk monitoring — not advanced (68/100, low–medium confidence).** Real risk signals include collateral/backing shortfalls, depeg, bridge/oracle exposure, bad debt, concentration and liquidity exhaustion. The proposed product risks duplicating analytics dashboards and risk-advisory workflows. No differentiated buyer workflow, recurring subscription demand or material Arbitrum shared-state requirement established.
+- **D-083 Stylus contract operations and cache automation — not advanced (61/100, low confidence).** Stylus Cache Sentinel reportedly implements indexer/state reconstruction/CLI/monitoring/cache automation; a cited grant of at least $25,000 is ecosystem funding evidence, not commercial WTP. Hosted SLA/multi-team operations is only a hypothesis; market size and adoption may be limiting. Stylus is the strongest Arbitrum-specific technical fit of the three, but commercial demand is unproven.
+- Scores 76/100, 68/100 and 61/100 are subjective prioritisation scores, not probabilities or market measurements.
+
+### Final correction to D-075
+
+The 29 November final decision report closes Evidence-Bound Trade Settlement as **NO-GO**. The chosen document-gated maritime escrow workflow is closely covered by Caravel, Cadabra, Ripple + Unloq, Trustless Work and CargoX-related initiatives. The problem is real, but no named paying buyer, recurring paid volume, differentiated workflow, regulated execution partner, jurisdiction-specific legal route or material Arbitrum advantage was established. The prior D-075 WATCH entry is historical and superseded by this final decision. Original source URLs and excerpts were not independently re-audited here; do not reuse market statistics externally without verification.
+
+### Active next step
+
+One bounded kill test for D-081 only:
+1. Establish exact feature overlap with Hexens Glider.
+2. Check whether OpenZeppelin Defender/Tenderly already cover the same upgrade/role/configuration drift workflow.
+3. Verify reproducible audited-baseline provenance and live-state comparison.
+4. Identify one recurring buyer-valued task/incident and its measurable cost.
+5. Establish budget owner and credible recurring paid-pilot path.
+6. State honestly whether Arbitrum is a technical requirement or only an initial distribution focus.
+
+Kill D-081 if existing products/internal workflows already solve the task or if no recurring buyer budget and differentiated workflow survive. No broad research, outreach or implementation authorized.
+
+Evidence provenance: this entry records the supplied 29 November discovery findings and conversation conclusions; it is not an independent source-level re-audit. Exact primary URLs for Arbitrum proposals, Glider, Entropy Advisors, ATM Council, Security Council action and Stylus Cache Sentinel must be recovered and verified before external use. No interviews, paid pilots, WTP or independent operator confirmations are claimed.
+
+Full report: [D-081–D-083 buyer-first discovery](research/D081_D083_ARBITRUM_BUYER_FIRST_DISCOVERY_2026-11-29.md).
