@@ -1182,7 +1182,7 @@ Full report: [research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md](../res
 ### Recovered decisions
 - D-072 RainShield / Arbitrum Parametric Protection Rail: the recovered chat had retained WATCH provisionally. D-080 now closes that WATCH as NO-GO after source-level red-team: Etherisc already offers blockchain-native parametric insurance/crop protection, Arbol offers automatic weather-triggered agricultural products, Pix weakens speed-only stablecoin differentiation, and Brazilian law reserves insurance/claims decisions to authorised insurers.
 - D-073 reinsurance collateral coordination: NO-GO; BNY, Wilmington Trust, Truist, U.S. Bank, Computershare, HSBC, Resolve, ILS One, OnRe, Re/Cover Re and Tyche/dClimate already cover material trust/custody/platform functions.
-- D-074 Conditional B2B Stablecoin Treasury: 68/100, research lead only. Scenario: importer → supplier, independent logistics verification, financier-controlled conditional release and multi-party distribution.
+- D-074 Conditional B2B Stablecoin Treasury: originally recorded as a 68/100 research lead; **closed NO-GO by D-087** after direct competitor and Arbitrum-fit review. The score is unreproducible and was never buyer evidence.
 - D-075 Evidence-Bound Trade Settlement: 66/100, WATCH only. Links contract conditions, eBL/title attestations, inspection evidence, partial payments and dispute holds/refunds to a regulated payment/escrow provider.
 - The 25 November funnel (receivables/private-credit, RWA collateral verification, agentic financial infrastructure, AI-powered RWA credit and LatAm agentic PayFi) is preserved as exploratory history, not revived as selected products.
 
