@@ -4,7 +4,7 @@ Research and product-discovery workspace for Arbitrum Open House São Paulo 2027
 
 > **Canonical status — 29 November 2026: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.**
 >
-> Current WATCH hypothesis: **D-075 Evidence-Bound Trade Settlement only**. D-071 Agentic Accountability is closed NO-GO after a direct A2CN competitor recheck. WATCH means research-only, not product selection or build authorization. D-072 RainShield is closed NO-GO by D-080. D-073, D-071, D-078 and D-079 are NO-GO. D-074 is a research lead only. D-068–D-070 are NO-GO. No outreach is authorized without explicit permission.
+> No active WATCH hypothesis. **D-075 Evidence-Bound Trade Settlement is closed NO-GO by D-083** after its generic product shape overlapped existing providers and its only concrete corridor test (Brazil–China soybeans) failed the buyer/workflow/Arbitrum kill-test. D-071 is also NO-GO after the A2CN recheck. D-072 RainShield is NO-GO by D-080. D-073, D-078 and D-079 are NO-GO. D-074 remains a research lead only. D-068–D-070 are NO-GO. No product selected, no GO, no implementation authorization. No outreach without explicit permission.
 
 ## Current decision state
 
@@ -17,7 +17,7 @@ Research and product-discovery workspace for Arbitrum Open House São Paulo 2027
 | D-072 | RainShield / parametric climate payout rail | NO-GO; closed by D-080 |
 | D-073 | Reinsurance collateral coordination | NO-GO |
 | D-074 | Conditional B2B stablecoin treasury | Research lead only; 68/100 is an unrevalidated conversational score |
-| D-075 | Evidence-Bound Trade Settlement | WATCH; 66/100 is an unrevalidated conversational score |
+| D-075 | Evidence-Bound Trade Settlement | NO-GO by D-083; 66/100 was an unrevalidated conversational score |
 | D-078 | EV charging roaming/clearing | NO-GO |
 | D-079 | Generic decentralized GPU/compute marketplace | NO-GO |
 | D-080 | RainShield red-team closure | NO-GO |
@@ -43,6 +43,7 @@ D-076 and D-077 are not assigned by the current decision ledger. Do not use thes
 - [D-071/D-075 primary-source competitor recheck](research/D071_D075_PRIMARY_SOURCE_COMPETITOR_RECHECK_2026-11-29.md)
 - [D-081 A2CN direct-competitor recheck and D-071 closure](research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md)
 - [D-082 Brazil–China soybean corridor preliminary screen](research/D082_BRAZIL_CHINA_SOYBEAN_TRADE_CORRIDOR_PRELIMINARY_SCREEN_2026-11-29.md)
+- [D-083 soybean corridor kill-test and D-075 closure](research/D083_BRAZIL_CHINA_SOYBEAN_CORRIDOR_KILL_TEST_AND_D075_NO_GO_2026-11-29.md)
 
 The report at `research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md` is a superseded filename pointer only. Do not cite it as D-076/D-077.
 
@@ -72,7 +73,7 @@ The report at `research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-2
 
 ## Current next step
 
-Continue the bounded D-075 kill-test only. D-071 is closed NO-GO: A2CN already covers the generic cross-company agent negotiation, mandate, signed transaction/evidence and post-commitment dispute-message layer; the remaining custody/legal-dispute gap has no buyer evidence or material Arbitrum need. D-075 still needs a specific underserved corridor, named payer/budget owner, recurring cases, responsible verifier, lawful regulated execution route and material Arbitrum advantage. If D-075 fails, close it; do not restart an unbounded market scan. No outreach without permission.
+D-075 is closed NO-GO by D-083. Its generic product shape overlaps existing trade-document, escrow and payment providers; the Brazil–China soybean corridor's March 2026 inspection disruption was resolved by September, and official digital phytosanitary certificate verification already exists. No buyer-backed recurring gap or material Arbitrum requirement was found. There is currently no active product candidate or WATCH. The next cycle must begin from a new, specific primary-source operational problem; do not revive closed ideas or run an unbounded sector scan. No outreach without permission.
 
 ## Open House São Paulo 2027
 
