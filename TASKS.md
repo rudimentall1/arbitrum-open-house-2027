@@ -659,3 +659,16 @@ Full synthesis and limitations: [research/D068_D071_LATEST_RESEARCH_SYNTHESIS_20
 - No outreach without explicit user permission. No implementation without separate GO.
 
 Full recovered findings and evidence boundaries: [research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md).
+
+
+## D-072 — Brazil parametric climate-protection rail / RainShield (29 November 2026)
+
+- [x] Verify FGV Agro PSR parametric-insurance figures and read the report's stated adoption barriers.
+- [x] Check whether index-triggered automatic payout is genuinely novel; map Etherisc's blockchain-native insurance framework/crop-protection history and Arbol's agricultural parametric product.
+- [x] Compare the proposed BRL farmer payout advantage against Banco Central Pix instant 24/7 settlement.
+- [x] Review Brazil Law 15.040/2024 Arts. 2, 75–76 for insurer authority and claims-settlement boundary.
+- [x] Reject RainShield as selected product / generic Arbitrum parametric settlement rail; preserve multi-beneficiary split settlement only as an unvalidated exploratory lead (not WATCH).
+- [ ] Do not reopen without the buyer, workflow, cost, pilot, legal and material Arbitrum evidence specified in D-072.
+- [ ] No outreach or implementation without explicit authorization.
+
+Full evidence: [research/D072_BRAZIL_PARAMETRIC_CLIMATE_PROTECTION_RAIL_KILL_TEST_2026-11-29.md](research/D072_BRAZIL_PARAMETRIC_CLIMATE_PROTECTION_RAIL_KILL_TEST_2026-11-29.md).
