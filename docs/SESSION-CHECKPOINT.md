@@ -1223,10 +1223,10 @@ Perform only the bounded D-075 validation in TASKS.md: named payer/budget owner,
 Continue bounded validation of existing WATCH hypotheses rather than reopening generic EV roaming, GPU marketplace, energy-flexibility or agent-payment infrastructure. Recover primary source URLs before using these findings in external submissions.
 
 
-## D-076 — RainShield red-team follow-up (29 November 2026)
+## D-077 — RainShield red-team follow-up (29 November 2026)
 
 - Added a source-level kill-test of the provisional D-072 RainShield WATCH. Broad parametric climate payout infrastructure is closed NO-GO; the trigger/oracle/automatic payout proposition is already served by Etherisc and Arbol.
 - FGV's PSR figures confirm an early market, not demand for another settlement layer; FGV identifies basis risk, data quality/coverage and farmer understanding as adoption barriers. Pix supports instant 24/7 BRL settlement. Law 15.040/2024 reserves insurance contracting and claims/coverage decisions to authorised insurers.
 - Multi-beneficiary split settlement of an insurer-approved payment remains exploratory only, not WATCH. No buyer, quantified cost, residual incumbent gap, paid pilot, legal custody/capital model or material Arbitrum need established.
-- D-072 WATCH is superseded and closed NO-GO by D-076. D-071 and D-075 remain WATCH; no product selected and no implementation GO.
-- Report: [D-076](../research/D076_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md). No outreach, code or infrastructure changes; no tests/build/lint run.
+- D-072 WATCH is superseded and closed NO-GO by D-077. D-071 and D-075 remain WATCH; no product selected and no implementation GO.
+- Report: [D-077](../research/D077_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md). No outreach, code or infrastructure changes; no tests/build/lint run.
