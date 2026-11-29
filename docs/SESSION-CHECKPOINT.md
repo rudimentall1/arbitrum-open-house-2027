@@ -1299,3 +1299,31 @@ Continue bounded validation of existing WATCH hypotheses rather than reopening g
 
 ### Next step
 Continue only the bounded D-075 kill-test. If no specific underserved trade corridor, payer/budget owner, recurring cases, accountable verifier, lawful execution route and material Arbitrum advantage can be established, close D-075 too. Do not restart a broad sector scan.
+
+
+## D-082 — Brazil–China soybean corridor preliminary screen (29 November 2026)
+
+### Completed
+- Reviewed USDA Agricultural Marketing Service's *Soybean Transportation Guide: Brazil 2025* and extracted export volume/value, destination share and port concentration.
+- Reviewed Reuters' 13 March 2026 report on tighter phytosanitary checks, certificate delays, demurrage and shipment disruption; cross-checked Reuters' 17 March follow-up.
+- Reviewed official Brazilian Siscomex payment-method guidance for open account, documentary collection and letters of credit.
+- Reviewed Coface's 2025 Latin America payment survey as broad context only, not soybean-specific evidence.
+- Created [research/D082_BRAZIL_CHINA_SOYBEAN_TRADE_CORRIDOR_PRELIMINARY_SCREEN_2026-11-29.md](../research/D082_BRAZIL_CHINA_SOYBEAN_TRADE_CORRIDOR_PRELIMINARY_SCREEN_2026-11-29.md).
+- Updated README, PROJECT_CONTEXT, TASKS, DECISIONS and RESEARCH_LOG.
+
+### Findings
+- USDA reports 85.4 million metric tons / $34.5 billion of Brazilian soybean exports to China in 2025; China accounted for 79% of Brazil's soybean export volume.
+- Reuters reported a March 2026 inspection disruption cluster: tighter phytosanitary checks, repeated supplier assurances, certificate delays at Brazilian ports, increased demurrage and paused shipments reported by Cargill.
+- This is one disruption cluster, not proof of a recurring annual problem or a persistent settlement failure.
+- Siscomex already documents open-account terms, documentary collection and letters of credit; the product must show a specific workflow failure beyond those mechanisms and existing banks, eBL, inspection and ERP providers.
+- No buyer, budget, repeat-case frequency, quantified loss borne by a named party, pilot willingness or Arbitrum necessity was established.
+
+### Decision and next step
+- D-082 is a preliminary corridor lead under D-075 only. D-075 remains WATCH; no product selected, no GO.
+- Test only whether one named exporter/importer/financier can provide multiple redacted shipments, quantified recurring demurrage/document/financing cost, current workflow gap, budget owner, accountable verifier and lawful execution route.
+- No outreach without explicit user permission. No implementation authorized.
+
+### Verification
+- Research and documentation only. No code, dependencies, tests, CI, infrastructure or deployment changed.
+- No application tests, lint or build run.
+- Remote GitHub updates were made sequentially on main; local checkout/status remains unavailable.
