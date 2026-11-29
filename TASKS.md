@@ -1,6 +1,6 @@
 # Current project state — 29 November 2026
 
-**Canonical state: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. No active WATCH hypothesis.** D-075 is closed NO-GO by D-083. D-071 is closed NO-GO by D-081. No outreach without explicit permission.
+**Canonical state: NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. No active WATCH hypothesis.** D-084 is closed NO-GO by D-085; D-075 is closed NO-GO by D-083; D-071 is closed NO-GO by D-081. No outreach without explicit permission.
 
 ## Completed latest kill-tests
 
@@ -23,7 +23,7 @@
 - [x] [D-082 corridor screen](research/D082_BRAZIL_CHINA_SOYBEAN_TRADE_CORRIDOR_PRELIMINARY_SCREEN_2026-11-29.md).
 - [x] [D-083 kill-test and closure report](research/D083_BRAZIL_CHINA_SOYBEAN_CORRIDOR_KILL_TEST_AND_D075_NO_GO_2026-11-29.md).
 
-## D-084 — Orbit upgrade readiness / cross-operator compatibility (EXPLORATORY ONLY)
+## D-084 — Orbit upgrade readiness / cross-operator compatibility (CLOSED — NO-GO by D-085)
 
 - [x] Screen current Nitro/Orbit GitHub issues for operator-side failures and release compatibility incidents.
 - [x] Verify the July 2026 Robinhood testnet version-divergence incident and maintainer-confirmed resolution.
@@ -31,13 +31,13 @@
 - [x] Recheck official Arbitrum upgrade runbook, monitoring scripts, node metrics, chain verification status and RaaS provider list.
 - [x] Record that official tooling and RaaS providers already cover substantial monitoring/deployment scope.
 - [x] Create [D-084 exploratory report](research/D084_ORBIT_UPGRADE_READINESS_AND_CROSS_OPERATOR_COMPATIBILITY_2026-11-29.md).
-- [ ] Identify one named Orbit chain owner with multiple independent node/validator operators or providers during upgrades.
-- [ ] Establish a recurring compatibility/upgrade failure or costly near miss and quantify operational impact.
-- [ ] Identify the budget owner and determine whether RaaS providers already deliver equivalent readiness verification.
-- [ ] Test whether independent signed readiness attestations are useful and whether an on-chain quorum gate is materially better than a conventional workflow.
-- [ ] If no named buyer, recurring cost and differentiated gap are found, close D-084 NO-GO.
+- [x] Tested Robinhood Chain as the named operator example using its official node and connection documentation.
+- [x] Confirmed Robinhood validators are permissioned/allowlisted; listed RPC providers do not prove independent validator operators.
+- [x] Confirmed no public buyer workflow, recurring cost, budget owner, WTP, pilot or material on-chain quorum requirement.
+- [x] Compared the workflow with official Arbitrum runbook/monitoring and RaaS/provider scope.
+- [x] Closed D-084 NO-GO in [D-085](research/D085_ORBIT_UPGRADE_READINESS_BUYER_KILL_TEST_AND_D084_NO_GO_2026-11-29.md).
 
-D-084 is not WATCH, not selected and not GO. No outreach or implementation without explicit authorization.
+D-084 is closed. No active WATCH or selected product remains. No outreach or implementation without explicit authorization.
 
 ## Other latest decisions
 - [x] D-072 generic RainShield closed NO-GO by D-080; split-beneficiary payout remains exploratory only.
