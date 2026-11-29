@@ -1384,3 +1384,27 @@ Continue only the bounded D-075 kill-test. If no specific underserved trade corr
 - Research and documentation only. No application code, dependencies, tests, CI, infrastructure or deployment changed.
 - No application tests, lint or build run.
 - Remote GitHub updates were made sequentially on main; local checkout/status remains unavailable.
+
+
+## D-085 — D-084 buyer/operator-model kill-test (29 November 2026)
+
+### Completed
+- Reviewed Robinhood Chain's official full-node and connection documentation.
+- Confirmed the documented BoLD validator set is permissioned/allowlisted and requires a 1 WETH bond.
+- Distinguished RPC/data-provider alternatives from independent validator operators; the provider list does not prove a multi-operator upgrade-coordination workflow.
+- Rechecked official Arbitrum RaaS provider guidance, upgrade runbook and monitoring scope.
+- Recorded the remaining limits and NO-GO decision in [D-085](../research/D085_ORBIT_UPGRADE_READINESS_BUYER_KILL_TEST_AND_D084_NO_GO_2026-11-29.md).
+
+### Decision
+- **D-084 closed NO-GO.** The operational incident class is real, but no named buyer, recurring multi-operator validator workflow, quantified cost, budget, WTP, pilot or material Arbitrum quorum need was established.
+- No active WATCH hypothesis or selected product remains.
+- No outreach or implementation performed/authorized.
+
+### Verification
+- Created D-085 and updated README, PROJECT_CONTEXT, TASKS, DECISIONS, RESEARCH_LOG and this checkpoint on remote main.
+- Documentation-only changes; no application tests, lint or build run.
+- No code, dependencies, CI, infrastructure or deployment changed.
+- Local checkout and local git status remain unavailable.
+
+### Next step
+Begin one bounded, issue-driven Arbitrum operational-problem discovery pass from fresh primary-source evidence. Require a plausible named buyer and a specific costly workflow before promoting any hypothesis. No outreach without explicit permission.
