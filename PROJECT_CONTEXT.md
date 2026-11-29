@@ -8,9 +8,11 @@
 
 D-071 is closed NO-GO: A2CN directly overlaps the generic negotiation/mandate/signed-evidence/post-commitment layer. Its remaining neutral-custody/legal-dispute boundary is not a validated buyer opportunity and has no demonstrated Arbitrum requirement. See [D-081](research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md).
 
+D-082 identifies Brazil–China soybean exports as a plausible corridor lead because USDA reports 85.4 Mt / $34.5B in 2025 trade and Reuters documented March 2026 phytosanitary certificate delays and demurrage. It does not establish recurring buyer demand, a gap beyond bank/eBL/inspection workflows or Arbitrum necessity. Treat it as one test case under D-075, not a selected vertical.
+
 These are bounded validation tasks, not product selections. No new broad sector scan, external outreach, code, dependencies, tests, CI, infrastructure or deployment without the relevant explicit permission/GO.
 
-See [the 29 November research audit](docs/RESEARCH_AUDIT_2026-11-29.md), [D-071/D-075 source reports](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md), [D-080](research/D080_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md) and [D-078/D-079](research/D078_D079_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
+See [D-082 Brazil–China soybean corridor preliminary screen](research/D082_BRAZIL_CHINA_SOYBEAN_TRADE_CORRIDOR_PRELIMINARY_SCREEN_2026-11-29.md), [the 29 November research audit](docs/RESEARCH_AUDIT_2026-11-29.md), [D-071/D-075 source reports](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md), [D-080](research/D080_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md) and [D-078/D-079](research/D078_D079_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
 
 ---
 
