@@ -12,7 +12,8 @@
 - [x] Added [D-081 research report](research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md).
 
 ## D-075 — Evidence-Bound Trade Settlement (WATCH)
-- [ ] Test Brazil–China soybean exports as one candidate corridor using D-082; do not promote it unless multiple shipments, a budget-owning buyer and quantified recurring cost are established.
+- [x] Screen Brazil–China soybean exports as one candidate corridor; result is preliminary only, not product validation. See [D-082 report](research/D082_BRAZIL_CHINA_SOYBEAN_TRADE_CORRIDOR_PRELIMINARY_SCREEN_2026-11-29.md).
+- [ ] Validate multiple shipments, a budget-owning buyer and quantified recurring cost before promoting this corridor.
 - [ ] Distinguish the March 2026 phytosanitary disruption cluster from a persistent structural workflow problem; do not extrapolate a one-off shock.
 - [ ] Identify whether the gap is documentary discrepancy, inspection/certificate timing, demurrage allocation, financing, or claims handling; do not combine these into a generic settlement product.
 - [ ] Select one specific trade corridor, commodity and transaction workflow; name the payer and budget-owning role.
