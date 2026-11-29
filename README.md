@@ -1,4 +1,4 @@
-> **Canonical status (29 November 2026): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-068 dMRV, D-069 CBAM, D-070 generic energy-flexibility verification, D-076/D-077 RainShield are NO-GO; D-078 EV charging roaming/clearing and D-079 generic decentralized GPU marketplace are NO-GO. D-071 agentic accountability and D-075 Evidence-Bound Trade Settlement remain WATCH-only; D-073 reinsurance collateral is NO-GO; D-074 conditional B2B stablecoin treasury is a research lead only. No product selected, no outreach or implementation authorized. See [D-068–D-071 synthesis](research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md), [D-072–D-075 recovered research](research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md), [RainShield red-team](research/D077_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md), and [D-078/D-079 follow-up](research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
+> **Canonical status (29 November 2026; latest buyer-first update): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-075 Evidence-Bound Trade Settlement = NO-GO; D-081 audited-baseline drift monitoring = WATCH, one bounded kill test only; D-082 financial-integrity monitoring and D-083 Stylus cache operations are not advanced. D-071 remains a separate historical WATCH, not the current active workstream. See [D-081–D-083 research](research/D081_D083_ARBITRUM_BUYER_FIRST_DISCOVERY_2026-11-29.md).
 
 
 # Arbitrum Open House 2027 — Buildathon Lab
@@ -7,7 +7,7 @@ Research and product-discovery workspace for Arbitrum Open House São Paulo 2027
 
 ## Current project state
 
-**No product selected. No GO decision. No MVP or implementation authorized. RWA is the user's priority. Continue parallel product discovery; do not wait for pending operator replies.**
+**No product selected. No GO decision. No MVP or implementation authorized. The active validation focus is D-081 audited-baseline drift monitoring; all other current candidates are parked or closed. Do not restart broad sector discovery.**
 
 - D-029 cross-border commodity collateral / warehouse-lien verification was closed NO-GO by D-044 after a competitive recheck found direct overlap with Secro and Crodax and no validated differentiated buyer workflow. There is currently no WATCH or selected product.
 - D-033 rejected generic tokenised-fund servicing, private-credit servicing, collateral monitoring/orchestration, and asset/NAV verification because existing institutional and specialist providers cover the obvious workflows.
@@ -43,12 +43,9 @@ Research and product-discovery workspace for Arbitrum Open House São Paulo 2027
 
 ## Current next step
 
-Continue bounded validation of existing WATCH hypotheses only; do not restart generic scans of energy flexibility, EV roaming, decentralized GPU marketplaces or agent payment/authorization infrastructure. D-071 remains WATCH for the narrow inter-company commercial accountability exception; D-072 and D-075 remain separate WATCH-only hypotheses. Recover primary source URLs and buyer-side evidence before selecting a product. No outreach or implementation without explicit authorization.
+Run one bounded kill test for D-081 **Audited Baseline Integrity Monitor** only. Establish whether Hexens Glider, OpenZeppelin Defender or Tenderly already cover audited-baseline-to-live-state drift detection; verify technical feasibility and baseline provenance; identify one recurring buyer-valued workflow and budget owner; and state honestly whether Arbitrum provides distribution only or a technical advantage. If no differentiated gap and credible recurring budget survive, close NO-GO. No outreach or implementation is authorized.
 
-
-Continue bounded, parallel RWA discovery; do not wait on D-033/D-038 replies and do not force a candidate where evidence is weak. Track D-033 collateral realisability, D-038 CVM DLT pilot evidence operations and D-039 SBCE carbon infrastructure separately (NO-GO for Arbitrum); D-040 precatório transfer-eligibility/token-allocation reconciliation is the leading discovery lead under D-045 (2.7/5), but remains exploratory only, not selected/WATCH/GO; D-041 duplicata escritural, D-042 CPR collateral and D-043 Brazil warehouse receipts/inventory collateral and D-044 CollateralLink cross-border collateral verification are NO-GO as Arbitrum product theses. Search for other concrete RWA workflows with a named buyer, recurring pain, budget/procurement path and material Arbitrum advantage. D-036/D-037 outreach remains pending; CME's one-hour cash-liquidation / committed-liquidity-facility criterion and Eurex's 2 December fire drill remain useful context, not proof of product demand. See [D-043](research/BRAZIL_WAREHOUSE_RECEIPTS_AND_INVENTORY_COLLATERAL_SCREEN_2026-11-27.md), [D-037](research/RWA_CCP_DEFAULT_OPERATIONS_FOLLOWUP_2026-11-27.md), [D-038](research/CVM_DLT_PILOT_EVIDENCE_OPERATIONS_2026-11-27.md) and [D-039](research/BRAZIL_SBCE_CARBON_INFRASTRUCTURE_SCREEN_2026-11-27.md) plus [D-040](research/PRECATORIOS_TRANSFER_COMPLIANCE_AND_TOKENIZATION_2026-11-27.md).
-
-D-029 cross-border commodity collateral was closed NO-GO by D-044 after direct competitive overlap and no validated buyer gap. No WATCH or product is currently selected. Do not build before the full GO gate is met.
+D-075 Evidence-Bound Trade Settlement is closed NO-GO. D-082 financial-integrity monitoring and D-083 Stylus cache operations are screened alternatives, not active candidates. D-071 remains a separate historical WATCH and is parked for this workstream. No product is selected.
 
 ## Implementation GO gate
 
