@@ -12,6 +12,8 @@
 
 ## D-075 — Evidence-Bound Trade Settlement (WATCH)
 - [ ] Select one specific trade corridor, commodity and transaction workflow; name the payer and budget-owning role.
+- [ ] Kill-test the exact workflow against STANDAGE/Digitrad Payments, Caravel, CargoX, Trustless Work, BVNK and incumbent eBL/bank systems. Do not treat generic conditional escrow, eBL transfer or stablecoin payout as whitespace.
+- [ ] Separate verified deployment from product claims: STANDAGE says Digitrad Payments is being built with a Japanese bank; its 500+ client / 7,060 buyer figures refer to Boueki Cloud, not Digitrad Payments. Caravel's public site is currently private preview; search-indexed descriptions are not proof of production.
 - [ ] Obtain redacted recurring cases involving delivery/title/inspection conditions, partial payment, disputes or reconciliation; quantify frequency, delay, loss and manual work.
 - [ ] Identify the accountable independent verifier and contractual responsibility for erroneous or disputed evidence.
 - [ ] Identify the regulated payment/escrow/custody provider and validate the jurisdiction-specific legal treatment of conditional release, holds, refunds and partial settlement.
