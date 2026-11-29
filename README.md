@@ -21,6 +21,7 @@ Research and product-discovery workspace for Arbitrum Open House São Paulo 2027
 | D-078 | EV charging roaming/clearing | NO-GO |
 | D-079 | Generic decentralized GPU/compute marketplace | NO-GO |
 | D-080 | RainShield red-team closure | NO-GO |
+| D-084 | Orbit upgrade readiness / cross-operator compatibility | Exploratory lead only; no buyer validation, no WATCH |
 
 D-076 and D-077 are not assigned by the current decision ledger. Do not use these IDs for the D-078/D-079 report.
 
@@ -44,6 +45,7 @@ D-076 and D-077 are not assigned by the current decision ledger. Do not use thes
 - [D-081 A2CN direct-competitor recheck and D-071 closure](research/D081_A2CN_DIRECT_COMPETITOR_RECHECK_AND_D071_NO_GO_2026-11-29.md)
 - [D-082 Brazil–China soybean corridor preliminary screen](research/D082_BRAZIL_CHINA_SOYBEAN_TRADE_CORRIDOR_PRELIMINARY_SCREEN_2026-11-29.md)
 - [D-083 soybean corridor kill-test and D-075 closure](research/D083_BRAZIL_CHINA_SOYBEAN_CORRIDOR_KILL_TEST_AND_D075_NO_GO_2026-11-29.md)
+- [D-084 Orbit upgrade readiness exploratory screen](research/D084_ORBIT_UPGRADE_READINESS_AND_CROSS_OPERATOR_COMPATIBILITY_2026-11-29.md)
 
 The report at `research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md` is a superseded filename pointer only. Do not cite it as D-076/D-077.
 
@@ -73,7 +75,7 @@ The report at `research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-2
 
 ## Current next step
 
-D-075 is closed NO-GO by D-083. Its generic product shape overlaps existing trade-document, escrow and payment providers; the Brazil–China soybean corridor's March 2026 inspection disruption was resolved by September, and official digital phytosanitary certificate verification already exists. No buyer-backed recurring gap or material Arbitrum requirement was found. There is currently no active product candidate or WATCH. The next cycle must begin from a new, specific primary-source operational problem; do not revive closed ideas or run an unbounded sector scan. No outreach without permission.
+D-075 is closed NO-GO by D-083. Its generic product shape overlaps existing trade-document, escrow and payment providers; the Brazil–China soybean corridor's March 2026 inspection disruption was resolved by September, and official digital phytosanitary certificate verification already exists. No buyer-backed recurring gap or material Arbitrum requirement was found. There is currently no active WATCH or selected product. D-084 is an exploratory lead only: neutral, cross-operator upgrade-readiness evidence for Orbit chains. Its next kill-test is to identify a named chain owner with a recurring costly multi-operator coordination gap not already handled by RaaS providers or official tooling. If no buyer-backed gap is found, close it. Do not revive closed ideas or run an unbounded sector scan. No outreach without permission.
 
 ## Open House São Paulo 2027
 
