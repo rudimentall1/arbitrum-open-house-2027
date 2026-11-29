@@ -645,7 +645,7 @@ The previous D-068–D-071 synthesis omitted later research conversations and wa
 **Evidence limits:** this is recovered ChatGPT conversation content, not the AshnaAI export or a source-level re-audit. Full source URLs, full Luna transcript and underlying score calculations are unavailable. Do not use the unverified numeric claims externally. No outreach, customer interviews, paid pilots or WTP confirmations are claimed. No product selected and no implementation GO.
 
 
-## D-072 — Brazil parametric climate-protection rail / RainShield (29 November 2026)
+## D-076 — RainShield red-team follow-up (29 November 2026)
 
 RainShield was tested as the proposed leading Open House product. The broad thesis is **NO-GO**. FGV Agro confirms an early but growing Brazilian PSR segment (158 policies, 11,953 hectares and R$41.8m insured in 2025), while also identifying basis risk, data coverage/quality, contractual governance and farmer understanding as important adoption barriers. Those figures do not demonstrate demand for an additional settlement layer.
 
@@ -655,7 +655,7 @@ Law 15.040/2024 is a material boundary: only authorised entities may contract in
 
 **Decision:** NO-GO for RainShield as selected product or generic Arbitrum parametric payout rail. A narrower multi-beneficiary split-settlement workflow (farmer/lender/input supplier) is retained only as an exploratory lead, not WATCH. There is no buyer, budget, measured cost, real workflow, pilot willingness or material Arbitrum requirement yet. If conventional claims/ERP/bank/Pix systems solve it, do not use blockchain.
 
-Full report: [D-072](research/D072_BRAZIL_PARAMETRIC_CLIMATE_PROTECTION_RAIL_KILL_TEST_2026-11-29.md). Sources and limitations are recorded in the report. No outreach or implementation. Canonical status remains **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED**; D-071 remains the only WATCH.
+Full report: [D-076](research/D076_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md). Sources and limitations are recorded in the report. No outreach or implementation. Canonical status remains **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED**; D-071 remains the only WATCH.
 
 
 ## Follow-up research — D-076/D-077 (29 November 2026)
