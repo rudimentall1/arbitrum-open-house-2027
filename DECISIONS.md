@@ -690,3 +690,13 @@ Canonical state after D-078/D-079: **NO PRODUCT SELECTED · NO GO · NO IMPLEMEN
 - **Primary report:** [D-085](research/D085_ORBIT_UPGRADE_READINESS_BUYER_KILL_TEST_AND_D084_NO_GO_2026-11-29.md).
 
 Canonical state remains **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. No active WATCH hypothesis.** Next discovery must be a bounded, issue-driven search for a new Arbitrum operational problem; do not revive closed hypotheses or conduct outreach without explicit permission.
+
+
+## D-086 — Nitro issue-scan reconciliation (29 November 2026)
+
+- **Status:** NO-GO for a new generic Nitro/RPC reliability product; no new WATCH created.
+- **Decision:** Recent Nitro reports do not create a differentiated product candidate. #4736 tracing race/archive memory and #4785 feed reconnect behavior are node/client defects with upstream fix paths (D-011); wide log-range friction remains covered by D-013; #4788 wrong-height logs remains within D-024's narrow historical technical lead; #4770 was already found not to be a true execution stall. #4729 is a disk/inode exhaustion and freezer-recovery defect, not an external product gap.
+- **Competition/substitutes:** official Arbitrum monitoring, Nitro metrics and sequencer troubleshooting; RouteMesh multi-provider data freshness/correctness; Alchemy benchmarks; RPCNode.IO method-level provider reliability.
+- **Missing:** new independent buyer, quantified recurring loss, budget owner, willingness to pay, pilot, and unmet workflow beyond upstream/provider/indexer controls.
+- **Primary report:** [D-086](research/D086_NITRO_ISSUE_SCAN_RECONCILIATION_NO_NEW_PRODUCT_2026-11-29.md).
+- **Stop:** do not continue scanning Nitro issues to manufacture a candidate. Reopen only on new buyer-backed evidence.
