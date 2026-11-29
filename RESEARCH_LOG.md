@@ -1,4 +1,8 @@
-> **Current canonical status — 29 November 2026 (supersedes the historical executive summary below): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-075 is the only WATCH hypothesis. D-071 is closed NO-GO by D-081 after a direct A2CN competitor recheck. D-072 RainShield is closed NO-GO by D-080. D-073, D-071, D-078 and D-079 are NO-GO. D-074 is a research lead only. D-068–D-070 are NO-GO. D-076/D-077 are unassigned IDs. The current bounded validation queue is D-075 only; no outreach without explicit permission.
+> **Current canonical status — 29 November 2026 (supersedes the historical executive summary below): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. No active WATCH hypothesis.** D-075 is closed NO-GO by D-083 after the corridor kill-test. D-071 is closed NO-GO by D-081. D-072 RainShield is closed NO-GO by D-080. D-073, D-078 and D-079 are NO-GO. D-074 is a research lead only. D-068–D-070 are NO-GO. D-076/D-077 are unassigned IDs. No outreach without explicit permission.
+
+## Latest update — D-083 (29 November 2026)
+
+D-075 is closed NO-GO. The Brazil–China soybean phytosanitary disruption from March 2026 was described as resolved by MAPA's responsible official on 8 September. MAPA already documents electronic certificate systems SIGVIG 3.0/SHIVA, official authenticity verification and IPPC ePhyto interoperability. USDA's September mid-year report attributes higher transport rates to volume, demand, minimum freight policy, truck availability and congestion, not a settlement/evidence software failure. No recurring buyer gap or material Arbitrum requirement was found. See [D-083](research/D083_BRAZIL_CHINA_SOYBEAN_CORRIDOR_KILL_TEST_AND_D075_NO_GO_2026-11-29.md).
 
 ## Latest update — D-082 (29 November 2026)
 
