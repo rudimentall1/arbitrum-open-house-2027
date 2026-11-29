@@ -1256,3 +1256,13 @@ Continue bounded validation of existing WATCH hypotheses rather than reopening g
 - No test/lint/build was run or claimed.
 - GitHub file reads and updates are remote main operations; local checkout/status was not available.
 - Every edited file must be re-fetched and cross-checked before claiming the audit corrections are complete.
+
+## D-071/D-075 primary-source competitor recheck — 29 November 2026
+
+- Added `research/D071_D075_PRIMARY_SOURCE_COMPETITOR_RECHECK_2026-11-29.md`.
+- D-071: verified official AP2 v0.2 signed mandates/receipts, Visa Intelligent Commerce agent validation and network controls, and Mastercard Agent Pay Trust Framework. Generic agent authorization/payment/trust is crowded; only cross-company contractual accountability remains unproven.
+- D-075: verified STANDAGE/Digitrad's described eBL + shipment/inspection-conditioned payment/document vault, Trustless Work milestone escrow/evidence/disputes, CargoX blockchain-backed title-document transfer and BVNK stablecoin payment APIs. Caravel is a close search-indexed competitor signal, but live site is private preview and deployment is unverified.
+- Corrected interpretation: STANDAGE says Digitrad Payments is being built with a Japanese bank. Its 500+ clients / 7,060 buyers refer to Boueki Cloud, not Digitrad Payments.
+- D-075 remains WATCH only for a specific underserved corridor and recurring buyer exception; generic evidence-bound trade settlement is not differentiated. If no buyer, repeated cases, regulated execution route and material Arbitrum advantage can be established, close NO-GO.
+- Updated README, PROJECT_CONTEXT, TASKS, DECISIONS, RESEARCH_LOG and RESEARCH_AUDIT with the source-level findings.
+- No organisations contacted; no buyer interviews, WTP or paid pilots obtained. No code/tests/build/CI/deployment changed.
