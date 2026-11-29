@@ -1230,3 +1230,32 @@ Continue bounded validation of existing WATCH hypotheses rather than reopening g
 - Multi-beneficiary split settlement of an insurer-approved payment remains exploratory only, not WATCH. No buyer, quantified cost, residual incumbent gap, paid pilot, legal custody/capital model or material Arbitrum need established.
 - D-072 WATCH is superseded and closed NO-GO by D-077. D-071 and D-075 remain WATCH; no product selected and no implementation GO.
 - Report: [D-077](../research/D077_RAINSHIELD_RED_TEAM_AND_PARAMETRIC_PAYOUT_RAIL_NO_GO_2026-11-29.md). No outreach, code or infrastructure changes; no tests/build/lint run.
+
+
+## Latest continuation — D-075 final NO-GO and D-081–D-083 buyer-first screen (29 November 2026)
+
+### Completed
+- Recorded the final NO-GO for D-075 Evidence-Bound Trade Settlement. The selected maritime document-gated escrow scenario has close competitor coverage and no validated payer/budget, recurring paid volume, regulated execution partner, jurisdiction-specific legal path or material Arbitrum advantage.
+- Screened three Arbitrum ecosystem opportunities:
+  - D-081 continuous post-deployment security / audited-baseline drift monitoring: WATCH only; sole candidate for one bounded kill test.
+  - D-082 protocol financial-integrity and treasury-risk monitoring: not advanced (68/100, low–medium confidence).
+  - D-083 Stylus contract operations and cache automation: not advanced (61/100, low confidence).
+- Added [D-081–D-083 research report](../research/D081_D083_ARBITRUM_BUYER_FIRST_DISCOVERY_2026-11-29.md).
+- Updated DECISIONS.md, PROJECT_CONTEXT.md, TASKS.md, RESEARCH_LOG.md and README.md on branch `docs/buyer-first-security-watch-2026-11-29`.
+
+### Current decision state
+- No product selected.
+- No GO; no MVP or implementation authorized.
+- D-081 is WATCH, not a selected product; only one bounded kill test is authorized.
+- D-075 is final NO-GO.
+- D-082 and D-083 are not advanced.
+- D-071 remains a separate historical WATCH but is parked for this workstream.
+- No organisations contacted; no buyer interviews, paid pilots, WTP confirmations or independent operator confirmations are claimed.
+
+### Next step
+Only test the D-081 hypothesis against Hexens Glider, OpenZeppelin Defender and Tenderly; verify baseline provenance and live-state comparison; identify one recurring buyer-valued workflow, budget owner and plausible paid pilot; distinguish Arbitrum distribution from technical necessity. Close NO-GO if incumbents already solve it or commercial evidence is absent. No broad market research, no outreach without explicit permission, and no implementation without a separate GO.
+
+### Checks and limitations
+- Research/documentation only. No application code, architecture, dependencies, tests, build, CI, deployment or infrastructure changed.
+- No tests, lint or build were run or claimed.
+- Source URLs and exact excerpts for this discovery were not independently re-audited; verify primary sources before external use.
