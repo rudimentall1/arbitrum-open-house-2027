@@ -87,7 +87,7 @@ Clearly label simulated audit metadata, ground-truth labels and team response. A
 
 **Decision: WATCH — not selected, no GO, no implementation.** This is the only candidate from this screen authorized for one bounded commercial/competitive kill test.
 
-## D-083 — Protocol financial-integrity and treasury-risk monitoring
+## D-082 — Protocol financial-integrity and treasury-risk monitoring
 
 Potential need: consolidated monitoring of collateral/backing, stablecoin depeg, bridge exposure, oracle divergence, bad debt, concentration, abnormal withdrawals and liquidity exhaustion, coupled to a treasury alert-to-action workflow.
 
@@ -117,7 +117,7 @@ Potential product: hosted reliability service with cache monitoring, bid automat
 
 ## Comparative assessment
 
-| Criterion | D-081 Security drift | D-083 Financial integrity | D-083 Stylus operations |
+| Criterion | D-081 Security drift | D-082 Financial integrity | D-083 Stylus operations |
 |---|---|---|---|
 | Problem evidence | Stronger ecosystem/security signal | Credible incident/risk signals | Specific operational feature/workflow |
 | Buyer clarity | Protocol security leadership | Treasury/risk committees | Stylus protocol/infra teams |
