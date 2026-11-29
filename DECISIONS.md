@@ -617,7 +617,7 @@ Canonical status: **NO PRODUCT SELECTED · NO IMPLEMENTATION GO. D-071 and D-075
 - **Rationale:** The reviewed market already includes roaming/clearing providers Hubject, Gireve and e-clearing.net, plus operational platforms such as GreenFlux and Virta. They cover material portions of session exchange, clearing, reconciliation, dispute handling and settlement. Charging-session truth originates off-chain; no legally meaningful shared-state action requiring Arbitrum was identified.
 - **Evidence gap:** No named CPO/eMSP buyer, redacted recurring exception outside incumbent coverage, incremental cost, budget owner, pilot willingness or material Arbitrum requirement.
 - **Reopen only if:** A named operator proves a recurring exception outside existing platforms, quantifies the incremental cost and demonstrates why APIs/signed evidence/clearing systems are insufficient.
-- **Evidence boundary:** Conversation-recovered desk research; direct URLs and source excerpts were not preserved. See [D-076/D-077 follow-up](../research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
+- **Evidence boundary:** Conversation-recovered desk research; direct URLs and source excerpts were not preserved. See [D-076/D-077 follow-up](research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
 
 ## D-077 — Decentralized GPU/compute marketplace (29 November 2026)
 
