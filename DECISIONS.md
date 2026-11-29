@@ -1,3 +1,15 @@
+## D-088 — Buildathon-first execution reset (29 November 2026)
+
+- **Status:** Accepted as the current operating mode.
+- **Decision:** Prioritize a credible, working Arbitrum-native hackathon MVP and submission over further open-ended market research. Full PMF proof is not required before building a hackathon prototype.
+- **Rationale:** The prior workflow over-weighted buyer/PMF proof and repeated NO-GO decisions without producing a working artifact. That process was poorly matched to the user's explicit goal of competing for Open House prize money.
+- **Execution:** Review at most three existing directions/assets; choose provisionally using Arbitrum fit, demo clarity, differentiation and delivery feasibility; build an end-to-end vertical slice; prepare the demo and submission in parallel. Do not reopen the selection without material new evidence or a concrete blocker.
+- **Constraints:** No paid services, outreach, mainnet deployment, real-fund handling or spending without explicit permission. Keep factual claims about customers, adoption and revenue separate from prototype evidence.
+- **Existing exclusions:** D-004 remains in force: Verigate is excluded unless the user explicitly reopens it. D-088 does not silently reverse that user decision.
+- **State:** Product not yet selected; implementation not started. See [D-088 report](research/D088_BUILDATHON_FIRST_EXECUTION_RESET_2026-11-29.md).
+
+---
+
 # Decisions
 
 ## D-001 — Evidence-first project scaffold
