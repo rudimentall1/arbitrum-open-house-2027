@@ -1199,18 +1199,18 @@ Full report: [research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md](../res
 Perform only the bounded D-075 validation in TASKS.md: named payer/budget owner, recurring real transaction and redacted exceptions, verifier, regulated execution partner, legal jurisdiction, and material Arbitrum advantage. If the gate fails, close NO-GO rather than restarting broad scanning.
 
 
-## Follow-up research — 29 November 2026 (D-076/D-077)
+## Follow-up research — 29 November 2026 (D-078/D-079)
 
 ### Completed
-- Screened EV charging roaming/clearing and recorded D-076 NO-GO for a generic Arbitrum product.
-- Screened decentralized GPU/compute marketplaces and recorded D-077 NO-GO for another generic marketplace or escrow wrapper.
+- Screened EV charging roaming/clearing and recorded D-078 NO-GO for a generic Arbitrum product.
+- Screened decentralized GPU/compute marketplaces and recorded D-079 NO-GO for another generic marketplace or escrow wrapper.
 - Refined D-071: AP2, Visa Agentic Commerce and Mastercard Agent Pay Trust Framework cover substantial generic agent authorization/payment/trust capabilities. Only the unproven inter-company commercial accountability exception remains WATCH.
 - Reconciled energy-flexibility status: D-070 remains NO-GO; no WATCH promotion is supported by the current record.
 - Added [research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md](../research/D076_D077_EV_ROAMING_AND_DECENTRALIZED_COMPUTE_2026-11-29.md).
 
 ### Decisions
-- D-076 EV charging roaming/clearing: NO-GO.
-- D-077 generic decentralized GPU/compute marketplace: NO-GO; this does not reject every compute-verification product.
+- D-078 EV charging roaming/clearing: NO-GO.
+- D-079 generic decentralized GPU/compute marketplace: NO-GO; this does not reject every compute-verification product.
 - D-071 agentic accountability: WATCH only; no product selected.
 - Canonical state remains **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED**.
 
