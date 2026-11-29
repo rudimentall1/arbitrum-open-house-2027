@@ -1171,3 +1171,29 @@ The messages ask to route to DLT architecture/operations/regulatory integration 
 Run a tightly bounded buyer-side test for D-071 only: find one real commercial transaction between independent organizations using autonomous agents; identify who bears the measurable cost when authority, scope or completion is disputed; map current contracts, systems and alternatives; identify budget owner and pilot willingness; then test whether any shared action materially requires Arbitrum. Do not contact anyone without explicit permission. If no buyer-side evidence emerges, close D-071 NO-GO and change the problem frame rather than resuming unbounded sector scanning.
 
 Full report: [research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md](../research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md).
+
+## Recovered prior-chat research and corrected status — 29 November 2026
+
+### Recovery and correction
+- Retrieved additional prior ChatGPT conversation history absent from the earlier D-068–D-071 synthesis.
+- Added [recovered research D-072–D-075](../research/RECOVERED_CHAT_RESEARCH_D072_D075_2026-11-29.md).
+- The earlier synthesis incorrectly described itself as consolidating the latest four research conversations. It omitted D-072–D-075 and the 25 November initial candidate funnel. It is retained as historical, but no longer treated as complete.
+
+### Recovered decisions
+- D-072 RainShield / Arbitrum Parametric Protection Rail: WATCH only after red-team. Swiss Re, Arbol, Exante, Newe, IRB, QI Tech and Etherisc were identified as comparables; buyer/WTP, legal model, regulated execution and Arbitrum necessity are unproven.
+- D-073 reinsurance collateral coordination: NO-GO; BNY, Wilmington Trust, Truist, U.S. Bank, Computershare, HSBC, Resolve, ILS One, OnRe, Re/Cover Re and Tyche/dClimate already cover material trust/custody/platform functions.
+- D-074 Conditional B2B Stablecoin Treasury: 68/100, research lead only. Scenario: importer → supplier, independent logistics verification, financier-controlled conditional release and multi-party distribution.
+- D-075 Evidence-Bound Trade Settlement: 66/100, WATCH only. Links contract conditions, eBL/title attestations, inspection evidence, partial payments and dispute holds/refunds to a regulated payment/escrow provider.
+- The 25 November funnel (receivables/private-credit, RWA collateral verification, agentic financial infrastructure, AI-powered RWA credit and LatAm agentic PayFi) is preserved as exploratory history, not revived as selected products.
+
+### Current state
+**NO PRODUCT SELECTED · NO IMPLEMENTATION GO.** D-071, D-072 and D-075 are WATCH-only; D-073 is NO-GO; D-074 is a research lead only. D-075 is the latest bounded validation lead.
+
+### Evidence limits
+- Recovered content is from ChatGPT conversation history, not the authenticated AshnaAI export.
+- Original source URLs, excerpts, full Luna review transcript and score calculations were not returned. Numeric market claims are explicitly unverified.
+- No buyer interviews, WTP confirmations, paid pilots or outreach are claimed.
+- No implementation, dependencies, tests, build, CI or deployment authorized; no tests/lint/build run.
+
+### Next step
+Perform only the bounded D-075 validation in TASKS.md: named payer/budget owner, recurring real transaction and redacted exceptions, verifier, regulated execution partner, legal jurisdiction, and material Arbitrum advantage. If the gate fails, close NO-GO rather than restarting broad scanning.
