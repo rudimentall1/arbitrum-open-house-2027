@@ -708,3 +708,10 @@ Full source URLs, evidence distinctions and limitations: [research/D071_D075_PRI
 D-084 Orbit upgrade readiness is closed NO-GO. Robinhood Chain's public docs show permissioned validators and multiple RPC/data providers, but do not establish a cross-operator validator upgrade-readiness workflow or a buyer for neutral attestations. Arbitrum's official upgrade runbook, monitoring scripts and recommended RaaS providers cover much of the apparent operations surface; Gelato also markets automated upgrades and 24/7 management. The real July 2026 Nitro mismatch incident proves technical risk, not recurring buyer demand. No named budget owner, quantified recurring cost, WTP, pilot or material on-chain quorum need was found. See [D-085](research/D085_ORBIT_UPGRADE_READINESS_BUYER_KILL_TEST_AND_D084_NO_GO_2026-11-29.md).
 
 **Current state: no active WATCH, no selected product, no GO, no implementation authorization.** Next discovery should be a bounded, primary-source, issue-driven Arbitrum operations scan with a plausible buyer. No outreach without explicit permission.
+
+
+## Latest update — D-086 (29 November 2026)
+
+The latest Nitro issue scan was reconciled with prior decisions D-009–D-026. #4736, #4785 and #4729 are isolated node/library or infrastructure defects with upstream/operational remedies; #4788 is already covered by the narrow silent-log lead D-024; #4770 was a false-positive stuck-batch interpretation. Official Arbitrum monitoring and existing RPC quality vendors cover substantial generic monitoring, provider reliability and data-correctness scope. No new independent buyer, quantified recurring cost, budget owner, WTP or pilot was found. **D-086: NO-GO for adding a new Nitro/RPC product candidate; no new WATCH.** See [D-086](research/D086_NITRO_ISSUE_SCAN_RECONCILIATION_NO_NEW_PRODUCT_2026-11-29.md).
+
+Do not continue broad Nitro issue scanning. The next valid trigger is new primary evidence from an independent buyer/operator meeting the existing buyer/problem/cost/substitute/pilot gate. No outreach or implementation without explicit permission.
