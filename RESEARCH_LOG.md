@@ -1,6 +1,14 @@
+> **Current canonical status — 29 November 2026 (supersedes the historical executive summary below): NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-071 and D-075 are WATCH-only. D-072 RainShield is closed NO-GO by D-080. D-073, D-078 and D-079 are NO-GO. D-074 is a research lead only. D-068–D-070 are NO-GO. D-076/D-077 are unassigned IDs. The current bounded validation queue is D-071/D-075 only; no outreach without explicit permission.
+
+## Current audit
+
+See [docs/RESEARCH_AUDIT_2026-11-29.md](docs/RESEARCH_AUDIT_2026-11-29.md) for cross-document consistency defects, evidence-quality grading, source limitations and corrective actions. The original executive conclusion below is retained as a historical 27 November snapshot, not current status.
+
+---
+
 # Research log — Arbitrum Open House São Paulo 2027
 
-## Executive conclusion — D-044 (27 November 2026)
+## Historical executive conclusion — D-044 snapshot (27 November 2026; superseded above)
 
 **No product has GO status. Product selection remains undecided and implementation is not authorized. RWA is the user's priority research sector.**
 
