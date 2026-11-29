@@ -658,7 +658,7 @@ Full evidence and caveats: [D-066 report](research/D066_AIRCRAFT_ENGINE_LEASE_RE
 - Evidence limitation: source names and findings were carried over from recent chat research, but a complete direct-URL bibliography was not transferred. Numeric survey claims and the cited IETF draft must be revalidated before external use. No customer interviews, paid pilots, WTP or outreach are claimed.
 - Full synthesis: [research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md](research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md).
 
-Canonical status: **NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED.** D-071 is WATCH only.
+Historical status in the D-068–D-071 synthesis before the subsequent D-081 recheck (superseded): D-071 was WATCH at that point. Current canonical status: no active WATCH, no product selected, no GO, no implementation authorization.
 
 ## Recovered prior-chat research — D-072 to D-075 (29 November 2026)
 
