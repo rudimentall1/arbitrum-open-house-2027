@@ -18,7 +18,7 @@ This audit reviewed the current remote `main` versions of README.md, PROJECT_CON
 | D-071 | Inter-company agentic commercial accountability | NO-GO by D-081 | Medium for competitor overlap; low for buyer demand/adoption |
 | D-072 | RainShield / parametric climate payout rail | NO-GO, closed by D-080 | Medium: red-team report contains primary source URLs and specific legal/market checks |
 | D-073 | Reinsurance collateral coordination | NO-GO | Low: conversation-recovered competitor list; primary URLs absent |
-| D-074 | Conditional B2B stablecoin treasury | Research lead only | Low: recovered scenario and score; score method and sources absent |
+| D-074 | Conditional B2B stablecoin treasury | NO-GO by D-087 | Competitor overlap verified from vendor primary pages; no buyer or Arbitrum gap |
 | D-075 | Evidence-Bound Trade Settlement | NO-GO by D-083 | Low: no buyer evidence; generic overlap and corridor kill-test documented |
 | D-078 | EV charging roaming/clearing | NO-GO | Low: conversation-recovered competitor/workflow summary; primary URLs absent |
 | D-079 | Generic decentralized GPU/compute marketplace | NO-GO | Low: conversation-recovered competitor/workflow summary; primary URLs absent |
@@ -55,7 +55,7 @@ This audit reviewed the current remote `main` versions of README.md, PROJECT_CON
 
 **D-073 is a low-confidence NO-GO desk-research result.** A list of banks, trustees, custodians and platforms is not a feature-by-feature competitor audit. The original source URLs and exact product capabilities are absent from the recovered record.
 
-**D-074 is a scenario, not a validated candidate.** The 68/100 score is a conversational assessment. Its scoring dimensions, weights, underlying source evidence and buyer validation are not preserved. It must not be interpreted as a probability or objective market score.
+**D-074 was a scenario, not a validated candidate; it is now closed NO-GO by D-087.** The 68/100 score is a conversational assessment. Its scoring dimensions, weights, underlying source evidence and buyer validation are not preserved. It must not be interpreted as a probability or objective market score.
 
 **D-075 is the leading remaining validation hypothesis, not a validated product.** The 66/100 score is also a conversational assessment without preserved calculation. The report names competitors and adjacent providers, but does not contain a complete current capability/geography comparison. The market statistics in the recovered conversation have no preserved source URLs or definitions and must not be repeated externally as facts.
 
@@ -133,3 +133,12 @@ The Orbit upgrade-readiness hypothesis was tested against Robinhood Chain's offi
 The latest Nitro scan does not reveal a new product candidate. It overlaps prior repository decisions: D-009 rejects generic RPC monitoring/provider rankings; D-011 rejects productizing isolated archive-node/client defects; D-013 rejects generic log-range adapters; D-014 rejects generic indexer RPC proxies; D-024 tracks silent wrong/empty log responses only as a narrow technical lead; D-026 closed the earlier candidate set after buyer validation failed. The scan reviewed #4736, #4785, #4729, #4788 and #4770 and confirmed the need to avoid duplicate discovery. Current official Arbitrum monitoring and public vendors such as RouteMesh, Alchemy and RPCNode.IO provide substantial substitutes. No new buyer, quantified recurring loss, budget owner, WTP or pilot was found. See [D-086](../research/D086_NITRO_ISSUE_SCAN_RECONCILIATION_NO_NEW_PRODUCT_2026-11-29.md).
 
 **Canonical state remains NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. No active WATCH.** Do not continue broad Nitro issue scanning. Reopen only on new primary buyer evidence satisfying the existing gate.
+
+
+## D-087 follow-up — D-074 conditional B2B stablecoin treasury (29 November 2026)
+
+D-074 is closed NO-GO. PayKeeper directly markets segregated escrow, independent condition verification, conditional release, cross-border trade payments in fiat/stablecoin, multi-party disbursement and dispute holds. Tempest markets conditional trade-finance settlement tied to eBL, inspection and ERP workflows. Taysiro markets signed PO conditions, ring-fenced funds and delivery-triggered release, while explicitly stating its architecture requires no blockchain. Circle and Fireblocks cover generic treasury movement, approvals and policy controls. SRC Ecosystem is an adjacent end-to-end trade-finance workflow.
+
+These are vendor-published capabilities, not independent evidence of customer adoption. PayKeeper's licensing, banking, SOC 2 and integration statements, and Tempest/Taysiro/SRC production/customer claims, were not independently verified. No named buyer, recurring real cases, quantified cost, budget owner, WTP, pilot, accountable verifier, jurisdiction-specific escrow route or material Arbitrum requirement was found. D-074's 68/100 conversational score remains unreproducible and must not be used as evidence. Full report: [D-087](../research/D087_D074_CONDITIONAL_B2B_STABLECOIN_TREASURY_NO_GO_2026-11-29.md).
+
+**Decision: D-074 NO-GO. Canonical state remains NO PRODUCT SELECTED · NO GO · NO IMPLEMENTATION AUTHORIZED. No active WATCH.** Do not continue generic stablecoin treasury, conditional escrow or trade-settlement scans.
