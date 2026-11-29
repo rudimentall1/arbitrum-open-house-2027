@@ -1146,3 +1146,28 @@ The messages ask to route to DLT architecture/operations/regulatory integration 
 
 **Canonical status: NO PRODUCT SELECTED · NO WATCH · NO GO · NO IMPLEMENTATION AUTHORIZED.**
 
+
+
+## Latest four-chat continuation — D-068–D-071 (29 November 2026)
+
+### Completed
+- D-068 dMRV buyer-first kill-test: reviewed Charm Industrial/Mangrove, PowerSolve, EP Carbon/Drawn Carbon, Perennial, BlueLayer, Restoration Scope and Open Forest Protocol; considered Verra, Isometric and Gold Standard programme access. Real market and operational costs exist, but incumbents cover core workflows and no separate Arbitrum layer is justified. **NO-GO.**
+- D-069 CBAM compliance operations: bounded scan found recurring compliance work and existing software budgets; supplier data, emissions calculations and declarations fit conventional SaaS/ERP/customs/EU registry workflows. **NO-GO as an Arbitrum thesis.**
+- D-070 energy flexibility verification/reconciliation: competitive recheck found Piclo, NODES and Sympower already cover material measurement, delivery verification, reporting, invoicing, reconciliation and settlement workflows. **NO-GO for a generic Arbitrum layer.**
+- D-071 AI-agent security and cross-organization commercial accountability: security incidents and contractual responsibility concerns are credible signals, but existing identity/security vendors and payment protocols cover substantial adjacent ground. A narrow inter-company accountability hypothesis remains **WATCH only**.
+
+### Current decision state
+- No product selected.
+- No GO; no MVP or implementation authorized.
+- D-071 is the only WATCH in this synthesis; it is not a selected product.
+- No organisations contacted; no buyer interviews, paid pilots or WTP confirmations.
+
+### Important evidence limitations
+- Previous chat citations did not transfer a complete direct-URL bibliography into the repository. The synthesis records findings but is not a source-level re-audit.
+- Do not use survey percentages or the cited IETF draft as pitch evidence until their original URLs, publication dates, methodology and current status are independently verified.
+- No application code, dependencies, tests, lint, build, CI, deployment or infrastructure changed. No tests were run or claimed.
+
+### Next step
+Run a tightly bounded buyer-side test for D-071 only: find one real commercial transaction between independent organizations using autonomous agents; identify who bears the measurable cost when authority, scope or completion is disputed; map current contracts, systems and alternatives; identify budget owner and pilot willingness; then test whether any shared action materially requires Arbitrum. Do not contact anyone without explicit permission. If no buyer-side evidence emerges, close D-071 NO-GO and change the problem frame rather than resuming unbounded sector scanning.
+
+Full report: [research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md](../research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md).
