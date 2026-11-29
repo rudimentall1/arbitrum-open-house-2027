@@ -1187,7 +1187,7 @@ Full report: [research/D068_D071_LATEST_RESEARCH_SYNTHESIS_2026-11-29.md](../res
 - The 25 November funnel (receivables/private-credit, RWA collateral verification, agentic financial infrastructure, AI-powered RWA credit and LatAm agentic PayFi) is preserved as exploratory history, not revived as selected products.
 
 ### Current state
-**NO PRODUCT SELECTED · NO IMPLEMENTATION GO.** D-071 and D-075 are WATCH-only; D-072 (RainShield) and D-073 are NO-GO; D-074 is a research lead only. D-075 remains the latest bounded validation lead.
+**Historical state before D-081/D-083/D-087 (superseded):** D-071/D-075 were then WATCH and D-074 was a research lead. Current canonical state is no active WATCH, no product selected, no GO and no implementation authorization.
 
 ### Evidence limits
 - Recovered content is from ChatGPT conversation history, not the authenticated AshnaAI export.
