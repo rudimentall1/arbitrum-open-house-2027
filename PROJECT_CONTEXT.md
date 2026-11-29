@@ -14,7 +14,7 @@ Do not continue scanning Nitro issues to manufacture a candidate. Reopen only on
 
 **No active product candidate or WATCH hypothesis.** D-075 Evidence-Bound Trade Settlement is NO-GO by D-083. The generic concept overlaps STANDAGE/Digitrad Payments, Caravel, CargoX, Trustless Work, BVNK and incumbent banks/eBL/ERP systems. The only concrete corridor screened, Brazil–China soybeans, did not establish a recurring software gap, buyer budget or material Arbitrum requirement; the March 2026 phytosanitary disruption was described as resolved by the responsible Brazilian official in September 2026, and MAPA already operates electronic certificate systems with official authenticity checks and ePhyto interoperability.
 
-D-071 is NO-GO by D-081; D-072 is NO-GO by D-080; D-073, D-078 and D-079 are NO-GO. D-074 remains a research lead only, not a WATCH or selected product. D-068–D-070 remain NO-GO.
+D-071 is NO-GO by D-081; D-072 is NO-GO by D-080; D-073, D-074, D-078 and D-079 are NO-GO. D-068–D-070 remain NO-GO.
 
 D-084 was closed NO-GO by D-085. Robinhood's official docs show a permissioned validator set and several RPC/data providers, but do not establish independent validator operators coordinating upgrades or a buyer for neutral attestations. Official Arbitrum upgrade/monitoring tooling and RaaS providers cover substantial operations scope. No recurring buyer cost, budget owner, WTP, pilot or material on-chain quorum requirement was found. See [D-085](research/D085_ORBIT_UPGRADE_READINESS_BUYER_KILL_TEST_AND_D084_NO_GO_2026-11-29.md).
 
