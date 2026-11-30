@@ -1681,3 +1681,15 @@ Stop this product stream. Do not manufacture D-088 from another generic category
 
 - Dashboard security follow-up: RPC-derived transaction hashes are URL-encoded before insertion into explorer link paths; added a regression assertion for the unsafe raw interpolation pattern.
 - The verifier now fails closed on unknown event signatures from the pinned contract instead of silently ignoring them.
+
+
+## Security PR merge result — 30 November 2026
+
+- PR #17 was merged into main using squash merge.
+- PR head verified before merge: `88eca233ee9ea9f2446ce7d76e6331e505f8e157`.
+- PR CI run **46472267948: SUCCESS** for that exact head. The workflow completed `npm ci`, `npm audit --omit=dev`, Chromium installation, and the full `npm run test:all` pipeline.
+- Arbitrum Sepolia read-only preflight **46472268250: SUCCESS** for the same head.
+- Squash merge commit on main: `534df26e74a469235dd8218c03b2a498f7af440a`.
+- PR #17 is CLOSED / MERGED. The main-branch CI for the merge commit was still running when this note was prepared; verify its final result before treating the merge revision as fully green.
+- No transaction was sent to Arbitrum Sepolia. The completed live case remains read-only.
+- No deployment was performed. API remains demo-only and loopback-bound; no production readiness or independent audit claim is made.
