@@ -8,7 +8,17 @@ if(!deployer)throw new Error("Deployer signer required");
 const replacementAddress=process.env.REPLACEMENT_MEMBER_ADDRESS??(networkName==="arbitrumSepolia"?"":signers[1]?.address);
 const clientAddress=process.env.CLIENT_WALLET_ADDRESS??(networkName==="arbitrumSepolia"?"":signers[2]?.address);
 if(!replacementAddress||!clientAddress)throw new Error("Provide distinct replacement/client wallet addresses for Sepolia, or use Hardhat local signers");
-const participants=[deployer.address,hre.ethers.getAddress(replacementAddress),hre.ethers.getAddress(clientAddress)];
+const defaultingAddress = process.env.DEFAULTING_MEMBER_ADDRESS
+  ? hre.ethers.getAddress(process.env.DEFAULTING_MEMBER_ADDRESS)
+  : deployer.address;
+if (networkName === "arbitrumSepolia" && deployer.address.toLowerCase() !== defaultingAddress.toLowerCase()) {
+  throw new Error("DEPLOYER_PRIVATE_KEY does not match DEFAULTING_MEMBER_ADDRESS");
+}
+const participants = [
+  defaultingAddress,
+  hre.ethers.getAddress(replacementAddress),
+  hre.ethers.getAddress(clientAddress)
+];
 if(new Set(participants.map(x=>x.toLowerCase())).size!==3)throw new Error("Three distinct participant addresses required");
 const net=await hre.ethers.provider.getNetwork();
 if(networkName==="arbitrumSepolia"&&net.chainId!==421614n)throw new Error(`Wrong chain id ${net.chainId}; expected 421614`);
