@@ -48,3 +48,42 @@ test("verifier escapes RPC-derived values before inserting check markup", () => 
   assert.match(source, /esc\(c\.detail\)/);
   assert.match(source, /\$\('report'\)\.textContent=JSON\.stringify\(lastReport,null,2\)/);
 });
+
+
+test("verifier core rejects non-HTTPS and credential-bearing RPC endpoints", async () => {
+  const { validateRpcUrl } = await import("../public/verifier-core.js");
+  assert.equal(validateRpcUrl("https://rpc.example.test").protocol, "https:");
+  assert.throws(() => validateRpcUrl("http://rpc.example.test"), /HTTPS/);
+  assert.throws(() => validateRpcUrl("https://user:secret@rpc.example.test"), /credentials/);
+  assert.throws(() => validateRpcUrl("not a URL"), /valid URL/);
+});
+
+test("verifier pins the intended deployment and case identity", async () => {
+  const { PINNED_DEPLOYMENT, validatePinnedIdentity } = await import("../public/verifier-core.js");
+  assert.deepEqual(validatePinnedIdentity({
+    address: PINNED_DEPLOYMENT.address,
+    caseId: PINNED_DEPLOYMENT.caseId,
+    chainId: 421614n
+  }), { addressMatches: true, caseMatches: true, chainMatches: true });
+  const wrong = validatePinnedIdentity({
+    address: "0x0000000000000000000000000000000000000001",
+    caseId: PINNED_DEPLOYMENT.caseId,
+    chainId: 421614n
+  });
+  assert.equal(wrong.addressMatches, false);
+  assert.equal(wrong.caseMatches, true);
+});
+
+test("verifier rejects malformed, out-of-range and wrong-contract RPC log responses", async () => {
+  const { validateRpcLogs } = await import("../public/verifier-core.js");
+  const address = "0x579398Cc1CadCc76669646Bb22800B53ac30274B";
+  const valid = [{
+    address, blockNumber: 10, transactionHash: "0x" + "ab".repeat(32),
+    topics: ["0x" + "cd".repeat(32)], data: "0x"
+  }];
+  assert.equal(validateRpcLogs(valid, { address, fromBlock: 10, toBlock: 20 }).length, 1);
+  assert.throws(() => validateRpcLogs(null, { address, fromBlock: 10, toBlock: 20 }), /array/);
+  assert.throws(() => validateRpcLogs([{}], { address, fromBlock: 10, toBlock: 20 }), /malformed/);
+  assert.throws(() => validateRpcLogs([{ ...valid[0], address: "0x0000000000000000000000000000000000000001" }], { address, fromBlock: 10, toBlock: 20 }), /unexpected contract/);
+  assert.throws(() => validateRpcLogs([{ ...valid[0], blockNumber: 21 }], { address, fromBlock: 10, toBlock: 20 }), /outside requested block range/);
+});
