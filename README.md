@@ -30,7 +30,7 @@ npm run start:api
 Open `http://127.0.0.1:3000`. The API binds to loopback and stores ephemeral demo state. It is not production-ready.
 
 ## Testnet wallets and deployment
-Use Arbitrum Sepolia only (chain ID 421614). Generate three fresh test-only role wallets locally:
+Use Arbitrum Sepolia only (chain ID 421614). The following commands describe a **new disposable test deployment**, not the already-completed demo case:
 
 ```sh
 npm run wallets:testnet
@@ -40,15 +40,14 @@ npm run compile
 npm run deploy:sepolia
 ```
 
-The generator writes .env.testnet and .portamargin-test-wallets.json with permissions 0600; both are git-ignored. Do not share/commit them or reuse previously exposed keys. Fund all three role addresses with test ETH before deploying and signing approvals. [Official Arbitrum RPC and faucet list](https://docs.arbitrum.io/chain-info). The [Alchemy Arbitrum Sepolia faucet](https://www.alchemy.com/faucets/arbitrum-sepolia) currently lists 0.1 test ETH per 24 hours but eligibility requires mainnet balance/activity; if unavailable, use another faucet from official network docs.
+The generator writes .env.testnet and .portamargin-test-wallets.json with permissions 0600; both are git-ignored. Do not share/commit them or reuse previously exposed keys. Fund all three role addresses with test ETH before deploying and signing approvals. [Official Arbitrum RPC and faucet list](https://docs.arbitrum.io/chain-info). The [Alchemy Arbitrum Sepolia faucet](https://www.alchemy.com/faucets/arbitrum-sepolia) may offer test ETH subject to current eligibility; verify availability before relying on it.
 
 **Live testnet lifecycle verified 30 Nov 2026:** the deployed Arbitrum Sepolia case reached `PORTING_COMPLETED` after package v1 was committed and approved by all three registered participants. The contract, case ID, transaction hashes and independent RPC verification are recorded in `PROJECT_CONTEXT.md`. Repeat the read-only verification with `npm run compile && npm run verify:live-case`. This verifies on-chain lifecycle only; evidence/collateral are synthetic and no real assets moved.
 
-After deployment, inspect contract address/receipt, configure dashboard, execute full lifecycle and capture explorer evidence.
+**Do not redeploy, reset or send more transactions to the completed live case.** Use a separate disposable case for any additional contract negative-path tests.
 
 ## Remaining
-- Further contract negative-path testing on a separate disposable case (only if needed; never mutate the completed live case). UI role-authorization negatives are covered by E2E.
-- Package the verified explorer evidence and rehearse the demo.
-- Explorer evidence and rehearsed demo/backup recording.
+- Test remaining contract negative paths on a separate disposable case.
+- Package the verified explorer evidence and rehearse the demo, including a backup recording.
 
 API is unauthenticated/in-memory: demo MVP, not production.
