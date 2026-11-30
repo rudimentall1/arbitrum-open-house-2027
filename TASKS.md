@@ -9,7 +9,7 @@
 - [x] Deployment script takes explicit distinct participant addresses and reports receipt context.
 
 ## Blocking verification (not checked off)
-- [ ] Run `npm install` and `npm run test:all`; fix every failure; inspect GitHub CI status.
+- [ ] Run `npm install` and `npm run test:all`; fix every failure; inspect GitHub CI status. Latest fixes: repaired literal newline in `test/domain.test.js` and aligned browser record sorting with domain string-ID ordering; awaiting CI.
 - [ ] API HTTP smoke test and static frontend route.
 - [ ] Browser run on desktop/mobile; connect/switch three distinct wallets; validate rejected wrong-role action, failed transactions and confirmations.
 - [ ] Cross-layer golden test vector: canonical JSON/hash equality in domain, browser, API, and actual contract commitment/version.
