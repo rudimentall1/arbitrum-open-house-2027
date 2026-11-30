@@ -1,0 +1,1 @@
+GET `/api/cases/:id/package` now exposes canonical JSON and its matching proposed Keccak hash for next version. This keeps browser/backend hash generation tied to a single implementation.

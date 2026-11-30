@@ -1,26 +1,22 @@
 {
   "name": "portamargin",
-  "version": "0.3.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
-  "description": "Synthetic CCP default-portability readiness and drill evidence MVP for Arbitrum.",
+  "description": "Synthetic portability readiness and cross-party drill evidence for Arbitrum Sepolia.",
   "scripts": {
     "test": "node --test",
     "test:domain": "node --test test/domain.test.js",
     "compile": "hardhat compile",
     "test:contracts": "hardhat test test/PortabilityCase.js",
-    "test:all": "npm run test:domain && npm run compile && npm run test:contracts",
+    "verify:frontend": "node scripts/verify-frontend.js",
+    "test:all": "npm run test:domain && npm run compile && npm run test:contracts && npm run verify:frontend",
+    "check:sepolia": "hardhat run scripts/check-sepolia.js --network arbitrumSepolia",
     "node": "hardhat node",
     "deploy:local": "hardhat run scripts/deploy.js --network localhost",
     "deploy:sepolia": "hardhat run scripts/deploy.js --network arbitrumSepolia",
-    "start:api": "node server/index.js",
-    "verify:frontend": "node scripts/verify-frontend.js"
+    "start:api": "node server/index.js"
   },
-  "dependencies": {
-    "ethers": "^6.13.5"
-  },
-  "devDependencies": {
-    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
-    "hardhat": "^2.22.15"
-  }
+  "dependencies": { "ethers": "^6.13.5" },
+  "devDependencies": { "@nomicfoundation/hardhat-toolbox": "^5.0.0", "hardhat": "^2.22.15" }
 }

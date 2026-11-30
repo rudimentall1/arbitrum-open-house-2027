@@ -1,5 +1,6 @@
 import { expect } from "chai";
-import { ethers } from "hardhat";
+import hre from "hardhat";
+const { ethers } = hre;
 
 describe("PortabilityCase", function () {
   async function fixture() {
@@ -9,37 +10,62 @@ describe("PortabilityCase", function () {
     const contract = await Factory.deploy(ethers.id("PORTAMARGIN-DEMO-001"), defaulting.address, replacement.address, client.address, now + 900);
     return { contract, defaulting, replacement, client, outsider };
   }
-
-  async function commitAndStart() {
-    const ctx = await fixture();
-    const hash = ethers.id("package-v1");
-    await ctx.contract.connect(ctx.defaulting).commitPackage(hash);
-    await ctx.contract.connect(ctx.replacement).startDrill();
-    return { ...ctx, hash };
+  async function commit(ctx, hash = ethers.id("package-v1")) { await ctx.contract.connect(ctx.defaulting).commitPackage(hash); return hash; }
+  async function approveAll(ctx, hash) {
+    await ctx.contract.connect(ctx.defaulting).approvePackage(hash, 1);
+    await ctx.contract.connect(ctx.replacement).approvePackage(hash, 1);
+    await ctx.contract.connect(ctx.client).approvePackage(hash, 1);
   }
-
-  it("completes the successful portability path", async function () {
-    const { contract, defaulting, replacement, client, hash } = await commitAndStart();
-    await contract.connect(defaulting).approvePackage(hash, 1);
-    await contract.connect(replacement).approvePackage(hash, 1);
-    await contract.connect(client).approvePackage(hash, 1);
-    await contract.connect(replacement).completePorting(hash, 1);
-    expect((await contract.getCase()).state).to.equal(3n);
+  it("requires each participant's own wallet and all approvals before starting", async function () {
+    const ctx = await fixture(), hash = await commit(ctx);
+    await ctx.contract.connect(ctx.replacement).approvePackage(hash, 1);
+    expect(await ctx.contract.approvals(1)).to.equal(true);
+    await expect(ctx.contract.connect(ctx.replacement).startDrill()).to.be.revertedWithCustomError(ctx.contract, "MissingApproval");
+    await approveAll(ctx, hash);
+    await ctx.contract.connect(ctx.replacement).startDrill();
+    await ctx.contract.connect(ctx.replacement).completePorting(hash, 1);
+    expect((await ctx.contract.getCase()).state).to.equal(3n);
   });
-
-  it("rejects unauthorized approval and stale package approval", async function () {
-    const { contract, outsider, hash } = await commitAndStart();
-    await expect(contract.connect(outsider).approvePackage(hash, 1)).to.be.revertedWithCustomError(contract, "Unauthorized");
-    await expect(contract.connect(outsider).approvePackage(ethers.id("wrong"), 1)).to.be.revertedWithCustomError(contract, "Unauthorized");
+  it("rejects stale approvals and duplicate package commitments", async function () {
+    const ctx = await fixture(), first = await commit(ctx);
+    await approveAll(ctx, first);
+    await ctx.contract.connect(ctx.defaulting).raiseException(ethers.id("RESET"));
+    const second = ethers.id("package-v2");
+    await ctx.contract.connect(ctx.defaulting).commitPackage(second);
+    expect(await ctx.contract.approvals(0)).to.equal(false);
+    expect(await ctx.contract.approvals(1)).to.equal(false);
+    expect(await ctx.contract.approvals(2)).to.equal(false);
+    await ctx.contract.connect(ctx.defaulting).raiseException(ethers.id("RESET_AGAIN"));
+    await expect(ctx.contract.connect(ctx.defaulting).commitPackage(first)).to.be.revertedWithCustomError(ctx.contract, "DuplicateCommitment");
   });
-
-  it("rejects duplicate commitments", async function () {
-    const { contract, defaulting, hash } = await commitAndStart();
-    await expect(contract.connect(defaulting).commitPackage(hash)).to.be.revertedWithCustomError(contract, "DuplicateCommitment");
+  it("rejects unknown users, stale approval tuples and terminal transitions", async function () {
+    const ctx = await fixture(), hash = await commit(ctx);
+    await expect(ctx.contract.connect(ctx.outsider).approvePackage(hash, 1)).to.be.revertedWithCustomError(ctx.contract, "Unauthorized");
+    await expect(ctx.contract.connect(ctx.client).approvePackage(hash, 2)).to.be.revertedWithCustomError(ctx.contract, "StalePackage");
+    await approveAll(ctx, hash);
+    await ctx.contract.connect(ctx.replacement).startDrill();
+    await ctx.contract.connect(ctx.replacement).completePorting(hash, 1);
+    await expect(ctx.contract.connect(ctx.client).raiseException(ethers.id("AFTER"))).to.be.revertedWithCustomError(ctx.contract, "InvalidState");
   });
-
-  it("blocks completion without every approval", async function () {
-    const { contract, replacement, hash } = await commitAndStart();
-    await expect(contract.connect(replacement).completePorting(hash, 1)).to.be.revertedWithCustomError(contract, "MissingApproval");
+  it("treats deadline equality as breach and blocks completion at the boundary", async function () {
+    const ctx = await fixture(), hash = await commit(ctx);
+    await approveAll(ctx, hash); await ctx.contract.connect(ctx.replacement).startDrill();
+    const c = await ctx.contract.getCase();
+    await ethers.provider.send("evm_setNextBlockTimestamp", [Number(c.deadline)]);
+    await expect(ctx.contract.connect(ctx.replacement).completePorting(hash, 1)).to.be.revertedWithCustomError(ctx.contract, "DeadlinePassed");
+    await ctx.contract.evaluateDeadline();
+    expect((await ctx.contract.getCase()).state).to.equal(5n);
+  });
+  it("rejects repeated exceptions while already in EXCEPTION", async function () {
+    const ctx = await fixture();
+    await ctx.contract.connect(ctx.defaulting).raiseException(ethers.id("FIRST"));
+    await expect(ctx.contract.connect(ctx.client).raiseException(ethers.id("SECOND")))
+      .to.be.revertedWithCustomError(ctx.contract, "InvalidState");
+    expect((await ctx.contract.getCase()).state).to.equal(4n);
+  });
+  it("prevents unauthorized state transitions", async function () {
+    const ctx = await fixture();
+    await expect(ctx.contract.connect(ctx.outsider).raiseException(ethers.id("X"))).to.be.revertedWithCustomError(ctx.contract, "Unauthorized");
+    await expect(ctx.contract.connect(ctx.outsider).commitPackage(ethers.id("x"))).to.be.revertedWithCustomError(ctx.contract, "Unauthorized");
   });
 });

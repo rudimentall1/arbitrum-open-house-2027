@@ -1,73 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {
-  CASE_STATES,
-  addCollateral,
-  addEvidence,
-  approve,
-  commitPackage,
-  completePorting,
-  createCase,
-  evaluateDeadline,
-  runReadinessChecks,
-  startDrill,
-} from "../src/domain.js";
+import { CASE_STATES, addCollateral, addEvidence, approve, commitPackage, completePorting, createCase, evaluateDeadline, packageCommitment, raiseException, runReadinessChecks, startDrill } from "../src/domain.js";
+function fixture(deadlineAt = "2030-01-01T00:00:00.000Z") { const c=createCase({id:"case-001",clientRef:"CLIENT-001",defaultingMember:"member:alpha",replacementMember:"member:beta",ccpRef:"ccp:demo",deadlineAt}); for(const [id,type] of [["e1","LEGAL_CONTROL"],["e2","CUSTODIAN_CONFIRMATION"],["e3","SIGNED_CLIENT_INSTRUCTION"]])addEvidence(c,{id,type,timestamp:"2029-12-01T00:00:00.000Z"});addCollateral(c,{id:"asset-001",assetClass:"GOVERNMENT_BOND",reference:"SYNTHETIC-001",eligible:true});return c; }
+function commit(c,now="2029-12-10T00:00:00.000Z"){return commitPackage(c,packageCommitment(c),"member:alpha",now)}
+function approveAll(c,now="2029-12-10T00:00:00.000Z"){for(const [role,actor] of [["defaultingMember","member:alpha"],["replacementMember","member:beta"],["client","client:CLIENT-001"]])approve(c,role,actor,c.packageVersion,c.packageHash,now)}
+test("readiness flags missing evidence",()=>{const c=createCase({id:"x",clientRef:"c",defaultingMember:"a",replacementMember:"b",ccpRef:"ccp",deadlineAt:"2030-01-01T00:00:00Z"});assert.ok(runReadinessChecks(c,"2029-01-01").some(x=>x.id==="evidence:LEGAL_CONTROL"&&!x.passed))});
+test("canonical commitment deterministic regardless of insertion order",()=>{const a=fixture(),b=fixture();b.evidence.reverse();b.collateral.reverse();assert.equal(packageCommitment(a),packageCommitment(b))});
+test("successful lifecycle requires approvals and correct actors",()=>{const c=fixture();commit(c);assert.equal(c.state,CASE_STATES.COMMITTED);assert.throws(()=>startDrill(c,"member:beta"),/approvals/);assert.throws(()=>approve(c,"client","member:alpha",1,c.packageHash),/authorized/);approveAll(c);startDrill(c,"member:beta");completePorting(c,"member:beta");assert.equal(c.state,CASE_STATES.PORTING_COMPLETED)});
+test("stale hash and version approvals are rejected",()=>{const c=fixture();commit(c);assert.throws(()=>approve(c,"client","client:CLIENT-001",99,c.packageHash),/stale/);assert.throws(()=>approve(c,"client","client:CLIENT-001",1,"0x00"),/stale/) });
+test("recommit invalidates old approvals and duplicate commitment is rejected",()=>{const c=fixture();commit(c);const firstCommitment=c.packageHash;approveAll(c);c.state=CASE_STATES.EXCEPTION;c.evidence.push({id:"e4",type:"EXTRA",timestamp:"2029-12-01T00:00:00.000Z"});commitPackage(c,packageCommitment(c),"member:alpha","2029-12-11T00:00:00.000Z");assert.deepEqual(c.approvals,{});c.state=CASE_STATES.EXCEPTION;assert.throws(()=>commitPackage(c,firstCommitment,"member:alpha","2029-12-12T00:00:00.000Z"),/does not match canonical/) });
+test("deadline equality blocks completion and is evaluated as breach",()=>{const c=fixture("2029-12-20T00:00:00Z");commit(c);approveAll(c);startDrill(c,"member:beta");assert.throws(()=>completePorting(c,"member:beta","2029-12-20T00:00:00Z"),/Deadline/);evaluateDeadline(c,"2029-12-20T00:00:00Z");assert.equal(c.state,CASE_STATES.SLA_BREACHED)});
+test("duplicate package record IDs rejected across collections",()=>{const c=createCase({id:"x",clientRef:"c",defaultingMember:"a",replacementMember:"b",ccpRef:"ccp",deadlineAt:"2030-01-01"});addEvidence(c,{id:"same",type:"LEGAL_CONTROL",timestamp:"2029-12-01"});assert.throws(()=>addCollateral(c,{id:"same",assetClass:"BOND",reference:"r",eligible:true}),/Duplicate/)});
 
-function fixture(deadlineAt = "2030-01-01T00:00:00.000Z") {
-  const portabilityCase = createCase({
-    id: "case-001",
-    clientRef: "CLIENT-001",
-    defaultingMember: "member:alpha",
-    replacementMember: "member:beta",
-    ccpRef: "ccp:demo",
-    deadlineAt,
-  });
-  for (const [id, type] of [["e1", "LEGAL_CONTROL"], ["e2", "CUSTODIAN_CONFIRMATION"], ["e3", "SIGNED_CLIENT_INSTRUCTION"]]) {
-    addEvidence(portabilityCase, { id, type, timestamp: "2029-12-01T00:00:00.000Z" });
-  }
-  addCollateral(portabilityCase, { id: "asset-001", assetClass: "GOVERNMENT_BOND", reference: "CUSIP-DEMO-001", eligible: true });
-  return portabilityCase;
-}
-
-test("readiness fails when required evidence is missing", () => {
-  const portabilityCase = createCase({ id: "case-001", clientRef: "CLIENT-001", defaultingMember: "member:alpha", replacementMember: "member:beta", ccpRef: "ccp:demo", deadlineAt: "2030-01-01T00:00:00.000Z" });
-  const checks = runReadinessChecks(portabilityCase, "2029-01-01T00:00:00.000Z");
-  assert.ok(checks.some((check) => check.id === "evidence:LEGAL_CONTROL" && !check.passed));
-});
-
-test("complete path requires role-gated approvals", () => {
-  const portabilityCase = fixture();
-  commitPackage(portabilityCase, "sha256:package-v1", "member:alpha", "2029-12-10T00:00:00.000Z");
-  assert.equal(portabilityCase.state, CASE_STATES.COMMITTED);
-  assert.throws(() => startDrill(portabilityCase, "member:alpha"), /not authorized/);
-  startDrill(portabilityCase, "member:beta");
-  approve(portabilityCase, "defaultingMember", "member:alpha", 1);
-  approve(portabilityCase, "replacementMember", "member:beta", 1);
-  approve(portabilityCase, "client", "client:CLIENT-001", 1);
-  completePorting(portabilityCase, "member:beta");
-  assert.equal(portabilityCase.state, CASE_STATES.PORTING_COMPLETED);
-});
-
-test("stale package approvals are rejected", () => {
-  const portabilityCase = fixture();
-  commitPackage(portabilityCase, "sha256:package-v1", "member:alpha");
-  startDrill(portabilityCase, "member:beta");
-  assert.throws(() => approve(portabilityCase, "client", "client:CLIENT-001", 99), /stale package/);
-});
-
-test("deadline breach blocks the drill", () => {
-  const portabilityCase = fixture("2029-12-01T00:00:00.000Z");
-  commitPackage(portabilityCase, "sha256:package-v1", "member:alpha", "2029-11-30T00:00:00.000Z");
-  startDrill(portabilityCase, "member:beta");
-  evaluateDeadline(portabilityCase, "2029-12-01T00:00:01.000Z");
-  assert.equal(portabilityCase.state, CASE_STATES.SLA_BREACHED);
-  assert.throws(() => completePorting(portabilityCase, "member:beta"), /not open/);
-});
-
-test("duplicate collateral and evidence are rejected", () => {
-  const portabilityCase = createCase({ id: "case-dup", clientRef: "CLIENT-DUP", defaultingMember: "member:alpha", replacementMember: "member:beta", ccpRef: "ccp:demo", deadlineAt: "2030-01-01T00:00:00.000Z" });
-  addEvidence(portabilityCase, { id: "e1", type: "LEGAL_CONTROL", timestamp: "2029-12-01T00:00:00.000Z" });
-  assert.throws(() => addEvidence(portabilityCase, { id: "e1", type: "LEGAL_CONTROL", timestamp: "2029-12-01T00:00:00.000Z" }), /Duplicate evidence/);
-  addCollateral(portabilityCase, { id: "asset-002", assetClass: "GOVERNMENT_BOND", reference: "CUSIP-DEMO-002", eligible: true });
-  assert.throws(() => addCollateral(portabilityCase, { id: "asset-002", assetClass: "GOVERNMENT_BOND", reference: "CUSIP-DEMO-002", eligible: true }), /Duplicate collateral/);
-});
+test("canonical commitment uses locale-independent record ID ordering",()=>{const c=fixture();c.evidence.push({id:"ä",type:"EXTRA",timestamp:"2029-12-01T00:00:00.000Z"},{id:"z",type:"EXTRA",timestamp:"2029-12-01T00:00:00.000Z"});const first=packageCommitment(c);c.evidence.reverse();assert.equal(packageCommitment(c),first)});
+test("numeric record IDs use the same string ordering as the browser",()=>{const c=fixture();c.evidence.push({id:2,type:"EXTRA",timestamp:"2029-12-01T00:00:00.000Z"},{id:10,type:"EXTRA",timestamp:"2029-12-01T00:00:00.000Z"});const first=packageCommitment(c);c.evidence.reverse();assert.equal(packageCommitment(c),first)});
+test("repeated exception rejection does not mutate case",()=>{const c=fixture();raiseException(c,"member:alpha","FIRST","2029-12-10T00:00:00.000Z");const before=structuredClone(c);assert.throws(()=>raiseException(c,"member:beta","SECOND","2029-12-11T00:00:00.000Z"),/Invalid transition/);assert.deepEqual(c,before)});

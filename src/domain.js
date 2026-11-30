@@ -1,171 +1,30 @@
+import { keccak256, toUtf8Bytes } from "ethers";
+
 export const CASE_STATES = Object.freeze({
-  DRAFT: "DRAFT",
-  COMMITTED: "COMMITTED",
-  PORTING_WINDOW_OPEN: "PORTING_WINDOW_OPEN",
-  PORTING_COMPLETED: "PORTING_COMPLETED",
-  EXCEPTION: "EXCEPTION",
-  SLA_BREACHED: "SLA_BREACHED",
+  DRAFT: "DRAFT", COMMITTED: "COMMITTED", PORTING_WINDOW_OPEN: "PORTING_WINDOW_OPEN",
+  PORTING_COMPLETED: "PORTING_COMPLETED", EXCEPTION: "EXCEPTION", SLA_BREACHED: "SLA_BREACHED",
 });
-
-const ALLOWED_TRANSITIONS = Object.freeze({
-  [CASE_STATES.DRAFT]: [CASE_STATES.COMMITTED, CASE_STATES.EXCEPTION],
-  [CASE_STATES.COMMITTED]: [CASE_STATES.PORTING_WINDOW_OPEN, CASE_STATES.EXCEPTION],
-  [CASE_STATES.PORTING_WINDOW_OPEN]: [CASE_STATES.PORTING_COMPLETED, CASE_STATES.EXCEPTION, CASE_STATES.SLA_BREACHED],
-  [CASE_STATES.EXCEPTION]: [CASE_STATES.COMMITTED, CASE_STATES.PORTING_WINDOW_OPEN, CASE_STATES.SLA_BREACHED],
-  [CASE_STATES.SLA_BREACHED]: [],
-  [CASE_STATES.PORTING_COMPLETED]: [],
-});
-
-const REQUIRED_ROLES = Object.freeze(["defaultingMember", "replacementMember", "client"]);
-
-function clone(value) {
-  return structuredClone(value);
-}
-
-function assertCase(portabilityCase) {
-  if (!portabilityCase || typeof portabilityCase !== "object") {
-    throw new TypeError("A portability case is required");
-  }
-}
-
-function assertRole(portabilityCase, role, actor) {
-  if (!REQUIRED_ROLES.includes(role)) throw new Error(`Unsupported role: ${role}`);
-  if (portabilityCase.participants[role] !== actor) {
-    throw new Error(`Actor is not authorized for role: ${role}`);
-  }
-}
-
-function transition(portabilityCase, nextState, actor, reason = "") {
-  const current = portabilityCase.state;
-  if (!ALLOWED_TRANSITIONS[current]?.includes(nextState)) {
-    throw new Error(`Invalid transition ${current} -> ${nextState}`);
-  }
-  portabilityCase.state = nextState;
-  portabilityCase.events.push({
-    type: "STATE_TRANSITION",
-    from: current,
-    to: nextState,
-    actor,
-    reason,
-    at: new Date().toISOString(),
-  });
-}
-
-export function createCase({ id, clientRef, defaultingMember, replacementMember, ccpRef, deadlineAt }) {
-  if (!id || !clientRef || !defaultingMember || !replacementMember || !ccpRef) {
-    throw new Error("id, clientRef, participants and ccpRef are required");
-  }
-  const deadline = new Date(deadlineAt);
-  if (Number.isNaN(deadline.getTime())) throw new Error("deadlineAt must be a valid date");
-  if (defaultingMember === replacementMember) throw new Error("Members must be distinct");
-
-  return {
-    id,
-    clientRef,
-    ccpRef,
-    state: CASE_STATES.DRAFT,
-    deadlineAt: deadline.toISOString(),
-    packageVersion: 0,
-    packageHash: null,
-    participants: {
-      defaultingMember,
-      replacementMember,
-      client: `client:${clientRef}`,
-    },
-    evidence: [],
-    collateral: [],
-    approvals: {},
-    exceptions: [],
-    events: [{ type: "CASE_CREATED", actor: "system", at: new Date().toISOString() }],
-  };
-}
-
-export function addEvidence(portabilityCase, evidence) {
-  assertCase(portabilityCase);
-  if (!evidence?.id || !evidence.type || !evidence.timestamp) throw new Error("Evidence requires id, type and timestamp");
-  if (portabilityCase.state !== CASE_STATES.DRAFT && portabilityCase.state !== CASE_STATES.EXCEPTION) {
-    throw new Error("Evidence can only be changed before commitment");
-  }
-  if (portabilityCase.evidence.some((item) => item.id === evidence.id)) throw new Error("Duplicate evidence id");
-  portabilityCase.evidence.push({ ...evidence });
-  return clone(portabilityCase);
-}
-
-export function addCollateral(portabilityCase, item) {
-  assertCase(portabilityCase);
-  if (!item?.id || !item.assetClass || !item.reference) throw new Error("Collateral requires id, assetClass and reference");
-  if (portabilityCase.state !== CASE_STATES.DRAFT && portabilityCase.state !== CASE_STATES.EXCEPTION) {
-    throw new Error("Collateral can only be changed before commitment");
-  }
-  if (portabilityCase.collateral.some((asset) => asset.id === item.id)) throw new Error("Duplicate collateral id");
-  portabilityCase.collateral.push({ ...item });
-  return clone(portabilityCase);
-}
-
-export function runReadinessChecks(portabilityCase, now = new Date()) {
-  assertCase(portabilityCase);
-  const checks = [];
-  const evidenceTypes = new Set(portabilityCase.evidence.map((item) => item.type));
-  const required = ["LEGAL_CONTROL", "CUSTODIAN_CONFIRMATION", "SIGNED_CLIENT_INSTRUCTION"];
-  for (const type of required) checks.push({ id: `evidence:${type}`, label: type, passed: evidenceTypes.has(type) });
-  checks.push({ id: "collateral:present", label: "Collateral package is present", passed: portabilityCase.collateral.length > 0 });
-  checks.push({ id: "collateral:eligible", label: "Collateral asset classes are eligible", passed: portabilityCase.collateral.every((item) => item.eligible === true) });
-  checks.push({ id: "package:unique", label: "No duplicate evidence or collateral references", passed: new Set([...portabilityCase.evidence.map((item) => item.id), ...portabilityCase.collateral.map((item) => item.id)]).size === portabilityCase.evidence.length + portabilityCase.collateral.length });
-  checks.push({ id: "deadline:open", label: "Portability deadline has not passed", passed: new Date(portabilityCase.deadlineAt).getTime() > new Date(now).getTime() });
-  return checks;
-}
-
-export function commitPackage(portabilityCase, packageHash, actor, now = new Date()) {
-  assertCase(portabilityCase);
-  assertRole(portabilityCase, "defaultingMember", actor);
-  if (!packageHash || typeof packageHash !== "string") throw new Error("packageHash is required");
-  const checks = runReadinessChecks(portabilityCase, now);
-  const failed = checks.filter((check) => !check.passed);
-  portabilityCase.packageVersion += 1;
-  portabilityCase.packageHash = packageHash;
-  portabilityCase.events.push({ type: "PACKAGE_COMMITTED", actor, version: portabilityCase.packageVersion, packageHash, checks, at: new Date(now).toISOString() });
-  if (failed.length) {
-    portabilityCase.exceptions.push({ code: "READINESS_FAILED", checks: failed.map((check) => check.id), at: new Date(now).toISOString() });
-    transition(portabilityCase, CASE_STATES.EXCEPTION, actor, "Readiness checks failed");
-    return clone(portabilityCase);
-  }
-  transition(portabilityCase, CASE_STATES.COMMITTED, actor, "Readiness checks passed");
-  return clone(portabilityCase);
-}
-
-export function approve(portabilityCase, role, actor, packageVersion) {
-  assertCase(portabilityCase);
-  assertRole(portabilityCase, role, actor);
-  if (portabilityCase.packageVersion !== packageVersion) throw new Error("Approval targets a stale package version");
-  if (![CASE_STATES.COMMITTED, CASE_STATES.PORTING_WINDOW_OPEN].includes(portabilityCase.state)) throw new Error("Case is not accepting approvals");
-  portabilityCase.approvals[role] = { actor, packageVersion, at: new Date().toISOString() };
-  portabilityCase.events.push({ type: "PARTICIPANT_APPROVED", role, actor, packageVersion, at: new Date().toISOString() });
-  return clone(portabilityCase);
-}
-
-export function startDrill(portabilityCase, actor) {
-  assertCase(portabilityCase);
-  assertRole(portabilityCase, "replacementMember", actor);
-  if (portabilityCase.state !== CASE_STATES.COMMITTED) throw new Error("Case must be committed before drill");
-  transition(portabilityCase, CASE_STATES.PORTING_WINDOW_OPEN, actor, "Default drill started");
-  return clone(portabilityCase);
-}
-
-export function evaluateDeadline(portabilityCase, now = new Date()) {
-  assertCase(portabilityCase);
-  if (portabilityCase.state === CASE_STATES.PORTING_WINDOW_OPEN && new Date(now).getTime() > new Date(portabilityCase.deadlineAt).getTime()) {
-    portabilityCase.exceptions.push({ code: "SLA_BREACH", at: new Date(now).toISOString() });
-    transition(portabilityCase, CASE_STATES.SLA_BREACHED, "system", "Deadline exceeded");
-  }
-  return clone(portabilityCase);
-}
-
-export function completePorting(portabilityCase, actor) {
-  assertCase(portabilityCase);
-  assertRole(portabilityCase, "replacementMember", actor);
-  if (portabilityCase.state !== CASE_STATES.PORTING_WINDOW_OPEN) throw new Error("Porting window is not open");
-  const missing = REQUIRED_ROLES.filter((role) => !portabilityCase.approvals[role]);
-  if (missing.length) throw new Error(`Missing approvals: ${missing.join(", ")}`);
-  transition(portabilityCase, CASE_STATES.PORTING_COMPLETED, actor, "All participants approved");
-  return clone(portabilityCase);
-}
+const ROLES = Object.freeze(["defaultingMember", "replacementMember", "client"]);
+const TERMINAL = new Set([CASE_STATES.PORTING_COMPLETED, CASE_STATES.SLA_BREACHED]);
+const TRANSITIONS = Object.freeze({ DRAFT: ["COMMITTED","EXCEPTION"], COMMITTED: ["PORTING_WINDOW_OPEN","EXCEPTION"], PORTING_WINDOW_OPEN: ["PORTING_COMPLETED","EXCEPTION","SLA_BREACHED"], EXCEPTION: ["COMMITTED"], PORTING_COMPLETED: [], SLA_BREACHED: [] });
+const clone = (value) => structuredClone(value);
+const iso = (value) => { const d=new Date(value); if(!Number.isFinite(d.getTime())) throw new Error("Invalid timestamp"); return d.toISOString(); };
+function assertCase(c){if(!c||typeof c!=="object")throw new TypeError("A portability case is required")}
+function assertRole(c,role,actor){if(!ROLES.includes(role))throw new Error(`Unsupported role: ${role}`);if(c.participants?.[role]!==actor)throw new Error(`Actor is not authorized for role: ${role}`)}
+function transition(c,next,actor,reason,at){if(!TRANSITIONS[c.state]?.includes(next))throw new Error(`Invalid transition ${c.state} -> ${next}`);const from=c.state;c.state=next;c.events.push({type:"STATE_TRANSITION",from,to:next,actor,reason,at:iso(at)})}
+function stable(v){if(Array.isArray(v))return v.map(stable);if(v&&typeof v==="object")return Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])]));return v}
+function sortedRecords(records){return records.map(stable).sort((a,b)=>String(a.id)<String(b.id)?-1:String(a.id)>String(b.id)?1:0)}
+export function canonicalPackage(c,version=c.packageVersion+1){assertCase(c);if(!Number.isSafeInteger(Number(version))||Number(version)<1)throw new Error("Package version must be a positive integer");return JSON.stringify({caseId:c.id,packageVersion:Number(version),evidence:sortedRecords(c.evidence),collateral:sortedRecords(c.collateral)})}
+export function packageCommitment(c,version=c.packageVersion+1){return keccak256(toUtf8Bytes(canonicalPackage(c,version)))}
+export function createCase({id,clientRef,defaultingMember,replacementMember,ccpRef,deadlineAt}){if(!id||!clientRef||!defaultingMember||!replacementMember||!ccpRef)throw new Error("id, clientRef, participants and ccpRef are required");if(new Set([defaultingMember,replacementMember,`client:${clientRef}`]).size!==3)throw new Error("Participants must be distinct");return{id,clientRef,ccpRef,state:CASE_STATES.DRAFT,deadlineAt:iso(deadlineAt),packageVersion:0,packageHash:null,participants:{defaultingMember,replacementMember,client:`client:${clientRef}`},evidence:[],collateral:[],approvals:{},exceptions:[],events:[{type:"CASE_CREATED",actor:"system",at:new Date().toISOString()}]}}
+function mutable(c){if(![CASE_STATES.DRAFT,CASE_STATES.EXCEPTION].includes(c.state))throw new Error("Package can only be changed in DRAFT or EXCEPTION")}
+export function addEvidence(c,e){assertCase(c);mutable(c);if(!e?.id||!e.type||!e.timestamp)throw new Error("Evidence requires id, type and timestamp");if(c.evidence.some(x=>x.id===e.id)||c.collateral.some(x=>x.id===e.id))throw new Error("Duplicate package record id");c.evidence.push(stable({...e,timestamp:iso(e.timestamp)}));c.approvals={};return clone(c)}
+export function addCollateral(c,x){assertCase(c);mutable(c);if(!x?.id||!x.assetClass||!x.reference)throw new Error("Collateral requires id, assetClass and reference");if(c.collateral.some(y=>y.id===x.id)||c.evidence.some(y=>y.id===x.id))throw new Error("Duplicate package record id");c.collateral.push(stable(x));c.approvals={};return clone(c)}
+export function runReadinessChecks(c,now=new Date()){assertCase(c);const checks=[],types=new Set(c.evidence.map(x=>x.type));for(const type of ["LEGAL_CONTROL","CUSTODIAN_CONFIRMATION","SIGNED_CLIENT_INSTRUCTION"])checks.push({id:`evidence:${type}`,label:type,passed:types.has(type)});checks.push({id:"collateral:present",label:"Collateral package is present",passed:c.collateral.length>0},{id:"collateral:eligible",label:"Collateral asset classes are eligible",passed:c.collateral.length>0&&c.collateral.every(x=>x.eligible===true)},{id:"package:unique",label:"Package record IDs are unique",passed:new Set([...c.evidence,...c.collateral].map(x=>x.id)).size===c.evidence.length+c.collateral.length},{id:"deadline:open",label:"Portability deadline is in the future",passed:new Date(c.deadlineAt).getTime()>new Date(now).getTime()});return checks}
+export function commitPackage(c,suppliedHash,actor,now=new Date()){assertCase(c);assertRole(c,"defaultingMember",actor);mutable(c);const at=iso(now);if(new Date(at).getTime()>=new Date(c.deadlineAt).getTime())throw new Error("Deadline has passed");const failed=runReadinessChecks(c,at).filter(x=>!x.passed);if(failed.length)throw new Error(`Readiness checks failed: ${failed.map(x=>x.id).join(", ")}`);const version=c.packageVersion+1,expected=packageCommitment(c,version);if(suppliedHash!==expected)throw new Error("Package commitment does not match canonical package data");c.packageVersion=version;c.packageHash=expected;c.approvals={};c.events.push({type:"PACKAGE_COMMITTED",actor,version,packageHash:expected,at});transition(c,CASE_STATES.COMMITTED,actor,"Readiness checks passed",at);return clone(c)}
+export function approve(c,role,actor,version,hash=c.packageHash,now=new Date()){assertCase(c);assertRole(c,role,actor);const at=iso(now);if(new Date(at).getTime()>=new Date(c.deadlineAt).getTime())throw new Error("Deadline has passed");if(c.packageVersion!==Number(version)||c.packageHash!==hash)throw new Error("Approval targets a stale package version or hash");if(![CASE_STATES.COMMITTED,CASE_STATES.PORTING_WINDOW_OPEN].includes(c.state))throw new Error("Case is not accepting approvals");c.approvals[role]={actor,packageVersion:c.packageVersion,packageHash:c.packageHash,at};c.events.push({type:"PARTICIPANT_APPROVED",role,actor,packageVersion:c.packageVersion,packageHash:c.packageHash,at});return clone(c)}
+function assertApprovals(c){const missing=ROLES.filter(r=>c.approvals[r]?.packageVersion!==c.packageVersion||c.approvals[r]?.packageHash!==c.packageHash||c.approvals[r]?.actor!==c.participants[r]);if(missing.length)throw new Error(`Missing current-package approvals: ${missing.join(", ")}`)}
+export function startDrill(c,actor,now=new Date()){assertCase(c);assertRole(c,"replacementMember",actor);const at=iso(now);if(new Date(at).getTime()>=new Date(c.deadlineAt).getTime())throw new Error("Deadline has passed");if(c.state!==CASE_STATES.COMMITTED)throw new Error("Case must be committed before drill");assertApprovals(c);transition(c,CASE_STATES.PORTING_WINDOW_OPEN,actor,"All participants approved",at);return clone(c)}
+export function evaluateDeadline(c,now=new Date()){assertCase(c);const at=iso(now);if(c.state===CASE_STATES.PORTING_WINDOW_OPEN&&new Date(at).getTime()>=new Date(c.deadlineAt).getTime()){c.exceptions.push({code:"SLA_BREACH",at});transition(c,CASE_STATES.SLA_BREACHED,"system","Deadline reached",at)}return clone(c)}
+export function completePorting(c,actor,now=new Date()){assertCase(c);assertRole(c,"replacementMember",actor);const at=iso(now);if(new Date(at).getTime()>=new Date(c.deadlineAt).getTime())throw new Error("Deadline has passed");if(c.state!==CASE_STATES.PORTING_WINDOW_OPEN)throw new Error("Porting window is not open");assertApprovals(c);transition(c,CASE_STATES.PORTING_COMPLETED,actor,"All participants approved",at);return clone(c)}
+export function raiseException(c,actor,code,now=new Date()){assertCase(c);if(!ROLES.some(r=>c.participants[r]===actor))throw new Error("Actor is not an authorized participant");if(TERMINAL.has(c.state))throw new Error("Terminal case cannot be changed");if(!code||typeof code!=="string")throw new Error("Exception code is required");const at=iso(now);if(!TRANSITIONS[c.state]?.includes(CASE_STATES.EXCEPTION))throw new Error(`Invalid transition ${c.state} -> ${CASE_STATES.EXCEPTION}`);c.exceptions.push({code,actor,at});transition(c,CASE_STATES.EXCEPTION,actor,code,at);return clone(c)}
