@@ -139,3 +139,23 @@ export function validateRpcLogs(logs, { address, fromBlock, toBlock }) {
   }
   return logs;
 }
+
+
+export function sanitizeVerifierError(error, rpcUrl) {
+  let message = String(error?.shortMessage ?? error?.message ?? "Verification failed");
+  try {
+    const url = new URL(String(rpcUrl));
+    for (const secretPart of [url.href, url.origin + url.pathname + url.search, url.pathname, url.search]) {
+      if (secretPart && secretPart !== "/") {
+        message = message.split(secretPart).join("[redacted RPC detail]");
+      }
+    }
+  } catch {
+    // Invalid RPC input is reported without echoing the original value.
+  }
+  message = message.replace(/https?:\/\/[^\s"'<>]+/gi, value => {
+    try { return new URL(value).origin; } catch { return "[redacted URL]"; }
+  });
+  message = message.replace(/\b(?:api[_-]?key|token|secret|password)=?[^\s&]*/gi, "[credential redacted]");
+  return message.slice(0, 500);
+}
