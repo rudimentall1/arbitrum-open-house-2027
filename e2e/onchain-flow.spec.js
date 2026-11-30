@@ -1,13 +1,13 @@
 import { test, expect } from "@playwright/test";
 
-const CONTRACT_ADDRESS = "0x" + "99".repeat(20);
-const CASE_ID = "0x" + "42".repeat(32);
+const CONTRACT_ADDRESS = "0x579398Cc1CadCc76669646Bb22800B53ac30274B";
+const CASE_ID = "0x182373e1863f053ae262765431940969e232ff79d2dd7cd975c2a47a54a2956b";
 const FAKE_HASH = "0xabababababababababababababababababababababababababababababababab";
 const accounts = [
-  "0x" + "11".repeat(20),
-  "0x" + "22".repeat(20),
-  "0x" + "33".repeat(20),
-  "0x" + "44".repeat(20)
+  "0x1429906b663608DB6aDeAb8F975B47aFbbe8c68C",
+  "0xc55ae4780895d945542143568b4B27c2aCE087EE",
+  "0x6D28E1396A158a2F0A7E36F0A32d9488Ac37DB81",
+  "0x4444444444444444444444444444444444444444"
 ];
 
 const browserEthersMock = [
