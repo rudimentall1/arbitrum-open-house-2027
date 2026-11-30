@@ -1,16 +1,30 @@
 # PortaMargin
 
-**Pre-default client portfolio portability readiness and cross-party drill evidence.** Synthetic demo only; not a CCP, custodian, legal workflow or regulated default-management replacement.
+**Verifiable emergency collateral transfer coordination on Arbitrum.**
 
-## Open House São Paulo 2027
-Online Buildathon planned 8–28 February 2027; Founder House is separate and in person. Reconfirm official terms, eligibility and deadline before submission. See [execution plan](docs/OPEN_HOUSE_SAO_PAULO_2027.md) and [official terms](https://openhouse.arbitrum.io/sao_paulo_version_open_house_buildathon_terms_and_conditions.pdf).
+PortaMargin coordinates an emergency transfer drill without claiming to transfer assets: counterparties approve the exact same collateral and position package, while Arbitrum enforces role, version, deadline and event-history invariants.
 
-## Current development
-Merged PRs #3, #5, #7, #8, #9, #10, #12 and #14: lifecycle hardening, canonical sorting, dashboard/API repairs, cross-layer golden commitment, desktop/mobile Chromium E2E, mock-wallet lifecycle and UI authorization regression E2E, fresh wallet generator and read-only RPC preflight. **Server full suite: PASS (30 Nov 2026): 24 test cases (10 domain, 1 chain, 1 API, 1 wallet generator, 7 contract/golden, 4 Playwright E2E), compile and frontend source checks.** Mock-wallet browser tests do not represent real wallet signing or deployed transactions. The live testnet lifecycle is separately verified by read-only RPC.
+This is a synthetic demo MVP. It does not move real assets, replace a CCP or custodian, provide legal assurance, or claim production readiness. Sensitive evidence remains off-chain.
 
-See `PROJECT_CONTEXT.md` and `TASKS.md` for delivery status.
+## Judge-facing demo
 
-## Local verification and demo
+- **Guided story:** `http://127.0.0.1:3000/demo.html`
+- **Package diff:** `http://127.0.0.1:3000/package-diff.html`
+- **Independent verifier:** `http://127.0.0.1:3000/verifier.html`
+- **Wallet lifecycle dashboard:** `http://127.0.0.1:3000/`
+
+Recommended sequence: guided story → package diff → independent verifier. The success case is a completed real Arbitrum Sepolia lifecycle; the failure and v2 package scenarios are explicitly labelled local simulations and send no transactions.
+
+## Why Arbitrum
+
+Arbitrum supplies a shared, low-cost and independently readable state for the commitment, three participant approvals, deadline-sensitive lifecycle and event trail. The application keeps sensitive evidence off-chain and commits only the canonical package fingerprint and workflow state.
+
+## USDG scope
+
+USDG is currently a synthetic collateral denomination in the demo, not a custody or settlement integration. Paxos documents USDG availability on Arbitrum Sepolia testnet; a future token interaction must remain isolated to a disposable test case and use only an official testnet deployment. We do not claim token balances or transfers in the current demo.
+
+## Development
+
 Requires Node.js 20+ and npm.
 
 ```sh
@@ -19,35 +33,23 @@ npm run test:domain
 npm run test:chain
 npm run test:api
 npm run test:wallets
+npm run test:verifier
 npm run compile
 npm run test:contracts
 npm run verify:frontend
 npm run test:e2e
-npm run test:all
 npm run start:api
 ```
 
-Open `http://127.0.0.1:3000`. The API binds to loopback and stores ephemeral demo state. It is not production-ready.
+For the full suite, run `npm run test:all`. Browser tests use a mock wallet and do not represent additional live signing.
 
-## Testnet wallets and deployment
-Use Arbitrum Sepolia only (chain ID 421614). The following commands describe a **new disposable test deployment**, not the already-completed demo case:
+## Testnet safety
 
-```sh
-npm run wallets:testnet
-source .env.testnet
-npm run check:sepolia
-npm run compile
-npm run deploy:sepolia
-```
+Use Arbitrum Sepolia only for disposable new deployments. Never reset, modify, reuse or send transactions to the completed live case. Do not commit or share private keys. Evidence and collateral in this repository are synthetic.
 
-The generator writes .env.testnet and .portamargin-test-wallets.json with permissions 0600; both are git-ignored. Do not share/commit them or reuse previously exposed keys. Fund all three role addresses with test ETH before deploying and signing approvals. [Official Arbitrum RPC and faucet list](https://docs.arbitrum.io/chain-info). The [Alchemy Arbitrum Sepolia faucet](https://www.alchemy.com/faucets/arbitrum-sepolia) may offer test ETH subject to current eligibility; verify availability before relying on it.
+## Further documentation
 
-**Live testnet lifecycle verified 30 Nov 2026:** the deployed Arbitrum Sepolia case reached `PORTING_COMPLETED` after package v1 was committed and approved by all three registered participants. The contract, case ID, transaction hashes and independent RPC verification are recorded in `PROJECT_CONTEXT.md`. Repeat the read-only verification with `npm run compile && npm run verify:live-case`. This verifies on-chain lifecycle only; evidence/collateral are synthetic and no real assets moved.
-
-**Do not redeploy, reset or send more transactions to the completed live case.** Use a separate disposable case for any additional contract negative-path tests.
-
-## Remaining
-- Test remaining contract negative paths on a separate disposable case.
-- Package the verified explorer evidence and rehearse the demo, including a backup recording.
-
-API is unauthenticated/in-memory: demo MVP, not production.
+- [P0/P1 demo surface](docs/P0_VERIFIER_DEMO.md)
+- [Project context](PROJECT_CONTEXT.md)
+- [Delivery tasks](TASKS.md)
+- [Open House plan](docs/OPEN_HOUSE_SAO_PAULO_2027.md)
