@@ -1740,3 +1740,14 @@ Residual boundary: requests without an Origin header remain accepted for local C
 - Final CI run **46475954153** succeeded for head `7d4b04fcaf12f25652e1392d8fe43c68c86a5957`: 14 verifier tests passed, full domain/Solidity suite passed, and all 4 Playwright E2E tests passed.
 - Slither and full-history Gitleaks also passed on the same head. No transaction was sent to Arbitrum Sepolia and no live contract was changed.
 - Remaining limitation: runtime mocks test fail-closed behavior, but the live browser verifier has not yet been run against a second independent RPC provider. The chosen provider remains a trust dependency; no cryptographic log-inclusion proof is implemented.
+
+
+## Security hardening merge state — 30 November 2026
+
+- PR #18 (local demo API browser boundary) merged to main at `9f355f77d659f6727ef8fcb9a60c6b1e14070f97`.
+- PR #20 (pinned Slither analysis) merged to main at `8f0a6bff1ce4dbf5e40c2fa2245cf5216c11d6f6`.
+- PR #22 (full-history Gitleaks scanning) merged to main at `0fbe7c3e46fa9e048137aa259e16f1fbd83a7147`.
+- PR #23 (verifier runtime hardening) merged to main at `f2f07324ecd65c08285ff97f20cc0a26071be3c5`.
+- CI on the PR #23 merge commit: **46476366217 SUCCESS**; Slither: **46476366220 SUCCESS**; Gitleaks full-history + working-tree scan: **46476366215 SUCCESS**.
+- Main now contains the API loopback safeguards, pinned Slither and Gitleaks workflows, and verifier deployment/event-history/error-redaction checks.
+- The completed Arbitrum Sepolia case remains read-only. No new transaction was submitted and no deployed contract was modified.
