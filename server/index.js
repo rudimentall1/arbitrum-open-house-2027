@@ -21,7 +21,8 @@ function caseOrThrow(id) { const value=cases.get(id); if(!value){const error=new
 function route(req, body) {
  const url=new URL(req.url,`http://${req.headers.host??"localhost"}`),parts=url.pathname.split("/").filter(Boolean);
  if(req.method==="GET"&&parts[0]==="api"&&parts[1]==="health")return{ok:true,storage:"in-memory demo only",bind:HOST};
- if(req.method==="GET"&&parts[0]==="api"&&parts[1]==="cases")return parts[2]?caseOrThrow(parts[2]):[...cases.values()];
+ if(req.method==="GET"&&parts[0]==="api"&&parts[1]==="cases"&&parts.length===2)return[...cases.values()];
+ if(req.method==="GET"&&parts[0]==="api"&&parts[1]==="cases"&&parts.length===3)return caseOrThrow(parts[2]);
  if(req.method==="POST"&&url.pathname==="/api/reset"){cases.delete("case-001");return{ok:true,notice:"In-memory demo data reset"};}
  if(req.method==="POST"&&url.pathname==="/api/cases"){
   if(!body.id||!body.clientRef||!body.ccpRef||!body.deadlineAt)throw new Error("id, clientRef, ccpRef and deadlineAt are required");
@@ -32,8 +33,11 @@ function route(req, body) {
  if(parts[0]!=="api"||parts[1]!=="cases"||!parts[2])throw new Error("Route not found");
  const value=caseOrThrow(parts[2]);
  if(req.method==="GET"&&parts[3]==="package"){
-  const nextVersion=value.packageVersion+1;
-  return{canonical:canonicalPackage(value,nextVersion),nextVersion,proposedHash:packageCommitment(value,nextVersion),evidence:value.evidence,collateral:value.collateral};
+  const requestedVersion=url.searchParams.has("packageVersion")?Number(url.searchParams.get("packageVersion")):value.packageVersion+1;
+  if(!Number.isSafeInteger(requestedVersion)||requestedVersion<1)throw new Error("packageVersion must be a positive safe integer");
+  const requestedCaseId=url.searchParams.get("caseId")||value.id;
+  const previewCase={...value,id:requestedCaseId};
+  return{canonical:canonicalPackage(previewCase,requestedVersion),nextVersion:requestedVersion,proposedHash:packageCommitment(previewCase,requestedVersion),evidence:value.evidence,collateral:value.collateral};
  }
  if(req.method!=="POST")throw new Error("Method not allowed");
  if(parts[3]==="evidence")return addEvidence(value,body);
