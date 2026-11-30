@@ -38,7 +38,7 @@ export function renderEnvironment(wallets) {
     `export TEST_REPLACEMENT_PRIVATE_KEY='${replacement.privateKey}'`,
     `export TEST_CLIENT_PRIVATE_KEY='${client.privateKey}'`,
     ""
-  ].join("\\n");
+  ].join("\n");
 }
 
 export function writeWalletFiles(directory, wallets, { force = false } = {}) {
@@ -51,7 +51,7 @@ export function writeWalletFiles(directory, wallets, { force = false } = {}) {
   try {
     const envTemp = join(tempDir, envFilename);
     const jsonTemp = join(tempDir, jsonFilename);
-    const json = JSON.stringify({ generatedAt: new Date().toISOString(), network: "arbitrum-sepolia", wallets }, null, 2) + "\\n";
+    const json = JSON.stringify({ generatedAt: new Date().toISOString(), network: "arbitrum-sepolia", wallets }, null, 2) + "\n";
     writeFileSync(envTemp, renderEnvironment(wallets), { mode: 0o600 });
     writeFileSync(jsonTemp, json, { mode: 0o600 });
     if (force) {
