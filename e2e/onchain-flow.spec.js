@@ -140,7 +140,7 @@ test('onchain controls block non-authorized roles before transaction attempts', 
     'export class BrowserProvider {constructor(e){this.e=e} async send(m,p){return this.e.request({method:m,params:p})} async getNetwork(){return {chainId:BigInt(await this.e.request({method:"eth_chainId"}))}} async getSigner(){const e=this.e;return {getAddress:async()=>(await e.request({method:"eth_accounts"}))[0]}}}',
     'export class Contract {constructor(a,abi,signer){this.address=a;this.signer=signer;this.filters={};for(const n of ["PackageCommitted","ParticipantApproved","StateTransition","ExceptionRaised","DeadlineEvaluated"])this.filters[n]=()=>({eventName:n})}async getAddress(){return this.address}async caseId(){return s.caseId}async getCase(){return {state:s.state,packageHash:s.hash,packageVersion:s.version,deadline:s.deadline,defaultingMember:s.accounts[0],replacementMember:s.accounts[1],client:s.accounts[2]}}async roleOf(a){return s.accounts.findIndex(x=>x.toLowerCase()===a.toLowerCase())}async approvals(r){return s.approvals[Number(r)]}async queryFilter(f){return []}}',
     'export const keccak256=()=> "0x"+"ab".repeat(32);export const toUtf8Bytes=v=>v;export const getAddress=v=>v;'
-  ].join('\\n');
+  ].join('\n');
   await page.route('https://cdn.jsdelivr.net/npm/ethers@6.13.5/+esm',route=>route.fulfill({status:200,contentType:'text/javascript',body:stub}));
   await page.goto('/');
   await page.locator('#contractAddress').fill(CONTRACT_ADDRESS);
