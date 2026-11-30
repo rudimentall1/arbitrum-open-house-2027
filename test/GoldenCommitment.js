@@ -64,25 +64,10 @@ describe("Cross-layer golden commitment", function () {
     let api;
     try {
       api = await startApi();
-      const caseIdApi = "golden-api-case";
-      const create = await fetch(`${api.base}/api/cases`, {
+      const previewResponse = await fetch(`${api.base}/api/package/preview`, {
         method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ id: caseIdApi, clientRef: "GOLDEN-CLIENT", ccpRef: "SYNTHETIC-CCP", deadlineAt: new Date(Date.now() + 3600000).toISOString() })
+        body: JSON.stringify({ caseId, packageVersion: 1, evidence: payload.evidence, collateral: payload.collateral })
       });
-      expect(create.status).to.equal(200);
-      for (const record of payload.evidence) {
-        const response = await fetch(`${api.base}/api/cases/${caseIdApi}/evidence`, {
-          method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(record)
-        });
-        expect(response.status).to.equal(200);
-      }
-      for (const record of payload.collateral) {
-        const response = await fetch(`${api.base}/api/cases/${caseIdApi}/collateral`, {
-          method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(record)
-        });
-        expect(response.status).to.equal(200);
-      }
-      const previewResponse = await fetch(`${api.base}/api/cases/${caseIdApi}/package?caseId=${caseId}&packageVersion=1`);
       expect(previewResponse.status).to.equal(200);
       const preview = await previewResponse.json();
       expect(preview.canonical).to.equal(domainCanonical);
