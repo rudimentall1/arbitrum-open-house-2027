@@ -1642,3 +1642,28 @@ Stop this product stream. Do not manufacture D-088 from another generic category
 - Earlier CI run 46470350255 failed on the duplicate-commit test's incorrect state setup. Do not conceal this historical failure; the corrected test is being re-run.
 - Production dependency audit passed in CI before the latest verifier/test follow-up. The latest full CI run must complete successfully before merging.
 
+
+
+## Security gate result — 30 November 2026
+
+### Latest verified CI
+- PR #17 head: `a724762868e7d606fb54abcb59dd93bebb73a008`.
+- CI push run **46470775981: SUCCESS**.
+- CI pull-request run **46470789572: SUCCESS**. All workflow steps succeeded: `npm ci`, `npm audit --omit=dev`, Chromium installation, and the combined domain/Solidity/frontend test command (which includes `npm run test:security` through `test:all`).
+- Read-only Arbitrum Sepolia preflight run **46470789623: SUCCESS**.
+- Earlier failed run 46470350255 remains part of the history; the duplicate-commit test setup was corrected and the latest full runs above passed.
+- CI success is evidence for this configured test suite only. It is not a third-party security audit or production approval.
+
+### Current merge/release state
+- PR #17 remains **OPEN** and has not been merged into `main`.
+- Do not deploy this security branch to the public host until code review and merge decision are complete.
+- Completed Arbitrum Sepolia live case remains read-only and unchanged.
+- The API remains demo-only due to missing authentication, authorization boundary, durable persistence and production operational controls.
+
+### Remaining security work
+1. Add verifier runtime negative-path tests using mocked RPC responses: wrong chain, wrong contract/bytecode, wrong case ID, malformed/partial RPC responses, empty or truncated logs, and RPC errors.
+2. Review contract code against the threat model and verify each tested invariant against actual implementation (tests alone can encode incorrect assumptions).
+3. Add pinned Solidity static analysis (e.g. Slither) and secret scanning after checking tool compatibility and false-positive handling.
+4. Review dependency audit output and lockfile policy; retain explicit treatment of development dependencies and transitive vulnerabilities.
+5. Review API exposure, CORS, input validation, rate limiting, error disclosure and HTML rendering. Keep the demo API loopback/private until these controls exist.
+6. Merge only after reviewing all findings. Record residual risks and never claim production readiness without independent audit and operational controls.
