@@ -30,7 +30,7 @@ Read-only preflight on official public Arbitrum Sepolia RPC succeeded:
 - [ ] Decide whether to apply separately for in-person Founder House.
 
 ## Limitations
-Deployment, actual injected-wallet signing, all three approvals and successful lifecycle are complete and independently verified. Negative paths remain untested. Local browser E2E is blocked until Playwright Chromium headless shell is installed (the CDN download timed out); this is an environment limitation, not a confirmed application test failure. API is unauthenticated/in-memory; demo only, not production. The deployed case is complete. Do not redeploy, reset or submit further transactions to this completed case. Use a separate disposable case for negative-path testing.
+Deployment, actual injected-wallet signing, all three approvals and successful lifecycle are complete and independently verified. Negative paths remain untested. Local browser E2E is no longer blocked: Playwright Chromium/headless shell are installed on the server and all 3 browser tests pass. API is unauthenticated/in-memory; demo only, not production. The deployed case is complete. Do not redeploy, reset or submit further transactions to this completed case. Use a separate disposable case for negative-path testing.
 
 
 ## Server bootstrap checkpoint — 30 Nov 2026
@@ -62,7 +62,7 @@ Evidence note: all recorded approvals and transitions are real testnet transacti
 - [x] Updated mock-wallet fixture to use the pinned deployed contract address, case ID and actual three participant addresses. The previous failure was caused by stale placeholder fixture identities; UI identity validation remains enabled.
 - [x] Server E2E run: `PORT=3002 npm run test:e2e` — 3 passed (6.8s), 0 failed.
 - [x] Existing service on port 3001 was not used for this test; E2E ran on port 3002.
-- [ ] Run full `npm run test:all` after this fixture update and record complete suite result.
+- [x] Run full `PORT=3002 npm run test:all` on server: exit code 0; compile passed, 7 contract/golden tests passed, frontend source assertions passed, Playwright E2E 3/3 passed (8.4s).
 - [ ] Add negative-path coverage on a separate disposable contract case. Never mutate the completed live case.
 
 The browser test uses a mock injected provider and mock contract state. It demonstrates front-end workflow and authorization handling, not another live chain transaction or real asset transfer.
