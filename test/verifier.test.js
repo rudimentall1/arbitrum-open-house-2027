@@ -107,3 +107,9 @@ test("verifier checks fail closed when pinned chain or case identity differs", a
   });
   assert.equal(wrongCase.caseMatches, false);
 });
+
+test("dashboard encodes untrusted RPC transaction hashes before placing them in links", () => {
+  const source = read("public/index.html");
+  assert.ok(source.includes('encodeURIComponent(String(log.transactionHash))'));
+  assert.ok(!source.includes('href="${EXPLORER}/tx/${log.transactionHash}"'));
+});
