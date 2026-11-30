@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { spawn } from "node:child_process";
-import { createServer } from "node:net";
+import { createServer } from "node:net";\nimport { spawnSync } from "node:child_process";
 import { canonicalPackage, packageCommitment } from "../src/domain.js";
 
 let serverProcess;
@@ -54,6 +54,14 @@ test("HTTP API serves dashboard and preview canonical bytes/hash match domain", 
   assert.match(html, /<title>PortaMargin/);
   assert.match(html, /id="state"/);
   assert.match(html, /type="module"/);
+  const moduleSource = html.match(/<script type="module">([\\s\\S]*?)<\\/script>/)?.[1];
+  assert.ok(moduleSource, "dashboard module exists");
+  const syntax = spawnSync(process.execPath, ["--check"], { input: moduleSource, encoding: "utf8" });
+  assert.equal(syntax.status, 0, syntax.stderr);
+  const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map(match => match[1]));
+  for (const match of moduleSource.matchAll(/\\$\\(['"]([^'"]+)['"]\\)/g)) {
+    assert.ok(ids.has(match[1]), `dashboard references missing element id: ${match[1]}`);
+  }
 
   const id = "api-smoke-case";
   const created = await fetch(`${baseUrl}/api/cases`, {
