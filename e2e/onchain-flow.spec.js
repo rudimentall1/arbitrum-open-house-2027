@@ -38,7 +38,7 @@ const browserEthersMock = [
   "export const keccak256=()=> '0xabababababababababababababababababababababababababababababababab';",
   "export const toUtf8Bytes=value=>value;",
   "export const getAddress=value=>value;"
-].join('\\n');
+].join('\n');
 
 test('mock participant wallets execute UI commit, approvals and drill lifecycle', async ({ page }) => {
   const pageErrors=[];
