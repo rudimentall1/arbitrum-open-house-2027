@@ -50,7 +50,16 @@ Actual deployment, real injected-wallet signing, all three participant approvals
 - Repeat with `npm run verify:live-case`. The script is read-only and defaults to the public Arbitrum Sepolia RPC; it accepts `ARBITRUM_SEPOLIA_RPC_URL` and optional `PORTAMARGIN_*` overrides. It does not load or use private keys.
 - Evidence limitation: collateral/evidence records are synthetic; no real portfolio, collateral or assets were transferred. This verifies contract lifecycle and participant authorization only, not CCP/custodian integration or production readiness.
 
+## Browser E2E checkpoint — 30 Nov 2026
+- Server checkout synchronized to GitHub main commit `0cd9c8347ead1c36481a21ad35cd0e5e4da94c9c`; previous server-only commit preserved as `backup/server-before-main-sync-20261130`.
+- Playwright 1.65.1 Chromium, headless shell and FFmpeg are installed on the server.
+- `PORT=3002 npm run test:e2e`: **3 passed (6.8s)**. Synthetic dashboard HTTP flow, mobile viewport, and mock-wallet commit/three approvals/drill/complete/outsider-denial all passed.
+- The initial mock-wallet E2E failure was a stale fixture: it used placeholder contract/case/participant addresses, while the UI correctly rejects identities that do not match the pinned deployment. Updated `e2e/onchain-flow.spec.js` to use the actual deployed contract, case ID and three participant addresses. Production UI validation was not weakened.
+- This browser flow is still a mock provider and synthetic in-memory contract simulation; it is not a second live-wallet signing run. The real Sepolia lifecycle remains independently verified by `npm run verify:live-case`.
+- `npm run verify:frontend` passed as a source assertion; it is not a browser runtime test.
+
 ## Next
-1. Add negative-path coverage (wrong role, stale/missing approval, duplicate commitment, exception and deadline) on a separate disposable case; do not mutate this completed case.
-2. Finish browser/runtime verification of the corrected live-mode and preview labels.
-3. Prepare the Buildathon demo, evidence bundle and meaningful event-period changes.
+1. Add negative-path contract and UI coverage (wrong role, stale/missing approval, duplicate commitment, exception and deadline) on a separate disposable case; never mutate the completed live case.
+2. Run the full `npm run test:all` suite on the server after the E2E fixture update and record the result.
+3. Prepare the Buildathon demo, evidence bundle, backup recording and meaningful event-period changes.
+4. Productionization remains a separate scope: authentication/authorization, durable persistence, tenant isolation, operational monitoring, real CCP/custodian integrations, security review and compliance validation.
