@@ -84,4 +84,13 @@ test("HTTP API serves dashboard and preview canonical bytes/hash match domain", 
   assert.equal(preview.nextVersion, 1);
   assert.equal(preview.canonical, canonicalPackage(domainCase, 1));
   assert.equal(preview.proposedHash, packageCommitment(domainCase, 1));
+
+  const chainCaseId = "0x" + "ab".repeat(32);
+  const onchainPreviewResponse = await fetch(`${baseUrl}/api/cases/${id}/package?caseId=${chainCaseId}&packageVersion=7`);
+  assert.equal(onchainPreviewResponse.status, 200);
+  const onchainPreview = await onchainPreviewResponse.json();
+  const chainDomainCase = { ...domainCase, id: chainCaseId };
+  assert.equal(onchainPreview.nextVersion, 7);
+  assert.equal(onchainPreview.canonical, canonicalPackage(chainDomainCase, 7));
+  assert.equal(onchainPreview.proposedHash, packageCommitment(chainDomainCase, 7));
 });
