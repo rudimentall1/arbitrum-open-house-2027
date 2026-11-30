@@ -10,5 +10,5 @@ export function explorerAddressUrl(address){return`https://sepolia.arbiscan.io/a
 function stable(v){if(Array.isArray(v))return v.map(stable);if(v&&typeof v==="object")return Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])]));return v}
 const sortById=(a,b)=>String(a.id)<String(b.id)?-1:String(a.id)>String(b.id)?1:0;
 export function canonicalPackagePayload(payload){return JSON.stringify({caseId:payload.caseId,packageVersion:Number(payload.packageVersion),evidence:(payload.evidence??[]).map(stable).sort(sortById),collateral:(payload.collateral??[]).map(stable).sort(sortById)})}
-export function packageHashFromCanonicalPayload(ethersLike,payload){return ethersLike.keccak256(ethersLike.toUtf8Bytes(canonicalPackagePayload(payload))}
+export function packageHashFromCanonicalPayload(ethersLike,payload){return ethersLike.keccak256(ethersLike.toUtf8Bytes(canonicalPackagePayload(payload)))}
 export function packageHash(payload){return keccak256(toUtf8Bytes(canonicalPackagePayload(payload)))}
