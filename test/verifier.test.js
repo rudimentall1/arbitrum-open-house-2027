@@ -192,3 +192,16 @@ test("verifier chunks RPC log reads and fails closed on provider errors or unkno
     /RPC logs response must be an array/
   );
 });
+
+
+test("verifier error reports redact RPC path and query credentials", async () => {
+  const { sanitizeVerifierError } = await import("../public/verifier-core.js");
+  const rpcUrl = "https://rpc.example.test/v2/private-api-key?token=secret-value";
+  const safe = sanitizeVerifierError(
+    new Error(`request failed for ${rpcUrl}: token=secret-value`),
+    rpcUrl
+  );
+  assert.ok(!safe.includes("private-api-key"));
+  assert.ok(!safe.includes("secret-value"));
+  assert.ok(safe.includes("rpc.example.test"));
+});
