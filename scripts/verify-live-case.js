@@ -99,7 +99,12 @@ async function main() {
       && commits[0].packageHash.toLowerCase() === packageHash.toLowerCase()
       && commits[0].packageVersion === packageVersion);
     check(checks, "threeApprovalEvents", approvalEvents.length === 3);
-    check(checks, "finalTransitionEvent", transitions.some(x => x.to === "PORTING_COMPLETED"));
+    check(checks, "approvalEventsMatchCommittedPackage",
+      new Set(approvalEvents.map(x => x.role)).size === 3
+      && approvalEvents.every(x => x.packageHash.toLowerCase() === packageHash.toLowerCase()
+        && x.packageVersion === packageVersion));
+    check(checks, "finalTransitionEvent", transitions.some(x =>
+      x.from === "PORTING_WINDOW_OPEN" && x.to === "PORTING_COMPLETED"));
 
     const report = {
       network: "Arbitrum Sepolia", chainId: network.chainId.toString(), latestBlock: latest.number,
