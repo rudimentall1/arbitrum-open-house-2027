@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { spawn } from "node:child_process";
-import { createServer } from "node:net";\nimport { spawnSync } from "node:child_process";
+import { createServer } from "node:net";
+import { spawnSync } from "node:child_process";
 import { canonicalPackage, packageCommitment } from "../src/domain.js";
 
 let serverProcess;
