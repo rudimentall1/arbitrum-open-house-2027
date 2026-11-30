@@ -72,6 +72,9 @@ test("HTTP API serves dashboard and preview canonical bytes/hash match domain", 
   });
   assert.equal(created.status, 200);
   const c = await created.json();
+  const detail = await fetch(`${baseUrl}/api/cases/${id}`);
+  assert.equal(detail.status, 200);
+  assert.equal((await detail.json()).id, id);
 
   for (const [recordId, type] of [["e1", "LEGAL_CONTROL"], ["e2", "CUSTODIAN_CONFIRMATION"], ["e3", "SIGNED_CLIENT_INSTRUCTION"]]) {
     const response = await fetch(`${baseUrl}/api/cases/${id}/evidence`, {
