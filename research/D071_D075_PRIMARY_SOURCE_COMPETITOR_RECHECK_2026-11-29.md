@@ -13,7 +13,7 @@ A targeted web recheck of the most material competitor claims in the two remaini
    - Agent authorization model: https://github.com/google-agentic-commerce/AP2/blob/main/docs/ap2/agent_authorization.md
    - AP2 overview: https://github.com/google-agentic-commerce/AP2/blob/main/docs/index.md
 
-2. **Visa Intelligent Commerce (VIC) has network-level controls and a governed production onboarding path.** Visa's developer documentation says VIC supports agent providers, wallet providers and agent enablers; uses consumer-approved purchase instructions, agent validation and tokenized credentials; and requires approved ecosystem participation, Trusted Agent Protocol, Visa Token Service, passkeys, certification/compliance steps and Visa Agent Registry Service registration for production. This is substantial adjacent capability, not just a concept announcement.
+2. **Visa Intelligent Commerce (VIC) has network-level controls and a governed production onboarding path.** Visa's developer documentation says VIC supports agent providers, wallet providers and agent enablers; uses consumer-approved purchase instructions, agent validation and tokenized credentials; and requires approved ecosystem participation, Trusted Agent Protocol, Visa Token Service, passkeys, certification/compliance steps and Visa Agent Registry Service registration for production. This is substantial adjacent capability, not just a concept announcement. <!-- gitleaks:allow -->
    - Developer documentation: https://developer.visa.com/docs/visa-intelligent-commerce
    - Product/capability overview: https://developer.visa.com/capabilities/visa-intelligent-commerce
 
