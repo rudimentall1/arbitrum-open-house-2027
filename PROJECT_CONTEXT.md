@@ -67,8 +67,21 @@ Actual deployment, real injected-wallet signing, all three participant approvals
 - Full `PORT=3002 npm run test:all`: **24 test cases passed** (10 domain, 1 chain, 1 API, 1 wallet generator, 7 contract/golden, 4 E2E). Frontend source assertions passed; compile passed; no failures. Existing app on port 3001 was not stopped or restarted.
 - Tests use mocked browser wallet and simulated contract state. No additional live-chain transaction was sent; completed live case remains untouched.
 
-## Next
-1. Continue auditing frontend authorization and action state consistency; contract role/state protections remain authoritative.
-2. Add any remaining contract negative-path tests using a separate disposable case; never mutate the completed live case.
-3. Prepare the Buildathon demo, evidence bundle, backup recording and meaningful event-period changes.
-4. Productionization remains a separate scope: authentication/authorization, durable persistence, tenant isolation, operational monitoring, real CCP/custodian integrations, security review and compliance validation.
+## Open House demo-surface checkpoint — 30 Nov 2026
+- PR #16, `feat: Open House verifier and package diff demo`, was merged into `main` by squash merge. Merge commit: `0bd2ba48e92e732adcf07c14b22098e49532a95b`.
+- Main dashboard now links to Guided demo (`/demo.html`), Independent verifier (`/verifier.html`) and Package version diff (`/package-diff.html`).
+- CI was expanded to run on `main`, `feat/open-house-verifier-demo`, pull requests to main, and manual dispatch.
+- Full `npm run test:all` passed in GitHub Actions on the feature branch (run `46464322526`) and after merge on main (run `46464844418`). This confirms CI test execution, not hosted-site runtime behavior.
+- The completed Arbitrum Sepolia live case remains read-only. No additional transactions were sent. USDG remains a synthetic collateral denomination; no token transfer or custody integration is claimed.
+- The failure scenario and package-version stale-approval scenario are simulations and must remain explicitly labelled as such.
+
+## Remaining delivery checkpoint — 30 Nov 2026
+1. Safely publish the verified `main` version to the hosted server without interrupting the existing service on port 3001. Inspect the current process, checkout, deployment mechanism and health checks first; stage the new release separately, preserve rollback, then switch only after validation. Do not overwrite `.env.testnet`, wallet files or the protected live case.
+2. Verify the hosted dashboard, `/demo.html`, `/package-diff.html` and `/verifier.html` in a real browser. Test public RPC/CORS, bounded log scanning, JSON evidence export, chain/explorer links and both real-vs-simulation labels. Do not treat source smoke tests or mocked Playwright E2E as proof of hosted runtime behavior.
+3. Record the approximately 3-minute judge demo **in parallel with deployment and browser validation**, not afterward. Use the hosted release once it is available; capture the completed real on-chain case and independent verifier, then package v1/v2 diff and stale-approval simulation, with simulation clearly labelled. Produce a backup recording. No new transaction on the completed case.
+4. Prepare the concise judge pitch: problem, workflow, what Arbitrum verifies, what remains off-chain, package hash/version-bound approvals, stale approval rejection, and explicit boundaries (not CCP, custody, settlement, or proof of off-chain truth).
+5. Obtain and document genuine operator feedback; do not invent customer validation or market demand.
+6. Before the Feb 8–28, 2027 Buildathon, recheck official eligibility, allowed deployment networks, submission portal and exact deadline. During the event, make and document a meaningful event-period product improvement and deploy it under the official rules.
+
+## Productionization boundary
+The hosted buildathon demo is not production-ready infrastructure. Authentication/authorization, durable persistence, tenant isolation, operational monitoring, real CCP/custodian integrations, security review and compliance validation remain separate future scope.
