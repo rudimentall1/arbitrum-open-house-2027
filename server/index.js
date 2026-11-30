@@ -21,7 +21,7 @@ function caseOrThrow(id) { const value=cases.get(id); if(!value){const error=new
 function route(req, body) {
  const url=new URL(req.url,`http://${req.headers.host??"localhost"}`),parts=url.pathname.split("/").filter(Boolean);
  if(req.method==="GET"&&parts[0]==="api"&&parts[1]==="health")return{ok:true,storage:"in-memory demo only",bind:HOST};
- if(req.method==="GET"&&parts[0]==="api"&&parts[1]==="cases")return parts[2]?caseOrThrow(parts[2]):[...cases.values()];
+ if(req.method==="GET"&&parts[0]==="api"&&parts[1]==="cases"&&parts.length===2)return[...cases.values()];\n if(req.method==="GET"&&parts[0]==="api"&&parts[1]==="cases"&&parts.length===3)return caseOrThrow(parts[2]);
  if(req.method==="POST"&&url.pathname==="/api/reset"){cases.delete("case-001");return{ok:true,notice:"In-memory demo data reset"};}
  if(req.method==="POST"&&url.pathname==="/api/cases"){
   if(!body.id||!body.clientRef||!body.ccpRef||!body.deadlineAt)throw new Error("id, clientRef, ccpRef and deadlineAt are required");
