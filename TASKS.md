@@ -23,17 +23,35 @@ Read-only preflight on official public Arbitrum Sepolia RPC succeeded:
 - [x] Configure three participant role addresses and verify their Sepolia balances.
 - [x] Deploy contract to Arbitrum Sepolia; verify receipt, bytecode, caseId and all constructor participant addresses.
 - [x] Pin the deployed contract address/caseId/participants in the UI and validate them before onchain mode.
-- [ ] Real injected-wallet browser interaction on Sepolia: connect/switch roles, sign transactions, test rejection/confirmation/receipt states.
-- [ ] Full onchain lifecycle and negative paths (wrong role, missing/stale approval, duplicate commitment, exception, deadline); capture explorer evidence.
+- [x] Real injected-wallet interaction on Sepolia: connect participant wallets, sign and confirm the live testnet lifecycle transactions.
+- [x] Successful full on-chain lifecycle completed and independently verified by RPC; negative paths remain to be tested on a separate disposable case.
 - [ ] Confirm submission portal, access requirements and deadline; current terms note 28 Feb 2027 11:59 PM BRT—reconfirm before cutoff.
 - [ ] Prepare hosted/local demo, 3-minute script, backup recording, impact narrative and meaningful dated Buildathon changes.
 - [ ] Decide whether to apply separately for in-person Founder House.
 
 ## Limitations
-Contract deployment and constructor-state verification are complete; actual injected-wallet signing and full participant lifecycle are still pending. Local browser E2E is blocked until Playwright Chromium headless shell is installed (the CDN download timed out); this is an environment limitation, not a confirmed application test failure. API is unauthenticated/in-memory; demo only, not production. The contract deadline is immutable; complete the lifecycle before expiry or deploy a new case only if this one expires before testing.
+Deployment, actual injected-wallet signing, all three approvals and successful lifecycle are complete and independently verified. Negative paths remain untested. Local browser E2E is blocked until Playwright Chromium headless shell is installed (the CDN download timed out); this is an environment limitation, not a confirmed application test failure. API is unauthenticated/in-memory; demo only, not production. The deployed case is complete. Do not redeploy, reset or submit further transactions to this completed case. Use a separate disposable case for negative-path testing.
 
 
 ## Server bootstrap checkpoint — 30 Nov 2026
 - Repo clone: /opt/portamargin. npm dependencies installed. Production npm audit (--omit=dev) found 0 vulnerabilities; full dev-tree audit reports 45 issues, review before broad dependency updates.
 - Local fixes: missing wallets:testnet npm script added; Playwright port configurable with PORT; generated output ignored. Local edits and lockfile are uncommitted; git author identity is unset.
 - Domain, chain-helper, API, wallet-generator tests passed; Solidity compile and 7 contract/golden tests passed; frontend source verification passed. E2E blocked by Playwright browser/headless-shell install/CDN timeout.
+
+
+## Verified live lifecycle milestone — 30 Nov 2026
+- [x] Live case completed: `PORTING_COMPLETED` on Arbitrum Sepolia (chainId 421614).
+- [x] Contract `0x579398Cc1CadCc76669646Bb22800B53ac30274B`; case ID `0x182373e1863f053ae262765431940969e232ff79d2dd7cd975c2a47a54a2956b`.
+- [x] Package v1 committed: hash `0x15a2acee8e36a4144d9e4a60dafd0cd18ba01d6f150b6d73144aa3fbc156930a`; commit tx `0xc1a3e988d2eb96cd6871e68e89158f438d0c3cf8ec444e849b4a5aad08482186` (block 333874439).
+- [x] Defaulting Member approval: `0xc89eeaa3ecbcbd68d4d53cca16fd24a41b472625c86e7a6952eaea689fe9e180` (block 333874629).
+- [x] Replacement Member approval: `0x3670e955f7a0a263c851439ad0ae01edfab9446854941df525cbaf2acd054521` (block 333876887).
+- [x] Client approval: `0x571e30d5e740ecb8deb575ad9771dcdf6a5c594bde6b256d82c199785c1c144a` (block 333877034).
+- [x] Drill started: `0x24b746dfeb7ac94c33b936012c93e88a5ecd498d7878b506013d87ba986276dc` (block 333877195).
+- [x] Porting completed: `0xc56980e1b1a03994adbcaeb60e1a0a3a898d1379399b29953df2fafc2ad22f5d` (block 333877409).
+- [x] Direct read-only RPC verification: 12 checks passed; 7 events found (1 package commit, 3 approvals, 3 state transitions).
+- [x] Added `scripts/verify-live-case.js` and `npm run verify:live-case` for repeatable read-only verification.
+- [x] Dashboard labels distinguish the live Arbitrum Sepolia mode from local synthetic mode and identify the canonical JSON as a next-version preview, not a committed package.
+- [ ] Run the verifier and frontend checks on the target server after syncing this commit set; perform browser runtime check of the labels.
+- [ ] Test negative paths only on a separate disposable case. Do not mutate the completed live case.
+
+Evidence note: all recorded approvals and transitions are real testnet transactions. Portfolio/collateral evidence remains synthetic; no real assets were moved and this is not a production CCP/custodian integration.
