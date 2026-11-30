@@ -4,33 +4,35 @@
 Pre-default client portfolio portability readiness and cross-party drill evidence. Synthetic demonstration only. Not a CCP, custodian, legal or regulated workflow replacement, or claim that portfolio transfer actually happens.
 
 ## Architecture
-- `contracts/PortabilityCase.sol`: Ethereum-compatible Arbitrum lifecycle, three fixed participant identities, hash/version-bound approvals, deadlines, transition invariants, exceptions and events.
+- `contracts/PortabilityCase.sol`: Arbitrum lifecycle, three fixed participants, hash/version-bound approvals, deadline guards, transition invariants, exceptions and events.
 - `src/domain.js`: synthetic demo domain plus canonical JSON/Keccak package commitment.
 - `src/chain.js`: ABI and canonical package helpers shared with wallet flow.
-- `server/index.js`: loopback-bound HTTP/static demo with ephemeral process-memory state. No persistence or real authentication.
-- `public/index.html`: synthetic/onchain dashboard; onchain work requires injected participant wallet on Arbitrum Sepolia.
-- `scripts/`, `test/`, `hardhat.config.js`: deployment and local tests.
+- `server/index.js`: loopback-bound HTTP/static demo, in-memory state. No persistence or real authentication.
+- `public/index.html`: responsive synthetic/onchain dashboard, wallet-role controls and participant approvals. Onchain requires injected wallet on Arbitrum Sepolia.
+- `scripts/`, `test/`, `hardhat.config.js`: deployment, domain, chain-helper, API smoke and contract tests.
 
-## Invariants
-Canonical JSON top keys: `caseId`, `packageVersion`, `evidence`, `collateral`; version means next contract version. Object keys stable-sort recursively, record arrays sort by stringified IDs using locale-independent comparisons. Hash: Keccak-256 of UTF-8 JSON. Frontend checks bytes/hash against API preview before submitting. Contract caller must match a registered role. All roles approve current package hash+version before drill start. Operational calls require time `< deadline`, SLA evaluation at `>= deadline`. Hash proves integrity of bytes, not the truth/completeness/legality of offchain documents.
+## Canonical invariants
+Top-level JSON keys: `caseId`, `packageVersion`, `evidence`, `collateral`; packageVersion is target version. Objects recursively stable-sort keys; record arrays sort by stringified IDs with locale-independent comparator. Hash is Keccak-256 UTF-8. Browser compares canonical bytes and digest to API preview before sending contract commit. API preview may override caseId/version to align with actual deployed contract. Contract enforces participant role, all three current-hash/version approvals, and deadlines: operations strictly before deadline, SLA breach at/after deadline. Hash proves byte integrity only, not truth/completeness/legal status of offchain data.
 
 ## Open House São Paulo 2027
-Buildathon: online Feb 8–28, 2027; submitted project must be functional/demonstrable and deployed on allowed Arbitrum network under official terms. Existing code must be meaningfully improved during event; work done now is preparation, not the Buildathon contribution. Judging includes innovation, technical implementation, Arbitrum use, impact, presentation, novelty. See `docs/OPEN_HOUSE_SAO_PAULO_2027.md`; recheck live submission instructions.
+Online Buildathon Feb 8–28, 2027; submission must be functional/demonstrable and deployed on allowed Arbitrum network under official terms. Existing code must receive meaningful changes during the event; this work is preparation. Judging includes innovation, technical implementation, Arbitrum use, impact, presentation, novelty. See `docs/OPEN_HOUSE_SAO_PAULO_2027.md`; recheck submission instructions and deadline.
 
-## Commands / tools
-Node 20+, npm, ethers, Hardhat/toolbox. `npm install`; `npm run test:domain`; `npm run test:chain`; `npm run compile`; `npm run test:contracts`; `npm run verify:frontend`; `npm run test:all`; `npm run check:sepolia`; `npm run start:api`.
+## Commands
+Node 20+, npm, ethers, Hardhat/toolbox. `npm install`; `npm run test:domain`; `npm run test:chain`; `npm run test:api`; `npm run compile`; `npm run test:contracts`; `npm run verify:frontend`; `npm run test:all`; `npm run check:sepolia`; `npm run start:api`.
 
-## Sepolia deployment
-Chain 421614 only, no mainnet/assets. Env: `ARBITRUM_SEPOLIA_RPC_URL`, `DEPLOYER_PRIVATE_KEY`, `REPLACEMENT_MEMBER_ADDRESS`, `CLIENT_WALLET_ADDRESS`. Use fresh, test-only keys via secret management. The two other participant secrets are not included; never assume participant addresses imply keys are accessible. Previously pasted keys are compromised; rotate before use. Official Arbitrum Sepolia chain info: https://docs.arbitrum.io/for-devs/dev-tools-and-resources/chain-info. No RPC preflight, deployment, or lifecycle transaction has been executed.
+## Sepolia
+Chain 421614 only, no mainnet/assets. Env: `ARBITRUM_SEPOLIA_RPC_URL`, `DEPLOYER_PRIVATE_KEY`, `REPLACEMENT_MEMBER_ADDRESS`, `CLIENT_WALLET_ADDRESS`. Fresh test-only keys via secret management; previously pasted keys must not be used. The two other participant secrets are not assumed available. No RPC preflight, deployment or wallet lifecycle transaction has been performed.
 
-## State checkpoint — 30 Nov 2026
-PR #3 hardening merged: `0e74217c1e61b8c521b1a851c0459910cf2da021`; CI run #25 succeeded. PR #5 canonical parity fix merged: `18f44bac6a381d1476ce6cbcf34637ac7aca4660`; CI run #29 succeeded. The chain canonicalization helper now stringifies IDs before sorting, matching domain/browser. Regression tests compare domain and chain canonical bytes/hash for numeric IDs, Unicode IDs and nested objects; aggregate CI includes the test. Contract/domain invalid repeated-exception transitions are tested.
+## Checkpoint — 30 Nov 2026
+- PR #3 hardening merged `0e74217c1e61b8c521b1a851c0459910cf2da021`; CI #25 green.
+- PR #5 canonical parity merged `18f44bac6a381d1476ce6cbcf34637ac7aca4660`; CI #29 green.
+- PR #7 API/dashboard repair merged `a18cf9f5096cc6d0d7f47168c667a77e8bc32324`; CI runs #54/#55 green. Fixes missing HTML shell, missing approval controls, generic GET route intercepting package-preview requests, and browser/API preview caseId/version mismatch. Added HTTP smoke test with static DOM/module checks and canonical/hash parity including contract case-id/version override.
+- API smoke, domain/chain parity, Solidity compile/contracts and frontend source checks passed in CI. Actual browser runtime, cross-layer Hardhat golden test, RPC preflight, Sepolia deploy and wallet lifecycle remain unverified. Backend is demo-only.
 
-Not yet verified in this environment: API HTTP smoke, actual browser runtime, complete browser/API/contract golden vector, RPC preflight, Sepolia deployment or real test-wallet lifecycle. Backend remains memory-only and unauthenticated; not production-ready.
-
-## Next steps
-1. Run API HTTP/static-route smoke test and inspect browser runtime behavior.
-2. Finish browser/API/contract canonical golden-vector checks.
-3. Deploy to Arbitrum Sepolia with fresh test-only keys and three distinct participant wallets; verify receipt, code, constructor state and source.
-4. Execute successful full lifecycle and denial/failure paths, capture explorer evidence.
-5. Rehearse short judge-facing demo and make a meaningful documented increment during the official Buildathon.
+## Next
+1. Inspect merged main and ensure PR #7 files are present.
+2. Run local Hardhat golden test across domain/chain/browser/API and contract commit.
+3. Browser runtime smoke on desktop/mobile with wallet-provider mock or actual test wallets.
+4. RPC preflight and testnet deploy with fresh test keys.
+5. Full lifecycle and negative paths; capture explorer proof.
+6. Build demo and dated Buildathon changes.
