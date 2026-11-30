@@ -1593,3 +1593,40 @@ Begin one bounded, issue-driven Arbitrum operational-problem discovery pass from
 
 ### Next step
 Stop this product stream. Do not manufacture D-088 from another generic category. The next valid move is a genuinely different market/problem with a named reachable buyer and a costly recurring workflow, or new primary buyer evidence that invalidates a recorded NO-GO. No outreach without explicit permission.
+
+
+---
+
+# Security hardening checkpoint — 30 November 2026
+
+## Implemented on branch `security/adversarial-contract-suite`
+
+- Added `test/security/PortabilityCase.security.js` with adversarial local Hardhat tests for constructor zero/duplicate values, role separation, outsider access, empty/duplicate commitments, stale hash/version, approval invalidation after package mutation, missing approvals, deadline equality, deadline evaluation, invalid transitions, terminal states and exception handling.
+- Added `npm run test:security` and included it in `npm run test:all`.
+- CI now uses `npm ci` (lockfile-respecting install), runs `npm audit --omit=dev`, and triggers on pushes to `main`, `feat/**`, and `security/**`, plus pull requests targeting `main` and manual dispatch.
+- Added root `SECURITY.md` with security scope, test coverage, residual risks and severity-based response policy.
+- PR #17 opened: https://github.com/rudimentall1/portamargin/pull/17
+
+## Safety and scope
+
+- All new contract tests deploy local Hardhat fixtures only.
+- No transaction was sent to Arbitrum Sepolia.
+- The completed live case remains untouched and must remain read-only.
+- No claim of independent audit, formal verification, penetration test or production readiness is made.
+- The API remains unauthenticated and in-memory demo-only; do not expose it as a production service or use real financial/customer data.
+
+## Verification status at checkpoint update
+
+- GitHub Actions run 46470350255 started for head `924aaa9e6f8067bf77fa528394a718118aee327a`.
+- Run was still `in_progress` at the time this checkpoint was written. Do not claim the new security suite or dependency audit passed until this run completes.
+- Local execution was not available through this GitHub-only session; rely on CI output for execution evidence.
+- PR #17 is open and must not be merged until the CI result and any test failures are reviewed.
+
+## Next steps
+
+1. Inspect CI run 46470350255. Fix any failing test/audit issue and rerun the complete workflow.
+2. Review contract and API security boundaries for additional findings; prioritize actual exploitability over adding superficial test counts.
+3. Add a dedicated verifier negative-path suite (wrong chain/contract/case, malformed RPC response) and frontend XSS/escaping checks after inspecting the current verifier/frontend code.
+4. Add secret scanning and Solidity static analysis only after selecting pinned, maintained tooling and reviewing its output; do not blindly add noisy gates.
+5. Merge PR #17 only after green CI and review. Keep production claims limited to the evidence actually generated.
+
