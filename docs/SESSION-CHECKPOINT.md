@@ -1,3 +1,69 @@
+# Session checkpoint — 30 November 2026 (PortaMargin Open House demo readiness)
+
+## Current project truth (supersedes the stale D-089 status below for this buildathon implementation)
+
+- Product in the current repository README: **verifiable emergency collateral transfer coordination on Arbitrum**. It coordinates approvals for an identical collateral/position package; it does not transfer assets.
+- This is a synthetic demo MVP, not a CCP, custodian, settlement engine, legal assurance product or production-ready service.
+- Sensitive evidence remains off-chain. Arbitrum anchors package fingerprints/versions, role-gated approvals, deadlines, lifecycle transitions and event history.
+- The completed Arbitrum Sepolia live case is immutable for demo purposes: **do not reset, modify, reuse or send any further transactions to it**.
+- USDG remains a synthetic collateral denomination; no real token balance/transfer integration is claimed.
+- Keep REAL and SIMULATION boundaries explicit. The completed Sepolia lifecycle is real on-chain history; failure and package-v2/stale-approval paths are simulations and must not send transactions.
+
+## Completed and verified
+
+- Dashboard links to the guided demo, package diff and independent verifier are present.
+- PR #16 was merged into `main`; merge commit: `0bd2ba48e92e732adcf07c14b22098e49532a95b`.
+- CI ran successfully on the feature branch (run **46464322526**) and on the merged `main` commit (run **46464844418**).
+- The full `npm run test:all` pipeline passed in GitHub Actions. It covers the project test suites, Solidity compilation/contract tests, frontend source checks and Playwright E2E.
+- README documents the judge-facing sequence: guided story → package diff → independent verifier.
+- Current `main` HEAD was checked through GitHub and matches the merge commit above.
+
+## Remaining work — submission/demo readiness
+
+### P0 — hosted runtime and browser verification
+1. Inspect the existing server deployment before changing anything: current process, working directory, service manager, port, git state, deployment method and logs.
+2. Preserve the current live service. Stage the `main` commit in a separate release directory, install with the lockfile (`npm ci`), run required checks and smoke tests there, then perform a controlled switch/restart only after the candidate is healthy. Keep a rollback path. Do not overwrite the live working tree or stop the existing process during preparation.
+3. Verify the deployed commit SHA equals `0bd2ba48e92e732adcf07c14b22098e49532a95b`.
+4. In a real browser, verify the dashboard and all three linked pages: guided demo, package diff and independent verifier. Exercise the verifier against the public Arbitrum Sepolia RPC; check CORS, bounded log scanning, lifecycle/events, JSON evidence export and explorer links. Record any RPC/browser limitation rather than masking it.
+
+### P0 — backup demo video, performed in parallel with deployment and browser checks
+1. Record the video while the staged/hosted candidate is being deployed and checked; video is **not** a later sequential phase.
+2. Target length: about 3 minutes. Show the problem and product boundary; dashboard navigation; the completed real Sepolia lifecycle; independent RPC verification and evidence export; package v1→v2 diff; stale-approval rejection/failure simulation.
+3. Clearly label real on-chain evidence versus simulated scenarios. Do not imply that simulated flows generated transactions or that PortaMargin moves collateral.
+4. Save the original recording and a final judge-ready export; verify playback, audio, legibility and that all displayed URLs/claims are accurate.
+
+### P1 — submission package
+- Prepare a concise ~3-minute spoken pitch aligned with the actual demo.
+- Prepare a backup recording and a short run-of-show so the presentation does not depend on a live RPC behaving perfectly.
+- Recheck event dates/submission rules and the requirement for meaningful commits in the official buildathon window (reported as 8–28 February 2027); verify against the official current rules before relying on it.
+- Operator validation/customer conversations are not yet confirmed. Do not invent customer traction, buyer interviews, WTP or pilot claims. Treat them as a separate validation task, not as evidence already achieved.
+
+## Known limitations / blockers
+
+- Hosted deployment of the merged `main` commit is **not yet confirmed**.
+- Public browser runtime verification of all pages and RPC/CORS behavior is **not yet confirmed**.
+- Demo video and final pitch are **not yet recorded/prepared**.
+- Previous session reported the remote server/Desktop Commander connection unavailable. Recheck connectivity; do not infer current server state from historical process details.
+- CI success proves the tested commit passed the automated pipeline; it does not prove the hosted site works.
+- No new smart-contract feature is required for the immediate demo-readiness objective unless runtime verification reveals a concrete blocker.
+
+## Exact next step
+
+Re-establish access to the existing server and inspect the deployment without modifying or stopping the running service. In parallel, prepare the browser verification checklist and recording setup. Then stage the exact `main` commit in isolation and begin the hosted smoke test plus video recording. Report actual server/browser/video results separately.
+
+## Git and verification record
+
+- Repository: `rudimentall1/portamargin`.
+- Branch: `main`.
+- HEAD: `0bd2ba48e92e732adcf07c14b22098e49532a95b`.
+- PR: [#16](https://github.com/rudimentall1/portamargin/pull/16), merged.
+- Feature CI: [run 46464322526](https://github.com/rudimentall1/portamargin/actions/runs/46464322526), success.
+- Main CI: [run 46464844418](https://github.com/rudimentall1/portamargin/actions/runs/46464844418), success.
+- No deployment, live browser test or video recording is claimed in this checkpoint update.
+- This checkpoint is documentation-only; no application code or dependencies changed.
+
+---
+
 # Session checkpoint — 29 November 2026 (D-089 PortaMargin)
 
 ## Canonical decision
