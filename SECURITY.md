@@ -55,3 +55,12 @@ The first full-history Gitleaks prototype scan reported three `generic-api-key` 
 - Initial full-history scan reported three generic-api-key false positives in two documentation lines. Those exact historical fingerprints were allowlisted, one current prose line was marked with the documented inline allow directive, and checkpoint wording was simplified. No broad path or rule exclusion was introduced.
 - Final scan run **46474606481** succeeded: **898 commits scanned**, followed by a successful working-tree scan; both reported **no leaks found**. Reports were uploaded as artifact **15404039194**.
 - A clean scan does not guarantee that credentials were never exposed outside the scanned Git refs or in external systems. Any confirmed exposed credential must be rotated.
+
+
+## Full-history secret scanning
+
+- Gitleaks 8.30.1 runs from a digest-pinned Linux/amd64 container on pull requests, main/security pushes and a weekly schedule.
+- CI scans all commits reachable from all refs with `--all --full-history` and separately scans the current working tree. Output is redacted; SARIF reports are retained as a short-lived artifact.
+- Initial full-history scan reported three generic-api-key false positives in two documentation lines. Those exact historical fingerprints were allowlisted, one current prose line was marked with the documented inline allow directive, and checkpoint wording was simplified. No broad path or rule exclusion was introduced.
+- Final scan run **46474606481** succeeded: **898 commits scanned**, followed by a successful working-tree scan; both reported **no leaks found**. Reports were uploaded as artifact **15404039194**.
+- A clean scan does not guarantee that credentials were never exposed outside the scanned Git refs or in external systems. Any confirmed exposed credential must be rotated.
