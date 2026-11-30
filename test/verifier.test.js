@@ -160,6 +160,10 @@ test("verifier pins the deployment block and detects incomplete successful lifec
   assert.equal(validateLifecycleEvidence(complete.slice(0, 3), {
     packageHash, packageVersion: 1
   }).approvalHistoryComplete, false);
+  const emptyHistory = validateLifecycleEvidence([], { packageHash, packageVersion: 1 });
+  assert.equal(emptyHistory.commitHistoryComplete, false);
+  assert.equal(emptyHistory.approvalHistoryComplete, false);
+  assert.equal(emptyHistory.lifecycleTransitionsComplete, false);
 });
 
 test("verifier chunks RPC log reads and fails closed on provider errors or unknown events", async () => {
@@ -179,6 +183,8 @@ test("verifier chunks RPC log reads and fails closed on provider errors or unkno
   const parsed = await fetchVerifiedLogs(provider, address, 10, 14, log => ({ name: "MockEvent", blockNumber: log.blockNumber }), 2);
   assert.deepEqual(calls.map(x => [x.fromBlock, x.toBlock]), [[10, 11], [12, 13], [14, 14]]);
   assert.deepEqual(parsed.map(x => x.parsed.name), ["MockEvent", "MockEvent", "MockEvent"]);
+  const empty = await fetchVerifiedLogs({ getLogs: async () => [] }, address, 10, 10, () => ({}), 2);
+  assert.deepEqual(empty, []);
 
   await assert.rejects(
     () => fetchVerifiedLogs({ getLogs: async () => { throw new Error("rate limited"); } }, address, 10, 11, () => ({}), 2),
