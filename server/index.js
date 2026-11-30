@@ -65,6 +65,7 @@ function serveStatic(req,res){
 }
 createServer(async(req,res)=>{
  if(req.method==="OPTIONS"){res.writeHead(204);return res.end();}
+ if(req.method==="GET"&&req.url==="/favicon.ico"){res.writeHead(204);return res.end();}
  if(req.method==="GET"&&!req.url.startsWith("/api/")&&serveStatic(req,res))return;
  try{const body=req.method==="POST"?await readBody(req):{};json(res,200,route(req,body));}
  catch(error){json(res,error.status??400,{error:error.message});}
