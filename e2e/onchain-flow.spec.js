@@ -153,4 +153,22 @@ test('onchain controls block non-authorized roles before transaction attempts', 
   await page.locator('#connect').click();
   await expect(page.locator('#identity')).toContainText('DEFAULTING_MEMBER');
   await expect(page.locator('#commit')).toBeEnabled();
+  await expect(page.locator('#drill')).toBeDisabled();
+
+  await page.evaluate(()=>window.ethereum.setAccount(1));
+  await page.locator('#connect').click();
+  await expect(page.locator('#identity')).toContainText('REPLACEMENT_MEMBER');
+  await expect(page.locator('#commit')).toBeDisabled();
+  await expect(page.locator('#drill')).toBeDisabled();
+
+  await page.evaluate(()=>{window.__pmNegative.state=1;window.__pmNegative.approvals=[true,true,true];});
+  await page.locator('#connect').click();
+  await expect(page.locator('#drill')).toBeEnabled();
+  await expect(page.locator('#complete')).toBeDisabled();
+
+  await page.evaluate(()=>window.ethereum.setAccount(3));
+  await page.locator('#connect').click();
+  await expect(page.locator('#drill')).toBeDisabled();
+  await expect(page.locator('#complete')).toBeDisabled();
+  await expect(page.locator('#exception')).toBeDisabled();
 });
