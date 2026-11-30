@@ -40,17 +40,19 @@ Open `http://127.0.0.1:3000`. The API binds to loopback and stores ephemeral dem
 Payload keys: `caseId`, `packageVersion`, `evidence`, `collateral`; version is target contract version. Object keys recursively sort, records sort by stringified ID using locale-independent comparator, and commitment is Keccak-256 of UTF-8 canonical JSON. Browser sends exact onchain records to API preview and checks bytes/hash before contract submission. A hash proves byte identity, not truth or legal status of offchain evidence.
 
 ## Arbitrum Sepolia
-Use chain ID `421614` only; no mainnet or real assets. Deployment requires three distinct test wallets and test ETH. Use fresh test-only keys in environment variables or secret manager; do not reuse previously disclosed keys.
+Use chain ID `421614` only; no mainnet or real assets. Deployment requires three distinct test wallets and test ETH. Use fresh test-only keys; do not reuse previously disclosed keys.
+
+Generate three fresh local wallets (defaulting member, replacement member, client). The generator writes a shell environment file and JSON with private keys, both mode `0600` and git-ignored:
 
 ```sh
-export ARBITRUM_SEPOLIA_RPC_URL="https://sepolia-rollup.arbitrum.io/rpc"
-export DEPLOYER_PRIVATE_KEY="<fresh-testnet-key>"
-export REPLACEMENT_MEMBER_ADDRESS="0x..."
-export CLIENT_WALLET_ADDRESS="0x..."
+npm run wallets:testnet
+source .env.testnet
 npm run check:sepolia
 npm run compile
 npm run deploy:sepolia
 ```
+
+Fund all three addresses with Arbitrum Sepolia test ETH before deploying and signing participant approvals. The generated environment file includes the participant private keys for importing into test wallets; keep it private and delete it when the test is complete. Public RPC URL: `https://sepolia-rollup.arbitrum.io/rpc`.
 
 After deployment, inspect contract address/receipt, configure dashboard, execute full lifecycle and capture explorer evidence.
 
