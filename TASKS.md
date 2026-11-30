@@ -20,9 +20,9 @@ Read-only preflight on official public Arbitrum Sepolia RPC succeeded:
 - participant addresses/balances not checked because no wallet addresses were configured.
 
 ## Remaining delivery gates
-- [ ] Generate fresh test-only wallets using `npm run wallets:testnet`; source `.env.testnet`.
-- [ ] Fund all three role addresses with test ETH; rerun `npm run check:sepolia` to report balances.
-- [ ] Deploy contract to Arbitrum Sepolia and verify address, receipt, code, constructor state, participants and explorer.
+- [x] Configure three participant role addresses and verify their Sepolia balances.
+- [x] Deploy contract to Arbitrum Sepolia; verify receipt, bytecode, caseId and all constructor participant addresses.
+- [x] Pin the deployed contract address/caseId/participants in the UI and validate them before onchain mode.
 - [ ] Real injected-wallet browser interaction on Sepolia: connect/switch roles, sign transactions, test rejection/confirmation/receipt states.
 - [ ] Full onchain lifecycle and negative paths (wrong role, missing/stale approval, duplicate commitment, exception, deadline); capture explorer evidence.
 - [ ] Confirm submission portal, access requirements and deadline; current terms note 28 Feb 2027 11:59 PM BRT—reconfirm before cutoff.
@@ -30,4 +30,10 @@ Read-only preflight on official public Arbitrum Sepolia RPC succeeded:
 - [ ] Decide whether to apply separately for in-person Founder House.
 
 ## Limitations
-All CI suites pass, including Chromium desktop/mobile synthetic and mock-wallet lifecycle UI. Live RPC read-only preflight is verified, but no actual wallet signing, contract deployment or participant-wallet lifecycle on a real network has occurred. API is unauthenticated/in-memory; demo only, not production. Previously exposed private keys must not be used.
+Contract deployment and constructor-state verification are complete; actual injected-wallet signing and full participant lifecycle are still pending. Local browser E2E is blocked until Playwright Chromium headless shell is installed (the CDN download timed out); this is an environment limitation, not a confirmed application test failure. API is unauthenticated/in-memory; demo only, not production. The contract deadline is immutable; complete the lifecycle before expiry or deploy a new case only if this one expires before testing.
+
+
+## Server bootstrap checkpoint — 30 Nov 2026
+- Repo clone: /opt/portamargin. npm dependencies installed. Production npm audit (--omit=dev) found 0 vulnerabilities; full dev-tree audit reports 45 issues, review before broad dependency updates.
+- Local fixes: missing wallets:testnet npm script added; Playwright port configurable with PORT; generated output ignored. Local edits and lockfile are uncommitted; git author identity is unset.
+- Domain, chain-helper, API, wallet-generator tests passed; Solidity compile and 7 contract/golden tests passed; frontend source verification passed. E2E blocked by Playwright browser/headless-shell install/CDN timeout.
