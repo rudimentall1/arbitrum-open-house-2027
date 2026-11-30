@@ -2,7 +2,7 @@
 
 ## Scope
 
-PortaMargin is a synthetic testnet demonstration of multi-party package commitments and lifecycle coordination. It is not production financial infrastructure, a custodian, CCP, settlement system, identity provider, or legal source of truth. The HTTP demo API is unauthenticated and stores state in process memory; do not expose it to untrusted users or connect real customer/financial data.
+PortaMargin is a synthetic testnet demonstration of multi-party package commitments and lifecycle coordination. It is not production financial infrastructure, a custodian, CCP, settlement system, identity provider, or legal source of truth. The HTTP demo API remains unauthenticated and stores state in process memory; it is bound to 127.0.0.1 only. It now rejects browser Origin values outside the matching loopback origin, accepts only JSON POST bodies, caps request bodies at 100 KB and demo cases at 100, applies request timeouts, and sends baseline anti-framing/referrer/content-sniffing headers. These are local-demo safeguards, not authentication or production access control. Do not expose it to untrusted users or connect real customer/financial data.
 
 The completed Arbitrum Sepolia live case is read-only for this project. Security tests deploy fresh local Hardhat fixtures. They must never reset, mutate, or submit transactions to the completed live case.
 
@@ -26,7 +26,7 @@ The suite is included in `npm run test:all` and CI. CI installs exactly from `pa
 ## Important limits and open risks
 
 - These are project-authored tests, not an independent audit or proof of correctness.
-- The API has no authentication/authorization boundary, durable storage, tenant isolation, rate limiting, or production operational controls. Keep it demo-only and loopback-bound.
+- The API has no user authentication, durable storage, tenant isolation, distributed rate limiting, or production operational controls. Its actor/role values are caller-supplied demo inputs, not verified identities. Keep it demo-only and loopback-bound; do not proxy it publicly.
 - The contract records package fingerprints and workflow assertions; a hash does not prove that off-chain source data is true, complete, legally valid, or authorized.
 - The browser verifier pins the expected Arbitrum Sepolia contract address and case ID, validates RPC log response shape/address/block range, rejects unknown event signatures from the pinned contract, and redacts RPC URL paths and query strings from exported evidence.
 - The dashboard URL-encodes RPC-derived transaction hashes before placing them in explorer link paths; dynamic event labels and actor values remain HTML-escaped. It still depends on the selected RPC provider; a malicious or faulty provider can misreport state or omit logs. Cross-check critical evidence through a second independent provider.

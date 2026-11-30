@@ -1,6 +1,6 @@
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
-import { extname, join, resolve } from "node:path";
+import { extname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { addCollateral, addEvidence, approve, canonicalPackage, commitPackage, completePorting, createCase, evaluateDeadline, packageCommitment, raiseException, runReadinessChecks, startDrill } from "../src/domain.js";
 
@@ -8,14 +8,77 @@ const PORT = Number(process.env.PORT ?? 3000);
 const HOST = "127.0.0.1";
 const PUBLIC_DIR = resolve(fileURLToPath(new URL("../public", import.meta.url)));
 const cases = new Map();
-const json = (res, status, payload) => { res.writeHead(status, { "content-type": "application/json; charset=utf-8", "x-content-type-options": "nosniff" }); res.end(JSON.stringify(payload)); };
-function readBody(req) {
- return new Promise((resolveBody, reject) => {
-  let body = "";
-  req.on("data", (chunk) => { body += chunk; if (body.length > 100_000) { reject(new Error("Request body too large")); req.destroy(); } });
-  req.on("end", () => { try { resolveBody(body ? JSON.parse(body) : {}); } catch { reject(new Error("Invalid JSON")); } });
-  req.on("error", reject);
- });
+const MAX_BODY_BYTES = 100_000;
+const MAX_CASES = 100;
+const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
+function securityHeaders() {
+ return {
+  "x-content-type-options": "nosniff",
+  "x-frame-options": "DENY",
+  "referrer-policy": "no-referrer",
+  "permissions-policy": "camera=(), microphone=(), geolocation=()",
+  "cache-control": "no-store"
+ };
+}
+const json = (res, status, payload) => {
+ res.writeHead(status, { ...securityHeaders(), "content-type": "application/json; charset=utf-8" });
+ res.end(JSON.stringify(payload));
+};
+function isAllowedBrowserOrigin(req) {
+ const origin = req.headers.origin;
+ if (!origin) return true;
+ try {
+  const originUrl = new URL(origin);
+  const requestHost = req.headers.host;
+  if (!requestHost) return false;
+  const hostUrl = new URL(`http://${requestHost}`);
+  return originUrl.protocol === "http:"
+   && LOOPBACK_HOSTS.has(originUrl.hostname)
+   && LOOPBACK_HOSTS.has(hostUrl.hostname)
+   && originUrl.host.toLowerCase() === hostUrl.host.toLowerCase();
+ } catch {
+  return false;
+}
+}
+async function readBody(req) {
+ const declaredLength = Number(req.headers["content-length"] ?? 0);
+ if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) {
+  req.resume();
+  const error = new Error("Request body too large");
+  error.status = 413;
+  throw error;
+ }
+ const chunks = [];
+ let size = 0;
+ let tooLarge = false;
+ for await (const chunk of req) {
+  size += chunk.length;
+  if (size > MAX_BODY_BYTES) {
+   tooLarge = true;
+   chunks.length = 0;
+   continue;
+  }
+  if (!tooLarge) chunks.push(chunk);
+ }
+ if (tooLarge) {
+  const error = new Error("Request body too large");
+  error.status = 413;
+  throw error;
+ }
+ let body;
+ try {
+  body = chunks.length ? JSON.parse(Buffer.concat(chunks).toString("utf8")) : {};
+ } catch {
+  const error = new Error("Invalid JSON");
+  error.status = 400;
+  throw error;
+ }
+ if (!body || typeof body !== "object" || Array.isArray(body)) {
+  const error = new Error("JSON request body must be an object");
+  error.status = 400;
+  throw error;
+ }
+ return body;
 }
 function caseOrThrow(id) { const value=cases.get(id); if(!value){const error=new Error("Case not found");error.status=404;throw error;} return value; }
 function route(req, body) {
@@ -33,6 +96,7 @@ function route(req, body) {
  if(req.method==="POST"&&url.pathname==="/api/cases"){
   if(!body.id||!body.clientRef||!body.ccpRef||!body.deadlineAt)throw new Error("id, clientRef, ccpRef and deadlineAt are required");
   if(cases.has(body.id))throw new Error("Case already exists");
+  if(cases.size>=MAX_CASES){const error=new Error("Demo case limit reached");error.status=429;throw error;}
   const value=createCase({...body,defaultingMember:body.defaultingMember??"member:alpha",replacementMember:body.replacementMember??"member:beta"});
   cases.set(value.id,value);return value;
  }
@@ -58,15 +122,49 @@ function route(req, body) {
  throw new Error("Route not found");
 }
 function serveStatic(req,res){
- const requested=req.url==="/"?"index.html":req.url.slice(1),file=resolve(join(PUBLIC_DIR,requested));
- if(!file.startsWith(`${PUBLIC_DIR}/`)||!existsSync(file)||!statSync(file).isFile())return false;
+ let pathname;
+ try {
+  pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+ } catch {
+  return false;
+ }
+ const requested = pathname === "/" ? "index.html" : pathname.slice(1);
+ const file = resolve(PUBLIC_DIR, requested);
+ const relativePath = relative(PUBLIC_DIR, file);
+ if (!relativePath || relativePath.startsWith("..") || isAbsolute(relativePath)) return false;
+ if (!existsSync(file) || !statSync(file).isFile()) return false;
  const types={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8"};
- res.writeHead(200,{"content-type":types[extname(file)]??"application/octet-stream","x-content-type-options":"nosniff"});createReadStream(file).pipe(res);return true;
+ res.writeHead(200, {...securityHeaders(), "content-type":types[extname(file)]??"application/octet-stream"});
+ createReadStream(file).pipe(res);
+ return true;
 }
-createServer(async(req,res)=>{
- if(req.method==="OPTIONS"){res.writeHead(204);return res.end();}
- if(req.method==="GET"&&req.url==="/favicon.ico"){res.writeHead(204);return res.end();}
- if(req.method==="GET"&&!req.url.startsWith("/api/")&&serveStatic(req,res))return;
- try{const body=req.method==="POST"?await readBody(req):{};json(res,200,route(req,body));}
- catch(error){json(res,error.status??400,{error:error.message});}
-}).listen(PORT,HOST,()=>console.log(`PortaMargin local synthetic demo listening on http://${HOST}:${PORT}`));
+const server = createServer(async(req,res)=>{
+ if (!isAllowedBrowserOrigin(req)) return json(res,403,{error:"Origin not allowed"});
+ if (req.method === "OPTIONS") {
+  res.writeHead(405, {...securityHeaders(), "allow":"GET, POST"});
+  return res.end();
+ }
+ if(req.method==="GET"&&new URL(req.url,"http://localhost").pathname==="/favicon.ico"){
+  res.writeHead(204,securityHeaders());
+  return res.end();
+ }
+ if(req.method==="GET"&&!new URL(req.url,"http://localhost").pathname.startsWith("/api/")){
+  if (serveStatic(req,res)) return;
+  return json(res,404,{error:"Not found"});
+ }
+ try {
+  let body = {};
+  if (req.method === "POST") {
+   const contentType = String(req.headers["content-type"] ?? "").split(";")[0].trim().toLowerCase();
+   if (contentType !== "application/json") return json(res,415,{error:"Content-Type must be application/json"});
+   body = await readBody(req);
+  }
+  json(res,200,route(req,body));
+ } catch(error) {
+  json(res,error.status??400,{error:error.message});
+ }
+});
+server.requestTimeout = 15_000;
+server.headersTimeout = 10_000;
+server.keepAliveTimeout = 5_000;
+server.listen(PORT,HOST,()=>console.log(`PortaMargin local synthetic demo listening on http://${HOST}:${PORT}`));

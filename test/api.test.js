@@ -125,3 +125,86 @@ test("HTTP API serves dashboard and preview canonical bytes/hash match domain", 
   });
   assert.equal(invalidPreview.status, 400);
 });
+
+
+test("API rejects browser requests from non-loopback origins before route execution", async () => {
+  const response = await fetch(`${baseUrl}/api/cases`, {
+    method: "POST",
+    headers: {
+      origin: "https://attacker.example",
+      "content-type": "text/plain"
+    },
+    body: JSON.stringify({
+      id: "csrf-attempt",
+      clientRef: "ATTACKER",
+      ccpRef: "ATTACKER",
+      deadlineAt: new Date(Date.now() + 3600000).toISOString()
+    })
+  });
+  assert.equal(response.status, 403);
+  const lookup = await fetch(`${baseUrl}/api/cases/csrf-attempt`);
+  assert.equal(lookup.status, 404);
+});
+
+test("API accepts same-origin JSON writes but rejects non-JSON POST bodies", async () => {
+  const origin = baseUrl;
+  const rejected = await fetch(`${baseUrl}/api/cases`, {
+    method: "POST",
+    headers: { origin, "content-type": "text/plain" },
+    body: JSON.stringify({
+      id: "wrong-content-type",
+      clientRef: "CLIENT",
+      ccpRef: "CCP",
+      deadlineAt: new Date(Date.now() + 3600000).toISOString()
+    })
+  });
+  assert.equal(rejected.status, 415);
+
+  const accepted = await fetch(`${baseUrl}/api/cases`, {
+    method: "POST",
+    headers: { origin, "content-type": "application/json" },
+    body: JSON.stringify({
+      id: "same-origin-case",
+      clientRef: "CLIENT",
+      ccpRef: "CCP",
+      deadlineAt: new Date(Date.now() + 3600000).toISOString()
+    })
+  });
+  assert.equal(accepted.status, 200);
+});
+
+test("API enforces request body size and JSON object shape", async () => {
+  const oversized = await fetch(`${baseUrl}/api/cases`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ payload: "x".repeat(110_000) })
+  });
+  assert.equal(oversized.status, 413);
+
+  const arrayBody = await fetch(`${baseUrl}/api/cases`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify([])
+  });
+  assert.equal(arrayBody.status, 400);
+});
+
+test("API and static responses include baseline browser security headers", async () => {
+  const api = await fetch(`${baseUrl}/api/health`);
+  assert.equal(api.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(api.headers.get("x-frame-options"), "DENY");
+  assert.equal(api.headers.get("referrer-policy"), "no-referrer");
+  assert.equal(api.headers.get("cache-control"), "no-store");
+
+  const page = await fetch(baseUrl);
+  assert.equal(page.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(page.headers.get("x-frame-options"), "DENY");
+  assert.equal(page.headers.get("referrer-policy"), "no-referrer");
+});
+
+
+test("static file server rejects encoded traversal outside the public directory", async () => {
+  const response = await fetch(`${baseUrl}/..%2fserver%2findex.js`);
+  assert.equal(response.status, 404);
+  assert.match(response.headers.get("content-type") ?? "", /application\/json/);
+});
