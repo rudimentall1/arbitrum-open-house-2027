@@ -1678,3 +1678,6 @@ Stop this product stream. Do not manufacture D-088 from another generic category
 - Added tests for wrong chain/address/case, malformed logs, wrong-contract logs, out-of-range logs, insecure RPC URLs and endpoint-secret redaction.
 - These checks cannot prove that an RPC provider returned a complete event history. Independent cross-provider verification remains required for high-confidence evidence.
 - The live Arbitrum Sepolia case remains read-only. No on-chain transaction was sent.
+
+- Dashboard security follow-up: RPC-derived transaction hashes are URL-encoded before insertion into explorer link paths; added a regression assertion for the unsafe raw interpolation pattern.
+- The verifier now fails closed on unknown event signatures from the pinned contract instead of silently ignoring them.
