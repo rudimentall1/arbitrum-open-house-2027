@@ -6,7 +6,7 @@
 Online Buildathon planned 8–28 February 2027; Founder House is separate and in person. Reconfirm official terms, eligibility and deadline before submission. See [execution plan](docs/OPEN_HOUSE_SAO_PAULO_2027.md) and [official terms](https://openhouse.arbitrum.io/sao_paulo_version_open_house_buildathon_terms_and_conditions.pdf).
 
 ## Current development
-Merged PRs #3, #5, #7, #8, #9, #10 and #12: lifecycle hardening, canonical sorting, dashboard/API repairs, cross-layer golden commitment, desktop/mobile Chromium E2E, mock-wallet lifecycle E2E, and fresh test-wallet generator. **CI is green.** Mock-wallet browser tests do not represent real wallet signing or deployed transactions.
+Merged PRs #3, #5, #7, #8, #9, #10, #12 and #14: lifecycle hardening, canonical sorting, dashboard/API repairs, cross-layer golden commitment, desktop/mobile Chromium E2E, mock-wallet lifecycle E2E, fresh wallet generator and read-only RPC preflight. **CI is green.** Mock-wallet browser tests do not represent real wallet signing or deployed transactions.
 
 See `PROJECT_CONTEXT.md` and `TASKS.md` for delivery status.
 
@@ -42,10 +42,13 @@ npm run deploy:sepolia
 
 The generator writes .env.testnet and .portamargin-test-wallets.json with permissions 0600; both are git-ignored. Do not share/commit them or reuse previously exposed keys. Fund all three role addresses with test ETH before deploying and signing approvals. [Official Arbitrum RPC and faucet list](https://docs.arbitrum.io/chain-info). The [Alchemy Arbitrum Sepolia faucet](https://www.alchemy.com/faucets/arbitrum-sepolia) currently lists 0.1 test ETH per 24 hours but eligibility requires mainnet balance/activity; if unavailable, use another faucet from official network docs.
 
+Live read-only preflight was verified in CI: chainId 421614, latest block 333857820 (block age 1 second), gas price 20,000,000 wei. No test wallets/balances or contract deployment yet.
+
 After deployment, inspect contract address/receipt, configure dashboard, execute full lifecycle and capture explorer evidence.
 
 ## Remaining
-- Live RPC preflight and testnet deployment.
+- Generate and fund fresh test wallets; balance preflight.
+- Testnet deployment and contract verification.
 - Real injected-wallet browser interaction (connect/switch/sign/reject/receipt).
 - Successful three-party lifecycle and negative paths.
 - Explorer evidence and rehearsed demo/backup recording.
