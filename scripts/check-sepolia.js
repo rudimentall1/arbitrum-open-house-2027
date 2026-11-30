@@ -13,7 +13,11 @@ if (!latest) throw new Error("RPC returned no latest block");
 const feeData = await provider.getFeeData();
 const now = Math.floor(Date.now() / 1000);
 const participants = [];
-if (process.env.DEPLOYER_PRIVATE_KEY) participants.push({ role: "defaultingMember", address: new Wallet(process.env.DEPLOYER_PRIVATE_KEY).address });
+if (process.env.DEFAULTING_MEMBER_ADDRESS) {
+  participants.push({ role: "defaultingMember", address: getAddress(process.env.DEFAULTING_MEMBER_ADDRESS) });
+} else if (process.env.DEPLOYER_PRIVATE_KEY) {
+  participants.push({ role: "defaultingMember", address: new Wallet(process.env.DEPLOYER_PRIVATE_KEY).address });
+}
 if (process.env.REPLACEMENT_MEMBER_ADDRESS) participants.push({ role: "replacementMember", address: getAddress(process.env.REPLACEMENT_MEMBER_ADDRESS) });
 if (process.env.CLIENT_WALLET_ADDRESS) participants.push({ role: "client", address: getAddress(process.env.CLIENT_WALLET_ADDRESS) });
 if (participants.length === 3 && new Set(participants.map(p => p.address.toLowerCase())).size !== 3) throw new Error("Configured participant addresses must be distinct");
