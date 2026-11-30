@@ -41,3 +41,8 @@ The suite is included in `npm run test:all` and CI. CI installs exactly from `pa
 - **Low/Informational:** record and prioritize without claiming that the system is audited.
 
 A green CI run means only that the configured automated checks passed for that commit. It is not a security certification.
+
+
+## Secret scanner triage
+
+The first full-history Gitleaks prototype scan reported three `generic-api-key` matches in prose, not credentials: the security test inventory in `docs/SESSION-CHECKPOINT.md` and the official product name “Visa Token Service” in a competitor research note. The matched lines contain no API keys, passwords, tokens or credential material. The checkpoint wording was simplified, the exact Visa product-name line is marked with the documented inline allow directive, and only the three historical fingerprints are listed in `.gitleaksignore`. No broad rule or path exclusion was added. Re-run both history and working-tree scans after these narrow suppressions.
