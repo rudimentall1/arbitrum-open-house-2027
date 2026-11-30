@@ -22,8 +22,9 @@ Merged to `main`:
 - PR #5 canonicalization ordering parity.
 - PR #7 dashboard/API repair (restored HTML shell, participant approval controls, correct package-preview routing and case/version parity).
 - PR #8 cross-layer golden commitment proof across domain, chain helper, HTTP API and local Solidity contract.
+- PR #9 Playwright Chromium browser smoke tests for desktop/mobile synthetic mode.
 
-**CI is green.** API integration, frontend module syntax/DOM checks, domain/chain tests, Solidity compile/contract tests and cross-layer golden commitment tests have passed. Actual browser runtime, Arbitrum Sepolia deployment and participant-wallet lifecycle are not yet verified.
+**CI is green.** API integration, frontend module syntax/DOM checks, domain/chain tests, Solidity compile/contract tests, cross-layer golden commitment and real Chromium synthetic UI tests pass. Wallet-provider/onchain browser flow and Arbitrum Sepolia deployment/lifecycle are not yet verified.
 
 See `PROJECT_CONTEXT.md` and `TASKS.md` for current status and delivery gates.
 
@@ -39,6 +40,7 @@ npm run test:api
 npm run compile
 npm run test:contracts
 npm run verify:frontend
+npm run test:e2e
 npm run test:all
 npm run start:api
 ```
@@ -69,7 +71,7 @@ After deployment, inspect the printed contract address, receipt and explorer det
 
 ## Remaining before a demo-ready testnet MVP
 
-- Actual browser run on desktop/mobile and injected-wallet testing.
+- Wallet-provider/onchain browser test: connect/switch roles, confirm/reject transactions and receipt state.
 - Arbitrum Sepolia RPC preflight and deployment.
 - Successful three-party lifecycle and negative paths (wrong role, missing/stale approval, duplicate commitment, exception, deadline).
 - Explorer evidence, rehearsed short demo and backup recording.
