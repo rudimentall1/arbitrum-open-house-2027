@@ -66,8 +66,9 @@ test("verifier pins the intended deployment and case identity", async () => {
   assert.deepEqual(validatePinnedIdentity({
     address: PINNED_DEPLOYMENT.address,
     caseId: PINNED_DEPLOYMENT.caseId,
-    chainId: 421614n
-  }), { addressMatches: true, caseMatches: true, chainMatches: true });
+    chainId: 421614n,
+    deploymentBlock: PINNED_DEPLOYMENT.deploymentBlock
+  }), { addressMatches: true, caseMatches: true, chainMatches: true, deploymentBlockMatches: true });
   const wrong = validatePinnedIdentity({
     address: "0x0000000000000000000000000000000000000001",
     caseId: PINNED_DEPLOYMENT.caseId,
@@ -99,11 +100,13 @@ test("verifier RPC evidence label never exposes URL path, query or API key", asy
 test("verifier checks fail closed when pinned chain or case identity differs", async () => {
   const { PINNED_DEPLOYMENT, validatePinnedIdentity } = await import("../public/verifier-core.js");
   const wrongChain = validatePinnedIdentity({
-    address: PINNED_DEPLOYMENT.address, caseId: PINNED_DEPLOYMENT.caseId, chainId: 1n
+    address: PINNED_DEPLOYMENT.address, caseId: PINNED_DEPLOYMENT.caseId, chainId: 1n,
+    deploymentBlock: PINNED_DEPLOYMENT.deploymentBlock
   });
   assert.equal(wrongChain.chainMatches, false);
   const wrongCase = validatePinnedIdentity({
-    address: PINNED_DEPLOYMENT.address, caseId: "0x" + "00".repeat(32), chainId: 421614n
+    address: PINNED_DEPLOYMENT.address, caseId: "0x" + "00".repeat(32), chainId: 421614n,
+    deploymentBlock: PINNED_DEPLOYMENT.deploymentBlock
   });
   assert.equal(wrongCase.caseMatches, false);
 });
