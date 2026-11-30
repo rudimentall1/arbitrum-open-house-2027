@@ -6,7 +6,7 @@
 Online Buildathon planned 8–28 February 2027; Founder House is separate and in person. Reconfirm official terms, eligibility and deadline before submission. See [execution plan](docs/OPEN_HOUSE_SAO_PAULO_2027.md) and [official terms](https://openhouse.arbitrum.io/sao_paulo_version_open_house_buildathon_terms_and_conditions.pdf).
 
 ## Current development
-Merged PRs #3, #5, #7, #8, #9, #10, #12 and #14: lifecycle hardening, canonical sorting, dashboard/API repairs, cross-layer golden commitment, desktop/mobile Chromium E2E, mock-wallet lifecycle E2E, fresh wallet generator and read-only RPC preflight. **Server full suite: PASS (30 Nov 2026): 7 contract/golden tests, frontend source checks, and 3/3 Playwright E2E tests.** Mock-wallet browser tests do not represent real wallet signing or deployed transactions. The live testnet lifecycle is separately verified by read-only RPC.
+Merged PRs #3, #5, #7, #8, #9, #10, #12 and #14: lifecycle hardening, canonical sorting, dashboard/API repairs, cross-layer golden commitment, desktop/mobile Chromium E2E, mock-wallet lifecycle and UI authorization regression E2E, fresh wallet generator and read-only RPC preflight. **Server full suite: PASS (30 Nov 2026): 24 test cases (10 domain, 1 chain, 1 API, 1 wallet generator, 7 contract/golden, 4 Playwright E2E), compile and frontend source checks.** Mock-wallet browser tests do not represent real wallet signing or deployed transactions. The live testnet lifecycle is separately verified by read-only RPC.
 
 See `PROJECT_CONTEXT.md` and `TASKS.md` for delivery status.
 
@@ -47,7 +47,7 @@ The generator writes .env.testnet and .portamargin-test-wallets.json with permis
 After deployment, inspect contract address/receipt, configure dashboard, execute full lifecycle and capture explorer evidence.
 
 ## Remaining
-- Negative-path testing on a separate disposable case (wrong role, stale/missing approval, duplicate commitment, exception and deadline).
+- Further contract negative-path testing on a separate disposable case (only if needed; never mutate the completed live case). UI role-authorization negatives are covered by E2E.
 - Package the verified explorer evidence and rehearse the demo.
 - Explorer evidence and rehearsed demo/backup recording.
 
