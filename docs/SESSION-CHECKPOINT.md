@@ -1693,3 +1693,19 @@ Stop this product stream. Do not manufacture D-088 from another generic category
 - PR #17 is CLOSED / MERGED. The main-branch CI for the merge commit was still running when this note was prepared; verify its final result before treating the merge revision as fully green.
 - No transaction was sent to Arbitrum Sepolia. The completed live case remains read-only.
 - No deployment was performed. API remains demo-only and loopback-bound; no production readiness or independent audit claim is made.
+
+
+## Local demo API security hardening — 30 November 2026
+
+Threat boundary reviewed: the unauthenticated HTTP API is intended for a local synthetic demo and binds to `127.0.0.1`. A browser visiting a hostile website could otherwise attempt simple cross-origin POST requests to a loopback service, including requests using `text/plain` that bypass CORS preflight.
+
+Changes on `security/api-loopback-boundary`:
+- Added same-origin loopback validation for browser requests carrying an `Origin` header; mismatched/non-loopback origins receive 403 before route execution.
+- POST requests now require `application/json`; non-JSON content types receive 415.
+- JSON bodies must be objects, are capped at 100 KB, and oversized requests receive 413 without destroying the connection.
+- In-memory demo cases are capped at 100; request, header and keep-alive timeouts are bounded.
+- Added baseline response headers: `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and `Cache-Control: no-store`.
+- Static serving decodes paths and checks resolved path containment; encoded traversal is covered by regression tests.
+- Automated API tests cover hostile origins, same-origin writes, content-type enforcement, request limits, response headers and path traversal.
+
+Residual boundary: requests without an Origin header remain accepted for local CLI/test clients. There is no user authentication, durable storage, tenant isolation, or production-grade authorization; caller-supplied actor fields are not verified identities. This API must remain loopback-only and must not be reverse-proxied to a public network. No production-readiness claim is made.
