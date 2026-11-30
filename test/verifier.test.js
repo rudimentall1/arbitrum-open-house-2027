@@ -32,3 +32,19 @@ test("package diff exposes changed collateral and fresh approvals", () => {
   assert.match(source, /FRESH_APPROVALS_REQUIRED/);
   assert.match(source, /NO TRANSACTION/);
 });
+
+test("verifier requires HTTPS RPC and records the selected endpoint as an evidence limitation", () => {
+  const source = read("public/verifier.html");
+  assert.match(source, /new URL\(providerUrl\)/);
+  assert.match(source, /rpcUrl\.protocol!=='https:'/);
+  assert.match(source, /rpc:\{endpoint:providerUrl/);
+  assert.match(source, /independently cross-check critical evidence/);
+});
+
+test("verifier escapes RPC-derived values before inserting check markup", () => {
+  const source = read("public/verifier.html");
+  assert.match(source, /const \$=id=>document\.getElementById\(id\),esc=v=>String\(v\)\.replace/);
+  assert.match(source, /esc\(c\.name\)/);
+  assert.match(source, /esc\(c\.detail\)/);
+  assert.match(source, /\$\('report'\)\.textContent=JSON\.stringify\(lastReport,null,2\)/);
+});
