@@ -50,7 +50,10 @@ test("HTTP API serves dashboard and preview canonical bytes/hash match domain", 
 
   const page = await fetch(baseUrl);
   assert.equal(page.status, 200);
-  const html = await page.text();\n  assert.match(html, /<title>PortaMargin/);\n  assert.match(html, /id="state"/);\n  assert.match(html, /type="module"/);
+  const html = await page.text();
+  assert.match(html, /<title>PortaMargin/);
+  assert.match(html, /id="state"/);
+  assert.match(html, /type="module"/);
 
   const id = "api-smoke-case";
   const created = await fetch(`${baseUrl}/api/cases`, {
