@@ -23,8 +23,9 @@
 - [x] Participant approval controls wired in synthetic/onchain modes.
 - [x] Fixed API GET route ordering that intercepted `/package`.
 - [x] API preview supports contract caseId/version and exact package payload.
-- [x] Browser now sends its actual evidence/collateral records to `POST /api/package/preview`, preventing API demo state from mismatching local onchain records.
-- [x] API HTTP smoke tests: health, dashboard/static, DOM IDs, ESM syntax, case create/detail, evidence/collateral, GET preview, POST preview, invalid version and domain/API commitment equality.
+- [x] Browser sends actual evidence/collateral records to `POST /api/package/preview`, preventing API demo state mismatch.
+- [x] Synthetic-case startup no longer triggers expected 404; it checks case collection first.
+- [x] API HTTP smoke tests: health, dashboard/static, DOM IDs, ESM syntax, case create/detail, evidence/collateral, GET/POST preview, invalid version and domain/API commitment equality.
 - [x] CI green on PR #7 head `05079377edddef5cd558e7c83810f44610fa594f`, runs #54/#55 (`46374819280`, `46374820375`).
 - [x] PR #7 merged: `a18cf9f5096cc6d0d7f47168c667a77e8bc32324`.
 
@@ -35,14 +36,21 @@
 - [x] CI green on PR #8 head `00845c34733835cef875e3b1d06d604aa3d64890`, runs #63/#64 (`46375209418`, `46375220544`).
 - [x] PR #8 merged: `b1ffd0d56df5950273f47b6a7cd38679ead597b5`.
 
+## Browser E2E — merged 30 Nov 2026
+- [x] Playwright Chromium installed in CI and included in `test:all`.
+- [x] Desktop synthetic dashboard runtime verified: page loads, readiness, enabled commit, participant approval disabled-state, adding evidence/collateral, canonical payload updates and no console/page/network errors.
+- [x] Mobile viewport responsive layout verified.
+- [x] E2E isolates the Ethers CDN module with a stub; it does not simulate or claim real wallet/onchain browser transactions.
+- [x] PR #9 merged: `8d4847c360bcfda2a6053546f7c464a3980d621b`. CI run #81 green (`46376506625`).
+
 ## Remaining delivery gates
-- [ ] Browser runtime on desktop/mobile, injected wallet interaction, three participant wallets, wrong-role actions, rejected transactions and receipt confirmation. CI checks syntax/DOM and integration commitments, not browser execution.
-- [ ] Actual local Hardhat full lifecycle from dashboard or direct wallet flow, plus denial/failure paths.
+- [ ] Browser onchain runtime with wallet provider: connect/switch three distinct test wallets, role ownership, transaction rejection/confirmation and receipt handling.
+- [ ] Local Hardhat full lifecycle from UI or direct wallet flow, plus wrong-role, missing/stale approval, duplicate commitment, exception and deadline negative paths.
 - [ ] RPC preflight and deploy to Arbitrum Sepolia with fresh test-only keys and three distinct test wallets; verify chain 421614, contract code, constructor state, receipt and source.
-- [ ] Execute onchain successful lifecycle and missing approval, wrong wallet, stale version, duplicate hash, exception, deadline equality; record explorer evidence.
-- [ ] Confirm submission portal, access requirements and deadline; current official deadline noted as 28 Feb 2027 11:59 PM BRT—reconfirm before cutoff.
+- [ ] Execute onchain successful lifecycle and negative paths; capture explorer evidence.
+- [ ] Confirm submission portal, access requirements and deadline; current terms note 28 Feb 2027 11:59 PM BRT—reconfirm before cutoff.
 - [ ] Prepare hosted/local demo, 3-minute script, backup recording, impact narrative and meaningful dated Buildathon changes.
 - [ ] Decide whether to apply separately for in-person Founder House.
 
 ## Facts and cautions
-CI is green for all current suites, including cross-layer golden commitment. Actual browser runtime, RPC preflight, Sepolia deployment and participant-wallet lifecycle remain unverified. API is unauthenticated/in-memory; demo only, not production. Previously exposed private keys must not be used.
+CI is green for all current suites, including real Chromium desktop/mobile synthetic runtime. Onchain browser wallet flow, RPC preflight, Sepolia deployment and participant-wallet lifecycle remain unverified. API is unauthenticated/in-memory; demo only, not production. Previously exposed private keys must not be used.
