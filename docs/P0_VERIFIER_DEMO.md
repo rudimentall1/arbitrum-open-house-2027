@@ -1,34 +1,31 @@
-# PortaMargin P0 verifier and guided demo
+# PortaMargin P0/P1 demo surface
 
-## Product positioning
+**Verifiable emergency collateral transfer coordination on Arbitrum.**
 
-**PortaMargin is a verifiable emergency collateral transfer coordination system.** It ensures counterparties approve the exact same collateral and position package before a transfer drill can proceed, with deadlines and evidence enforced on Arbitrum.
+## Judge path
 
-It does not move real assets, replace a CCP or custodian, provide legal assurance, or claim production readiness. Current evidence and collateral fixtures are synthetic.
+1. Open `/demo.html` for the 60–90 second product story.
+2. Open `/package-diff.html` to show how a changed collateral value or haircut invalidates old approvals.
+3. Open `/verifier.html` to verify the completed case directly from Arbitrum Sepolia RPC and export the evidence JSON.
+4. Open `/` only when demonstrating the wallet lifecycle dashboard.
 
-## Pages
+## What is real and what is simulated
 
-- `/verifier.html` — independent, read-only verification directly against an Arbitrum RPC. It does not call the PortaMargin backend.
-- `/demo.html` — judge-facing guided narrative: a real completed Sepolia success case plus an explicitly labelled local simulation of a stale package approval.
-- `/` — existing dashboard and wallet lifecycle demo.
+- The success case in `demo.html` points to the completed Arbitrum Sepolia lifecycle and explorer evidence.
+- `verifier.html` is read-only and does not call the PortaMargin backend.
+- `package-diff.html` is an explicitly labelled local simulation. It sends no transactions and must not be presented as an on-chain v2 case.
+- Collateral, evidence and positions are synthetic. No real assets move.
 
-## Verifier checks
+## USDG position
 
-The verifier checks chain ID, bytecode, case ID, participant addresses, package hash/version, current approvals, approval-event consistency, commitment event, lifecycle state, deadline readability and state-transition history. It exports the report as JSON and includes explorer links for transaction events.
-
-A PASS means the configured on-chain case satisfies those checks. A PASS does not prove the truth, legal status or completeness of off-chain evidence.
-
-## Demo safety
-
-The guided failure scenario is local-only. It intentionally does not send a transaction and must never be presented as an on-chain failure. The completed live case is read-only and must not be reset, redeployed or reused for negative-path transactions.
+USDG is used as a **synthetic collateral denomination** in the demo narrative and package-diff fixture. This is not a token transfer or balance proof. Official Paxos documentation lists USDG on Arbitrum Sepolia testnet, but the current PortaMargin P0 scope deliberately does not add a token contract interaction because the product proves package agreement, not custody or settlement. Any future token interaction must use an official testnet address, a disposable case and explicit test-only labelling.
 
 ## Local run
 
 ```sh
 npm install
+npm run test:verifier
 npm run start:api
 ```
 
-Open `http://127.0.0.1:3000/demo.html` or `http://127.0.0.1:3000/verifier.html`.
-
-The static verifier can also be hosted separately from the backend because it reads the public RPC directly. A browser wallet is not required for verification.
+Then open `http://127.0.0.1:3000/demo.html`.
