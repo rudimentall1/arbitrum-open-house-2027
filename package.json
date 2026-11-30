@@ -7,10 +7,11 @@
   "scripts": {
     "test": "node --test",
     "test:domain": "node --test test/domain.test.js",
+    "test:chain": "node --test test/chain.test.js",
     "compile": "hardhat compile",
     "test:contracts": "hardhat test test/PortabilityCase.js",
     "verify:frontend": "node scripts/verify-frontend.js",
-    "test:all": "npm run test:domain && npm run compile && npm run test:contracts && npm run verify:frontend",
+    "test:all": "npm run test:domain && npm run test:chain && npm run compile && npm run test:contracts && npm run verify:frontend",
     "check:sepolia": "hardhat run scripts/check-sepolia.js --network arbitrumSepolia",
     "node": "hardhat node",
     "deploy:local": "hardhat run scripts/deploy.js --network localhost",

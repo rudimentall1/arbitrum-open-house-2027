@@ -8,7 +8,7 @@ export function normalizeCase(raw){return{state:Number(raw.state),packageHash:ra
 export function explorerTxUrl(hash){return`https://sepolia.arbiscan.io/tx/${hash}`}
 export function explorerAddressUrl(address){return`https://sepolia.arbiscan.io/address/${address}`}
 function stable(v){if(Array.isArray(v))return v.map(stable);if(v&&typeof v==="object")return Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])]));return v}
-const sortById=(a,b)=>a.id<b.id?-1:a.id>b.id?1:0;
+const sortById=(a,b)=>String(a.id)<String(b.id)?-1:String(a.id)>String(b.id)?1:0;
 export function canonicalPackagePayload(payload){return JSON.stringify({caseId:payload.caseId,packageVersion:Number(payload.packageVersion),evidence:(payload.evidence??[]).map(stable).sort(sortById),collateral:(payload.collateral??[]).map(stable).sort(sortById)})}
 export function packageHashFromCanonicalPayload(ethersLike,payload){return ethersLike.keccak256(ethersLike.toUtf8Bytes(canonicalPackagePayload(payload)))}
 export function packageHash(payload){return keccak256(toUtf8Bytes(canonicalPackagePayload(payload)))}
