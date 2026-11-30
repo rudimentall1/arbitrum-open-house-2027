@@ -201,3 +201,10 @@ test("API and static responses include baseline browser security headers", async
   assert.equal(page.headers.get("x-frame-options"), "DENY");
   assert.equal(page.headers.get("referrer-policy"), "no-referrer");
 });
+
+
+test("static file server rejects encoded traversal outside the public directory", async () => {
+  const response = await fetch(`${baseUrl}/..%2fserver%2findex.js`);
+  assert.equal(response.status, 404);
+  assert.match(response.headers.get("content-type") ?? "", /application\/json/);
+});
