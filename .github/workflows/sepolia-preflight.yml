@@ -1,0 +1,28 @@
+name: Arbitrum Sepolia Read-only Preflight
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 8 * * 1"
+  pull_request:
+    paths:
+      - "scripts/check-sepolia.js"
+      - "hardhat.config.js"
+      - "package.json"
+      - ".github/workflows/sepolia-preflight.yml"
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Read-only Arbitrum Sepolia RPC check
+        env:
+          ARBITRUM_SEPOLIA_RPC_URL: https://sepolia-rollup.arbitrum.io/rpc
+        run: npm run check:sepolia
