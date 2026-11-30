@@ -51,7 +51,18 @@ Deployment, actual injected-wallet signing, all three approvals and successful l
 - [x] Direct read-only RPC verification: 12 checks passed; 7 events found (1 package commit, 3 approvals, 3 state transitions).
 - [x] Added `scripts/verify-live-case.js` and `npm run verify:live-case` for repeatable read-only verification.
 - [x] Dashboard labels distinguish the live Arbitrum Sepolia mode from local synthetic mode and identify the canonical JSON as a next-version preview, not a committed package.
-- [ ] Run the verifier and frontend checks on the target server after syncing this commit set; perform browser runtime check of the labels.
+- [x] Sync target server to GitHub main; `npm run compile`, `npm run verify:live-case` (read-only PASS) and `npm run verify:frontend` passed on server.
+- [x] Install Playwright Chromium/headless shell and run `PORT=3002 npm run test:e2e`: 3 passed (synthetic dashboard, mobile viewport, mock-wallet lifecycle).
 - [ ] Test negative paths only on a separate disposable case. Do not mutate the completed live case.
 
 Evidence note: all recorded approvals and transitions are real testnet transactions. Portfolio/collateral evidence remains synthetic; no real assets were moved and this is not a production CCP/custodian integration.
+
+
+## Browser E2E verified — 30 Nov 2026
+- [x] Updated mock-wallet fixture to use the pinned deployed contract address, case ID and actual three participant addresses. The previous failure was caused by stale placeholder fixture identities; UI identity validation remains enabled.
+- [x] Server E2E run: `PORT=3002 npm run test:e2e` — 3 passed (6.8s), 0 failed.
+- [x] Existing service on port 3001 was not used for this test; E2E ran on port 3002.
+- [ ] Run full `npm run test:all` after this fixture update and record complete suite result.
+- [ ] Add negative-path coverage on a separate disposable contract case. Never mutate the completed live case.
+
+The browser test uses a mock injected provider and mock contract state. It demonstrates front-end workflow and authorization handling, not another live chain transaction or real asset transfer.
