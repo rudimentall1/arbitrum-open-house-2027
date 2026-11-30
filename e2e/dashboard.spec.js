@@ -55,7 +55,7 @@ test("dashboard layout remains usable at a mobile viewport", async ({ page }) =>
   await expect(page.locator("#approvals")).toBeVisible();
   const gridColumn = await page.locator(".span8").evaluate(element => getComputedStyle(element).gridColumn);
   expect(gridColumn).toContain("12");
-  expectNoRuntimeErrors(pageErrors, consoleErrors);
+  expectNoRuntimeErrors(pageErrors, consoleErrors, failedResponses);
 });
 
 function expectNoRuntimeErrors(pageErrors, consoleErrors, failedResponses) {
