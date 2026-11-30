@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
-import { addCollateral, addEvidence, canonicalPackage, createCase, packageCommitment } from "../src/domain.js";
+import { canonicalPackage, packageCommitment } from "../src/domain.js";
 
 let serverProcess;
 let baseUrl;
