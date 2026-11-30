@@ -10,7 +10,7 @@ test("independent verifier reads chain state directly and exports evidence", () 
   assert.match(source, /getCode/);
   assert.match(source, /getCase/);
   assert.match(source, /approvedPackageHash/);
-  assert.match(source, /provider\\.getLogs/);
+  assert.match(source, /provider\.getLogs/);
   assert.match(source, /readOnly:true/);
   assert.match(source, /Export evidence JSON/);
 });
