@@ -16,3 +16,6 @@ coverage/
 Thumbs.db
 .vscode/
 .idea/
+
+# Generated local test wallet secrets
+.portamargin-test-wallets.json
