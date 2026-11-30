@@ -83,6 +83,7 @@ test('mock participant wallets execute UI commit, approvals and drill lifecycle'
   await page.locator('#commit').click();
   await expect(page.locator('#state')).toHaveText('COMMITTED');
   await expect(page.locator('#tx')).toContainText('CONFIRMED');
+  await expect(page.locator('[data-role="defaultingMember"]')).toBeEnabled();
   await page.locator('[data-role="defaultingMember"]').click();
   await expect(page.locator('#approvals')).toContainText('APPROVED');
 
