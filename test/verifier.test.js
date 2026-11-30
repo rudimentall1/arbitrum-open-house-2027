@@ -10,7 +10,8 @@ test("read-only verifier reads chain state directly and exports evidence", () =>
   assert.match(source, /getCode/);
   assert.match(source, /getCase/);
   assert.match(source, /approvedPackageHash/);
-  assert.match(source, /provider\.getLogs/);
+  assert.match(source, /fetchVerifiedLogs/);
+  assert.match(read("public/verifier-core.js"), /provider\.getLogs/);
   assert.match(source, /readOnly:true/);
   assert.match(source, /Export evidence JSON/);
 });
@@ -37,8 +38,11 @@ test("verifier uses tested RPC guards, pins deployment identity and redacts RPC 
   const source = read("public/verifier.html");
   assert.ok(source.includes("validateRpcUrl(providerUrl)"));
   assert.ok(source.includes("validatePinnedIdentity"));
-  assert.ok(source.includes("validateRpcLogs"));
-  assert.ok(source.includes("unrecognized event from the pinned contract"));
+  assert.ok(source.includes("fetchVerifiedLogs"));
+  assert.ok(source.includes("validateLifecycleEvidence"));
+  assert.ok(source.includes("PINNED_DEPLOYMENT.deploymentBlock"));
+  assert.ok(source.includes("sanitizeVerifierError(error,providerUrl)"));
+  assert.ok(read("public/verifier-core.js").includes("unrecognized event from the pinned contract"));
   assert.ok(source.includes("rpcEndpointLabel(rpcUrl)"));
   assert.ok(source.includes("not independent of that RPC provider"));
   assert.ok(source.includes("PASS — configured checks passed"));
@@ -66,8 +70,9 @@ test("verifier pins the intended deployment and case identity", async () => {
   assert.deepEqual(validatePinnedIdentity({
     address: PINNED_DEPLOYMENT.address,
     caseId: PINNED_DEPLOYMENT.caseId,
-    chainId: 421614n
-  }), { addressMatches: true, caseMatches: true, chainMatches: true });
+    chainId: 421614n,
+    deploymentBlock: PINNED_DEPLOYMENT.deploymentBlock
+  }), { addressMatches: true, caseMatches: true, chainMatches: true, deploymentBlockMatches: true });
   const wrong = validatePinnedIdentity({
     address: "0x0000000000000000000000000000000000000001",
     caseId: PINNED_DEPLOYMENT.caseId,
@@ -99,11 +104,13 @@ test("verifier RPC evidence label never exposes URL path, query or API key", asy
 test("verifier checks fail closed when pinned chain or case identity differs", async () => {
   const { PINNED_DEPLOYMENT, validatePinnedIdentity } = await import("../public/verifier-core.js");
   const wrongChain = validatePinnedIdentity({
-    address: PINNED_DEPLOYMENT.address, caseId: PINNED_DEPLOYMENT.caseId, chainId: 1n
+    address: PINNED_DEPLOYMENT.address, caseId: PINNED_DEPLOYMENT.caseId, chainId: 1n,
+    deploymentBlock: PINNED_DEPLOYMENT.deploymentBlock
   });
   assert.equal(wrongChain.chainMatches, false);
   const wrongCase = validatePinnedIdentity({
-    address: PINNED_DEPLOYMENT.address, caseId: "0x" + "00".repeat(32), chainId: 421614n
+    address: PINNED_DEPLOYMENT.address, caseId: "0x" + "00".repeat(32), chainId: 421614n,
+    deploymentBlock: PINNED_DEPLOYMENT.deploymentBlock
   });
   assert.equal(wrongCase.caseMatches, false);
 });
@@ -112,4 +119,96 @@ test("dashboard encodes untrusted RPC transaction hashes before placing them in 
   const source = read("public/index.html");
   assert.ok(source.includes('encodeURIComponent(String(log.transactionHash))'));
   assert.ok(!source.includes('href="${EXPLORER}/tx/${log.transactionHash}"'));
+});
+
+
+test("verifier pins the deployment block and detects incomplete successful lifecycle history", async () => {
+  const { PINNED_DEPLOYMENT, validatePinnedIdentity, validateLifecycleEvidence } = await import("../public/verifier-core.js");
+  const identity = validatePinnedIdentity({
+    address: PINNED_DEPLOYMENT.address,
+    caseId: PINNED_DEPLOYMENT.caseId,
+    chainId: 421614n,
+    deploymentBlock: 333863577
+  });
+  assert.equal(identity.deploymentBlockMatches, true);
+  assert.equal(validatePinnedIdentity({
+    address: PINNED_DEPLOYMENT.address,
+    caseId: PINNED_DEPLOYMENT.caseId,
+    chainId: 421614n,
+    deploymentBlock: 1
+  }).deploymentBlockMatches, false);
+
+  const packageHash = "0x" + "ab".repeat(32);
+  const complete = [
+    { name: "PackageCommitted", packageHash, packageVersion: 1 },
+    { name: "ParticipantApproved", role: "DEFAULTING_MEMBER", packageHash, packageVersion: 1 },
+    { name: "ParticipantApproved", role: "REPLACEMENT_MEMBER", packageHash, packageVersion: 1 },
+    { name: "ParticipantApproved", role: "CLIENT", packageHash, packageVersion: 1 },
+    { name: "StateTransition", from: "DRAFT", to: "COMMITTED" },
+    { name: "StateTransition", from: "COMMITTED", to: "PORTING_WINDOW_OPEN" },
+    { name: "StateTransition", from: "PORTING_WINDOW_OPEN", to: "PORTING_COMPLETED" }
+  ];
+  const valid = validateLifecycleEvidence(complete, { packageHash, packageVersion: 1 });
+  assert.equal(valid.commitHistoryComplete, true);
+  assert.equal(valid.approvalHistoryComplete, true);
+  assert.equal(valid.lifecycleTransitionsComplete, true);
+
+  const truncated = validateLifecycleEvidence(complete.filter(event =>
+    !(event.name === "StateTransition" && event.to === "PORTING_WINDOW_OPEN")
+  ), { packageHash, packageVersion: 1 });
+  assert.equal(truncated.lifecycleTransitionsComplete, false);
+  assert.equal(validateLifecycleEvidence(complete.slice(0, 3), {
+    packageHash, packageVersion: 1
+  }).approvalHistoryComplete, false);
+  const emptyHistory = validateLifecycleEvidence([], { packageHash, packageVersion: 1 });
+  assert.equal(emptyHistory.commitHistoryComplete, false);
+  assert.equal(emptyHistory.approvalHistoryComplete, false);
+  assert.equal(emptyHistory.lifecycleTransitionsComplete, false);
+});
+
+test("verifier chunks RPC log reads and fails closed on provider errors or unknown events", async () => {
+  const { fetchVerifiedLogs } = await import("../public/verifier-core.js");
+  const address = "0x579398Cc1CadCc76669646Bb22800B53ac30274B";
+  const makeLog = blockNumber => ({
+    address, blockNumber, transactionHash: "0x" + "ab".repeat(32),
+    topics: ["0x" + "cd".repeat(32)], data: "0x"
+  });
+  const calls = [];
+  const provider = {
+    async getLogs(filter) {
+      calls.push(filter);
+      return [makeLog(filter.fromBlock)];
+    }
+  };
+  const parsed = await fetchVerifiedLogs(provider, address, 10, 14, log => ({ name: "MockEvent", blockNumber: log.blockNumber }), 2);
+  assert.deepEqual(calls.map(x => [x.fromBlock, x.toBlock]), [[10, 11], [12, 13], [14, 14]]);
+  assert.deepEqual(parsed.map(x => x.parsed.name), ["MockEvent", "MockEvent", "MockEvent"]);
+  const empty = await fetchVerifiedLogs({ getLogs: async () => [] }, address, 10, 10, () => ({}), 2);
+  assert.deepEqual(empty, []);
+
+  await assert.rejects(
+    () => fetchVerifiedLogs({ getLogs: async () => { throw new Error("rate limited"); } }, address, 10, 11, () => ({}), 2),
+    /RPC getLogs failed for block range 10-11: rate limited/
+  );
+  await assert.rejects(
+    () => fetchVerifiedLogs({ getLogs: async () => [makeLog(10)] }, address, 10, 11, () => null, 2),
+    /unrecognized event/
+  );
+  await assert.rejects(
+    () => fetchVerifiedLogs({ getLogs: async () => null }, address, 10, 11, () => ({}), 2),
+    /RPC logs response must be an array/
+  );
+});
+
+
+test("verifier error reports redact RPC path and query credentials", async () => {
+  const { sanitizeVerifierError } = await import("../public/verifier-core.js");
+  const rpcUrl = "https://rpc.example.test/v2/private-api-key?token=secret-value";
+  const safe = sanitizeVerifierError(
+    new Error(`request failed for ${rpcUrl}: token=secret-value`),
+    rpcUrl
+  );
+  assert.ok(!safe.includes("private-api-key"));
+  assert.ok(!safe.includes("secret-value"));
+  assert.ok(safe.includes("rpc.example.test"));
 });

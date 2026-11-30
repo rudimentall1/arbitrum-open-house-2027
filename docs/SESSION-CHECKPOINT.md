@@ -1727,3 +1727,16 @@ Residual boundary: requests without an Origin header remain accepted for local C
 - Initial scan found three generic-api-key false positives in documentation prose: two historical versions of the security test inventory and one official “Visa Token Service” product name. These were reviewed; no credentials were present. Added only exact historical fingerprints to `.gitleaksignore`, marked the product-name prose line with the documented inline allow directive, and simplified the current test inventory wording.
 - Final scan run **46474606481**: **898 commits scanned**, no leaks found; working-tree scan also reported no leaks. Redacted SARIF reports uploaded as artifact **15404039194**.
 - No real credentials were found in this scan. This result is limited to repository refs and current files available to the workflow; it does not prove that no secret was ever exposed elsewhere.
+
+
+## Verifier runtime negative-path coverage — 30 November 2026
+
+- Pinned the expected deployment block to `333863577` in addition to chain ID, contract address and case ID.
+- Extracted chunked RPC log retrieval into `fetchVerifiedLogs` so provider behavior can be tested without network access.
+- Malformed/out-of-range/wrong-contract logs, RPC errors, unknown event signatures and invalid chunk ranges now fail closed.
+- Added lifecycle-history completeness checks: commit event count equals package version; current approval events cover all three roles; required successful state transitions appear in order. Empty or truncated history fails these checks.
+- RPC error messages are sanitized before they are displayed or exported, preventing endpoint paths/query credentials from being copied into evidence JSON.
+- Test-first history: commit `015e19e` introduced failing tests for the missing deployment pin and RPC runtime helper; subsequent implementation corrected the failures.
+- Final CI run **46475954153** succeeded for head `7d4b04fcaf12f25652e1392d8fe43c68c86a5957`: 14 verifier tests passed, full domain/Solidity suite passed, and all 4 Playwright E2E tests passed.
+- Slither and full-history Gitleaks also passed on the same head. No transaction was sent to Arbitrum Sepolia and no live contract was changed.
+- Remaining limitation: runtime mocks test fail-closed behavior, but the live browser verifier has not yet been run against a second independent RPC provider. The chosen provider remains a trust dependency; no cryptographic log-inclusion proof is implemented.

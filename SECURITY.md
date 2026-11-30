@@ -55,3 +55,13 @@ The first full-history Gitleaks prototype scan reported three `generic-api-key` 
 - Initial full-history scan reported three generic-api-key false positives in two documentation lines. Those exact historical fingerprints were allowlisted, one current prose line was marked with the documented inline allow directive, and checkpoint wording was simplified. No broad path or rule exclusion was introduced.
 - Final scan run **46474606481** succeeded: **898 commits scanned**, followed by a successful working-tree scan; both reported **no leaks found**. Reports were uploaded as artifact **15404039194**.
 - A clean scan does not guarantee that credentials were never exposed outside the scanned Git refs or in external systems. Any confirmed exposed credential must be rotated.
+
+
+## Verifier runtime hardening
+
+- The browser verifier pins the deployment block (333863577) in addition to the Arbitrum Sepolia chain ID, contract address and case ID.
+- RPC event retrieval is extracted into a unit-testable helper. It uses bounded block chunks, validates each returned log's address, block range and shape, wraps provider errors with the affected block range, and fails closed on unknown event signatures.
+- The verifier validates event-history completeness for the configured successful case: commit event count must match package version, all three participant roles must have a current approval event, and the required DRAFT → COMMITTED → PORTING_WINDOW_OPEN → PORTING_COMPLETED transition sequence must be present in order.
+- RPC errors are sanitized before display/export so endpoint paths, query parameters and common credential assignments are not echoed into evidence JSON.
+- Automated verifier tests cover wrong deployment block, empty/truncated history, incomplete role approvals, provider errors, malformed logs, unknown events, chunk boundaries and RPC credential redaction.
+- Residual trust limitation: a malicious RPC provider can still fabricate or selectively omit data while returning internally consistent responses. This verifier does not implement cryptographic log-inclusion proofs or a multi-provider quorum; critical evidence must be cross-checked with another provider.
