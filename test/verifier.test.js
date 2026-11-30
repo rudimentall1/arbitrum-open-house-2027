@@ -33,12 +33,14 @@ test("package diff exposes changed collateral and fresh approvals", () => {
   assert.match(source, /NO TRANSACTION/);
 });
 
-test("verifier requires HTTPS RPC and records the selected endpoint as an evidence limitation", () => {
+test("verifier uses tested RPC guards, pins deployment identity and redacts RPC secrets", () => {
   const source = read("public/verifier.html");
-  assert.match(source, /new URL\(providerUrl\)/);
-  assert.match(source, /rpcUrl\.protocol!=='https:'/);
-  assert.match(source, /rpc:\{endpoint:providerUrl/);
-  assert.match(source, /independently cross-check critical evidence/);
+  assert.match(source, /validateRpcUrl\\(providerUrl\\)/);
+  assert.match(source, /validatePinnedIdentity/);
+  assert.match(source, /validateRpcLogs/);
+  assert.match(source, /rpc:\\{endpoint:rpcEndpointLabel\\(rpcUrl\\)/);
+  assert.match(source, /not independent of that RPC provider/);
+  assert.match(source, /PASS — configured checks passed/);
 });
 
 test("verifier escapes RPC-derived values before inserting check markup", () => {
@@ -86,4 +88,21 @@ test("verifier rejects malformed, out-of-range and wrong-contract RPC log respon
   assert.throws(() => validateRpcLogs([{}], { address, fromBlock: 10, toBlock: 20 }), /malformed/);
   assert.throws(() => validateRpcLogs([{ ...valid[0], address: "0x0000000000000000000000000000000000000001" }], { address, fromBlock: 10, toBlock: 20 }), /unexpected contract/);
   assert.throws(() => validateRpcLogs([{ ...valid[0], blockNumber: 21 }], { address, fromBlock: 10, toBlock: 20 }), /outside requested block range/);
+});
+
+test("verifier RPC evidence label never exposes URL path, query or API key", async () => {
+  const { rpcEndpointLabel } = await import("../public/verifier-core.js");
+  assert.equal(rpcEndpointLabel("https://rpc.example.test/v2/private-api-key?token=secret"), "https://rpc.example.test");
+});
+
+test("verifier checks fail closed when pinned chain or case identity differs", async () => {
+  const { PINNED_DEPLOYMENT, validatePinnedIdentity } = await import("../public/verifier-core.js");
+  const wrongChain = validatePinnedIdentity({
+    address: PINNED_DEPLOYMENT.address, caseId: PINNED_DEPLOYMENT.caseId, chainId: 1n
+  });
+  assert.equal(wrongChain.chainMatches, false);
+  const wrongCase = validatePinnedIdentity({
+    address: PINNED_DEPLOYMENT.address, caseId: "0x" + "00".repeat(32), chainId: 421614n
+  });
+  assert.equal(wrongCase.caseMatches, false);
 });
