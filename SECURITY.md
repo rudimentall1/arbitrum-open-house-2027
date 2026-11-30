@@ -43,19 +43,10 @@ The suite is included in `npm run test:all` and CI. CI installs exactly from `pa
 
 A green CI run means only that the configured automated checks passed for that commit. It is not a security certification.
 
+
 ## Secret scanner triage
 
 The first full-history Gitleaks prototype scan reported three `generic-api-key` matches in prose, not credentials: the security test inventory in `docs/SESSION-CHECKPOINT.md` and the official product name “Visa Token Service” in a competitor research note. The matched lines contain no API keys, passwords, tokens or credential material. The checkpoint wording was simplified, the exact Visa product-name line is marked with the documented inline allow directive, and only the three historical fingerprints are listed in `.gitleaksignore`. No broad rule or path exclusion was added. Re-run both history and working-tree scans after these narrow suppressions.
-
-
-## Full-history secret scanning
-
-- Gitleaks 8.30.1 runs from a digest-pinned Linux/amd64 container on pull requests, main/security pushes and a weekly schedule.
-- CI scans all commits reachable from all refs with `--all --full-history` and separately scans the current working tree. Output is redacted; SARIF reports are retained as a short-lived artifact.
-- Initial full-history scan reported three generic-api-key false positives in two documentation lines. Those exact historical fingerprints were allowlisted, one current prose line was marked with the documented inline allow directive, and checkpoint wording was simplified. No broad path or rule exclusion was introduced.
-- Final scan run **46474606481** succeeded: **898 commits scanned**, followed by a successful working-tree scan; both reported **no leaks found**. Reports were uploaded as artifact **15404039194**.
-- A clean scan does not guarantee that credentials were never exposed outside the scanned Git refs or in external systems. Any confirmed exposed credential must be rotated.
-
 
 ## Full-history secret scanning
 
