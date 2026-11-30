@@ -1593,3 +1593,91 @@ Begin one bounded, issue-driven Arbitrum operational-problem discovery pass from
 
 ### Next step
 Stop this product stream. Do not manufacture D-088 from another generic category. The next valid move is a genuinely different market/problem with a named reachable buyer and a costly recurring workflow, or new primary buyer evidence that invalidates a recorded NO-GO. No outreach without explicit permission.
+
+
+---
+
+# Security hardening checkpoint — 30 November 2026
+
+## Implemented on branch `security/adversarial-contract-suite`
+
+- Added `test/security/PortabilityCase.security.js` with adversarial local Hardhat tests for constructor zero/duplicate values, role separation, outsider access, empty/duplicate commitments, stale hash/version, approval invalidation after package mutation, missing approvals, deadline equality, deadline evaluation, invalid transitions, terminal states and exception handling.
+- Added `npm run test:security` and included it in `npm run test:all`.
+- CI now uses `npm ci` (lockfile-respecting install), runs `npm audit --omit=dev`, and triggers on pushes to `main`, `feat/**`, and `security/**`, plus pull requests targeting `main` and manual dispatch.
+- Added root `SECURITY.md` with security scope, test coverage, residual risks and severity-based response policy.
+- PR #17 opened: https://github.com/rudimentall1/portamargin/pull/17
+
+## Safety and scope
+
+- All new contract tests deploy local Hardhat fixtures only.
+- No transaction was sent to Arbitrum Sepolia.
+- The completed live case remains untouched and must remain read-only.
+- No claim of independent audit, formal verification, penetration test or production readiness is made.
+- The API remains unauthenticated and in-memory demo-only; do not expose it as a production service or use real financial/customer data.
+
+## Verification status at checkpoint update
+
+- GitHub Actions run 46470350255 started for head `924aaa9e6f8067bf77fa528394a718118aee327a`.
+- Run was still `in_progress` at the time this checkpoint was written. Do not claim the new security suite or dependency audit passed until this run completes.
+- Local execution was not available through this GitHub-only session; rely on CI output for execution evidence.
+- PR #17 is open and must not be merged until the CI result and any test failures are reviewed.
+
+## Next steps
+
+1. Inspect CI run 46470350255. Fix any failing test/audit issue and rerun the complete workflow.
+2. Review contract and API security boundaries for additional findings; prioritize actual exploitability over adding superficial test counts.
+3. Add a dedicated verifier negative-path suite (wrong chain/contract/case, malformed RPC response) and frontend XSS/escaping checks after inspecting the current verifier/frontend code.
+4. Add secret scanning and Solidity static analysis only after selecting pinned, maintained tooling and reviewing its output; do not blindly add noisy gates.
+5. Merge PR #17 only after green CI and review. Keep production claims limited to the evidence actually generated.
+
+
+
+## Security hardening follow-up — 30 November 2026
+
+- The first adversarial CI run exposed a test setup error: duplicate-commit rejection is reachable only from the contract's allowed retry state. The test now transitions the disposable local fixture through `EXCEPTION` before retrying the same commitment. This is a test correction, not a contract code change.
+- Hardened the independent browser verifier's RPC input: only HTTPS URLs without embedded username/password are accepted.
+- The verifier evidence report now records the selected RPC endpoint and explicitly warns that critical evidence should be cross-checked independently. This addresses the trust limitation of arbitrary RPC providers; it does not make an RPC provider trustworthy.
+- Added verifier source checks for HTTPS enforcement, RPC endpoint disclosure, HTML escaping of RPC-derived check labels/details, and text-only report rendering.
+- Updated PR #17 with these changes. Current PR head is expected to be read from GitHub before merge.
+- Earlier CI run 46470350255 failed on the duplicate-commit test's incorrect state setup. Do not conceal this historical failure; the corrected test is being re-run.
+- Production dependency audit passed in CI before the latest verifier/test follow-up. The latest full CI run must complete successfully before merging.
+
+
+
+## Security gate result — 30 November 2026
+
+### Latest verified CI
+- PR #17 head: `a724762868e7d606fb54abcb59dd93bebb73a008`.
+- CI push run **46470775981: SUCCESS**.
+- CI pull-request run **46470789572: SUCCESS**. All workflow steps succeeded: `npm ci`, `npm audit --omit=dev`, Chromium installation, and the combined domain/Solidity/frontend test command (which includes `npm run test:security` through `test:all`).
+- Read-only Arbitrum Sepolia preflight run **46470789623: SUCCESS**.
+- Earlier failed run 46470350255 remains part of the history; the duplicate-commit test setup was corrected and the latest full runs above passed.
+- CI success is evidence for this configured test suite only. It is not a third-party security audit or production approval.
+
+### Current merge/release state
+- PR #17 remains **OPEN** and has not been merged into `main`.
+- Do not deploy this security branch to the public host until code review and merge decision are complete.
+- Completed Arbitrum Sepolia live case remains read-only and unchanged.
+- The API remains demo-only due to missing authentication, authorization boundary, durable persistence and production operational controls.
+
+### Remaining security work
+1. Add verifier runtime negative-path tests using mocked RPC responses: wrong chain, wrong contract/bytecode, wrong case ID, malformed/partial RPC responses, empty or truncated logs, and RPC errors.
+2. Review contract code against the threat model and verify each tested invariant against actual implementation (tests alone can encode incorrect assumptions).
+3. Add pinned Solidity static analysis (e.g. Slither) and secret scanning after checking tool compatibility and false-positive handling.
+4. Review dependency audit output and lockfile policy; retain explicit treatment of development dependencies and transitive vulnerabilities.
+5. Review API exposure, CORS, input validation, rate limiting, error disclosure and HTML rendering. Keep the demo API loopback/private until these controls exist.
+6. Merge only after reviewing all findings. Record residual risks and never claim production readiness without independent audit and operational controls.
+
+
+## Verifier trust-anchor and RPC response hardening — 30 November 2026
+
+- Added `public/verifier-core.js` with unit-testable HTTPS URL validation, pinned deployment identity checks, RPC log response validation and RPC endpoint redaction.
+- The browser verifier now requires the configured deployment to match the pinned Arbitrum Sepolia contract address `0x579398Cc1CadCc76669646Bb22800B53ac30274B` and case ID `0x182373e1863f053ae262765431940969e232ff79d2dd7cd975c2a47a54a2956b`.
+- RPC logs are checked for valid address/hash/topics/data, expected contract address and requested block range. Malformed or out-of-range responses fail closed rather than being silently accepted.
+- Exported evidence records only the RPC origin, not path/query strings that may contain API keys. The UI now says “configured checks passed” and explicitly states that a single-provider result is not independent of that provider.
+- Added tests for wrong chain/address/case, malformed logs, wrong-contract logs, out-of-range logs, insecure RPC URLs and endpoint-secret redaction.
+- These checks cannot prove that an RPC provider returned a complete event history. Independent cross-provider verification remains required for high-confidence evidence.
+- The live Arbitrum Sepolia case remains read-only. No on-chain transaction was sent.
+
+- Dashboard security follow-up: RPC-derived transaction hashes are URL-encoded before insertion into explorer link paths; added a regression assertion for the unsafe raw interpolation pattern.
+- The verifier now fails closed on unknown event signatures from the pinned contract instead of silently ignoring them.

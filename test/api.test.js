@@ -49,6 +49,11 @@ test("HTTP API serves dashboard and preview canonical bytes/hash match domain", 
   assert.equal(health.status, 200);
   assert.equal((await health.json()).storage, "in-memory demo only");
 
+  const verifierCoreResponse = await fetch(`${baseUrl}/verifier-core.js`);
+  assert.equal(verifierCoreResponse.status, 200);
+  assert.match(verifierCoreResponse.headers.get("content-type") ?? "", /javascript/);
+  assert.match(await verifierCoreResponse.text(), /PINNED_DEPLOYMENT/);
+
   const page = await fetch(baseUrl);
   assert.equal(page.status, 200);
   const html = await page.text();
