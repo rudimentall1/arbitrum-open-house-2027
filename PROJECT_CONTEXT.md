@@ -28,10 +28,29 @@ Chain 421614 only; no mainnet/assets. RPC URL: `https://sepolia-rollup.arbitrum.
 ## Checkpoint — 30 Nov 2026
 PRs #3, #5, #7, #8, #9, #10, #12 and #14 merged with green CI. Latest PR #14 merge `7addceb19587199304580351a228e648bbe1bc4e`; live preflight workflow verified public RPC. Browser E2E synthetic desktop/mobile and mock-wallet lifecycle pass. Wallet generator tests pass; generated secrets are local-only and ignored.
 
-Actual deployment and constructor-state verification are complete. Real injected-wallet signing and full three-party lifecycle remain unverified. API is demo-only.
+Actual deployment, real injected-wallet signing, all three participant approvals, and the complete live lifecycle are verified. The API remains demo-only.
+
+## Live lifecycle milestone — 30 Nov 2026
+
+**Status: VERIFIED directly against Arbitrum Sepolia RPC (read-only verification script).**
+
+- Final state: `PORTING_COMPLETED`.
+- Contract: `0x579398Cc1CadCc76669646Bb22800B53ac30274B`.
+- Case ID: `0x182373e1863f053ae262765431940969e232ff79d2dd7cd975c2a47a54a2956b`.
+- Committed package: version `1`, hash `0x15a2acee8e36a4144d9e4a60dafd0cd18ba01d6f150b6d73144aa3fbc156930a`.
+- Participants: Defaulting Member `0x1429906b663608DB6aDeAb8F975B47aFbbe8c68C`; Replacement Member `0xc55ae4780895d945542143568b4B27c2aCE087EE`; Client `0x6D28E1396A158a2F0A7E36F0A32d9488Ac37DB81`.
+- Deployment transaction: `0xbf0bd25d89fd1ff6bde93731b412f943809bb6f0d3c328b2cc6b05630cff58c2`, block `333863577`.
+- Package commit: `0xc1a3e988d2eb96cd6871e68e89158f438d0c3cf8ec444e849b4a5aad08482186`, block `333874439`.
+- Defaulting approval: `0xc89eeaa3ecbcbd68d4d53cca16fd24a41b472625c86e7a6952eaea689fe9e180`, block `333874629`.
+- Replacement approval: `0x3670e955f7a0a263c851439ad0ae01edfab9446854941df525cbaf2acd054521`, block `333876887`.
+- Client approval: `0x571e30d5e740ecb8deb575ad9771dcdf6a5c594bde6b256d82c199785c1c144a`, block `333877034`.
+- Start drill: `0x24b746dfeb7ac94c33b936012c93e88a5ecd498d7878b506013d87ba986276dc`, block `333877195`.
+- Complete porting: `0xc56980e1b1a03994adbcaeb60e1a0a3a898d1379399b29953df2fafc2ad22f5d`, block `333877409`.
+- Independent RPC verification returned `PASS`: contract bytecode, chain ID, case ID, participant addresses, final state, package hash/version, all three on-chain approvals bound to the committed package, one commit event, three approval events and final transition event. Seven total contract events were read from deployment block.
+- Repeat with `npm run verify:live-case`. The script is read-only and defaults to the public Arbitrum Sepolia RPC; it accepts `ARBITRUM_SEPOLIA_RPC_URL` and optional `PORTAMARGIN_*` overrides. It does not load or use private keys.
+- Evidence limitation: collateral/evidence records are synthetic; no real portfolio, collateral or assets were transferred. This verifies contract lifecycle and participant authorization only, not CCP/custodian integration or production readiness.
 
 ## Next
-1. Complete real injected-wallet signing with each registered participant and capture transaction receipts.
-2. Exercise full onchain lifecycle and negative paths before the immutable deadline; preserve explorer evidence.
-3. Real-wallet browser flow and complete onchain lifecycle/negative paths; capture explorer evidence.
-4. Build presentation/demo and documented Buildathon-specific changes.
+1. Add negative-path coverage (wrong role, stale/missing approval, duplicate commitment, exception and deadline) on a separate disposable case; do not mutate this completed case.
+2. Finish browser/runtime verification of the corrected live-mode and preview labels.
+3. Prepare the Buildathon demo, evidence bundle and meaningful event-period changes.
