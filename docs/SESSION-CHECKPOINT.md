@@ -1601,7 +1601,7 @@ Stop this product stream. Do not manufacture D-088 from another generic category
 
 ## Implemented on branch `security/adversarial-contract-suite`
 
-- Added `test/security/PortabilityCase.security.js` with adversarial local Hardhat tests for constructor zero/duplicate values, role separation, outsider access, empty/duplicate commitments, stale hash/version, approval invalidation after package mutation, missing approvals, deadline equality, deadline evaluation, invalid transitions, terminal states and exception handling.
+- Added `test/security/PortabilityCase.security.js` with adversarial local Hardhat tests for constructor validation, role separation, outsider access, duplicate package fingerprints, stale approval targets, approval invalidation, missing approvals, deadline boundaries, invalid transitions and exception handling.
 - Added `npm run test:security` and included it in `npm run test:all`.
 - CI now uses `npm ci` (lockfile-respecting install), runs `npm audit --omit=dev`, and triggers on pushes to `main`, `feat/**`, and `security/**`, plus pull requests targeting `main` and manual dispatch.
 - Added root `SECURITY.md` with security scope, test coverage, residual risks and severity-based response policy.
