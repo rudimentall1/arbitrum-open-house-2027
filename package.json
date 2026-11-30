@@ -19,8 +19,15 @@
     "node": "hardhat node",
     "deploy:local": "hardhat run scripts/deploy.js --network localhost",
     "deploy:sepolia": "hardhat run scripts/deploy.js --network arbitrumSepolia",
-    "start:api": "node server/index.js"
+    "start:api": "node server/index.js",
+    "wallets:testnet": "node scripts/generate-testnet-wallets.js"
   },
-  "dependencies": { "ethers": "^6.13.5" },
-  "devDependencies": { "@nomicfoundation/hardhat-toolbox": "^5.0.0", "hardhat": "^2.22.15", "@playwright/test": "^1.55.0" }
+  "dependencies": {
+    "ethers": "^6.13.5"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.22.15",
+    "@playwright/test": "^1.55.0"
+  }
 }
