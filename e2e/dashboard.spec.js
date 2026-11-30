@@ -15,6 +15,8 @@ async function mockEthersCdn(page) {
 test("synthetic dashboard loads, readiness renders, and records update through HTTP", async ({ page }) => {
   const pageErrors = [];
   const consoleErrors = [];
+  const failedResponses = [];
+  page.on("response", response => { if (response.status() >= 400) failedResponses.push(`${response.status()} ${response.url()}`); });
   page.on("pageerror", error => pageErrors.push(error.message));
   page.on("console", message => { if (message.type() === "error") consoleErrors.push(message.text()); });
   await mockEthersCdn(page);
@@ -36,7 +38,7 @@ test("synthetic dashboard loads, readiness renders, and records update through H
   await expect(page.locator("#checks")).toContainText("4 / 2");
   await expect(page.locator("#canonical")).toContainText("OTHER_SYNTHETIC");
 
-  expectNoRuntimeErrors(pageErrors, consoleErrors);
+  expectNoRuntimeErrors(pageErrors, consoleErrors, failedResponses);
 });
 
 test("dashboard layout remains usable at a mobile viewport", async ({ page }) => {
@@ -54,7 +56,8 @@ test("dashboard layout remains usable at a mobile viewport", async ({ page }) =>
   expectNoRuntimeErrors(pageErrors, consoleErrors);
 });
 
-function expectNoRuntimeErrors(pageErrors, consoleErrors) {
+function expectNoRuntimeErrors(pageErrors, consoleErrors, failedResponses) {
   expect(pageErrors, "browser page errors").toEqual([]);
   expect(consoleErrors, "browser console errors").toEqual([]);
+  expect(failedResponses, "failed browser responses").toEqual([]);
 }
