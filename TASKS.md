@@ -36,7 +36,7 @@ Deployment, actual injected-wallet signing, all three approvals and successful l
 ## Server bootstrap checkpoint — 30 Nov 2026
 - Repo clone: /opt/portamargin. npm dependencies installed. Production npm audit (--omit=dev) found 0 vulnerabilities; full dev-tree audit reports 45 issues, review before broad dependency updates.
 - Local fixes: missing wallets:testnet npm script added; Playwright port configurable with PORT; generated output ignored. Local edits and lockfile are uncommitted; git author identity is unset.
-- Domain, chain-helper, API, wallet-generator tests passed; Solidity compile and 7 contract/golden tests passed; frontend source verification passed. E2E blocked by Playwright browser/headless-shell install/CDN timeout.
+- At this historical checkpoint, E2E was initially blocked by a Playwright browser/headless-shell install timeout. This was subsequently resolved: Chromium/headless shell were installed, E2E passed 3/3, and the complete `PORT=3002 npm run test:all` suite passed with exit code 0 (see the later browser E2E checkpoint).
 
 
 ## Verified live lifecycle milestone — 30 Nov 2026
