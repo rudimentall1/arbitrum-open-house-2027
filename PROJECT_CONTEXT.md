@@ -24,7 +24,7 @@ Node 20+, npm, ethers, Hardhat/toolbox. `npm install`; `npm run test:domain`; `n
 Chain 421614 only, no mainnet/assets. Env: `ARBITRUM_SEPOLIA_RPC_URL`, `DEPLOYER_PRIVATE_KEY`, `REPLACEMENT_MEMBER_ADDRESS`, `CLIENT_WALLET_ADDRESS`. Use fresh, test-only keys via secret management. The two other participant secrets are not included; never assume participant addresses imply keys are accessible. Previously pasted keys are compromised; rotate before use. Official Arbitrum Sepolia chain info: https://docs.arbitrum.io/for-devs/dev-tools-and-resources/chain-info. No RPC preflight, deployment, or lifecycle transaction has been executed in this session.
 
 ## State checkpoint
-Working repository branch: `feature/portamargin-product-hardening`; PR #3 open and not merged to main. Latest known main baseline `f925b760712cc6a1fbe7fb0c6a4d3cdd951535a`. Code/docs/tests have been changed through GitHub writes, but no local install/test/compile, browser or API run occurred. Do not treat as checked, production-quality or deployed.
+Working repository branch: `feature/portamargin-product-hardening`; PR #3 open and not merged to main. Latest known main baseline `f925b760712cc6a1fbe7fb0c6a4d3cdd951535a`. Latest PR head `95f3541b1462cc2948299d0577a9a3368cd88469`; fixed the literal newline syntax in the domain test and aligned browser canonical record ordering with domain string-ID ordering. GitHub CI for these latest commits has not yet returned a run. No local install/test/compile, browser or API run occurred. Do not treat as checked, production-quality or deployed.
 
 ## Next steps
 1. Run aggregate tests and API smoke in Node 20 runtime; fix syntax/runtime regressions.
