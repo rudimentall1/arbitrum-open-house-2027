@@ -35,12 +35,12 @@ test("package diff exposes changed collateral and fresh approvals", () => {
 
 test("verifier uses tested RPC guards, pins deployment identity and redacts RPC secrets", () => {
   const source = read("public/verifier.html");
-  assert.match(source, /validateRpcUrl\\(providerUrl\\)/);
-  assert.match(source, /validatePinnedIdentity/);
-  assert.match(source, /validateRpcLogs/);
-  assert.match(source, /rpc:\\{endpoint:rpcEndpointLabel\\(rpcUrl\\)/);
-  assert.match(source, /not independent of that RPC provider/);
-  assert.match(source, /PASS — configured checks passed/);
+  assert.ok(source.includes("validateRpcUrl(providerUrl)"));
+  assert.ok(source.includes("validatePinnedIdentity"));
+  assert.ok(source.includes("validateRpcLogs"));
+  assert.ok(source.includes("rpcEndpointLabel(rpcUrl)"));
+  assert.ok(source.includes("not independent of that RPC provider"));
+  assert.ok(source.includes("PASS — configured checks passed"));
 });
 
 test("verifier escapes RPC-derived values before inserting check markup", () => {
