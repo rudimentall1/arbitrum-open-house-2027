@@ -38,6 +38,7 @@ test("verifier uses tested RPC guards, pins deployment identity and redacts RPC 
   assert.ok(source.includes("validateRpcUrl(providerUrl)"));
   assert.ok(source.includes("validatePinnedIdentity"));
   assert.ok(source.includes("validateRpcLogs"));
+  assert.ok(source.includes("unrecognized event from the pinned contract"));
   assert.ok(source.includes("rpcEndpointLabel(rpcUrl)"));
   assert.ok(source.includes("not independent of that RPC provider"));
   assert.ok(source.includes("PASS — configured checks passed"));
