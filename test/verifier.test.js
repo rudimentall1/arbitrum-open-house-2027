@@ -4,7 +4,7 @@ import fs from "node:fs";
 
 const read = file => fs.readFileSync(file, "utf8");
 
-test("independent verifier reads chain state directly and exports evidence", () => {
+test("read-only verifier reads chain state directly and exports evidence", () => {
   const source = read("public/verifier.html");
   assert.match(source, /JsonRpcProvider/);
   assert.match(source, /getCode/);
