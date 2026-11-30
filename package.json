@@ -10,7 +10,7 @@
     "test:chain": "node --test test/chain.test.js",
     "test:api": "node --test test/api.test.js",
     "compile": "hardhat compile",
-    "test:contracts": "hardhat test test/PortabilityCase.js",
+    "test:contracts": "hardhat test test/PortabilityCase.js test/GoldenCommitment.js",
     "verify:frontend": "node scripts/verify-frontend.js",
     "test:all": "npm run test:domain && npm run test:chain && npm run test:api && npm run compile && npm run test:contracts && npm run verify:frontend",
     "check:sepolia": "hardhat run scripts/check-sepolia.js --network arbitrumSepolia",

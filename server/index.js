@@ -23,6 +23,12 @@ function route(req, body) {
  if(req.method==="GET"&&parts[0]==="api"&&parts[1]==="health")return{ok:true,storage:"in-memory demo only",bind:HOST};
  if(req.method==="GET"&&parts[0]==="api"&&parts[1]==="cases"&&parts.length===2)return[...cases.values()];
  if(req.method==="GET"&&parts[0]==="api"&&parts[1]==="cases"&&parts.length===3)return caseOrThrow(parts[2]);
+ if(req.method==="POST"&&url.pathname==="/api/package/preview"){
+  const version=Number(body.packageVersion);
+  if(!body.caseId||!Number.isSafeInteger(version)||version<1||!Array.isArray(body.evidence)||!Array.isArray(body.collateral))throw new Error("caseId, positive packageVersion, evidence and collateral are required");
+  const previewCase={id:body.caseId,packageVersion:version-1,evidence:body.evidence,collateral:body.collateral};
+  return{canonical:canonicalPackage(previewCase,version),nextVersion:version,proposedHash:packageCommitment(previewCase,version),evidence:body.evidence,collateral:body.collateral};
+ }
  if(req.method==="POST"&&url.pathname==="/api/reset"){cases.delete("case-001");return{ok:true,notice:"In-memory demo data reset"};}
  if(req.method==="POST"&&url.pathname==="/api/cases"){
   if(!body.id||!body.clientRef||!body.ccpRef||!body.deadlineAt)throw new Error("id, clientRef, ccpRef and deadlineAt are required");
