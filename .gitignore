@@ -19,3 +19,10 @@ Thumbs.db
 
 # Generated local test wallet secrets
 .portamargin-test-wallets.json
+
+# Hardhat and Playwright local output
+artifacts/
+cache/
+test-results/
+playwright-report/
+playwright/.cache/
