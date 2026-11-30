@@ -32,6 +32,7 @@ The suite is included in `npm run test:all` and CI. CI installs exactly from `pa
 - The dashboard URL-encodes RPC-derived transaction hashes before placing them in explorer link paths; dynamic event labels and actor values remain HTML-escaped. It still depends on the selected RPC provider; a malicious or faulty provider can misreport state or omit logs. Cross-check critical evidence through a second independent provider.
 - No EIP-712 signed approval protocol or production key-management model is implemented.
 - Dependency audit covers production dependencies only. Development-tool vulnerabilities and Solidity-specific static-analysis findings require separate triage.
+- Slither 0.11.6 is run against the Hardhat project with Solidity 0.8.24; CI fails on High findings and retains a JSON report. Initial scan (30 November 2026) found no High/Critical findings and reported three Low findings: two timestamp comparisons used for deadline enforcement and one unindexed address in `DeadlineEvaluated`. The timestamp checks are intentional for deadline/SLA semantics and remain subject to chain timestamp behavior; the event indexing result is a non-security optimization and is left unchanged to avoid changing the deployed contract's event layout.
 - No third-party Solidity audit, formal verification, penetration test, or production threat-model sign-off is claimed.
 
 ## Response policy for findings
