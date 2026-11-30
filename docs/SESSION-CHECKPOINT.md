@@ -1667,3 +1667,14 @@ Stop this product stream. Do not manufacture D-088 from another generic category
 4. Review dependency audit output and lockfile policy; retain explicit treatment of development dependencies and transitive vulnerabilities.
 5. Review API exposure, CORS, input validation, rate limiting, error disclosure and HTML rendering. Keep the demo API loopback/private until these controls exist.
 6. Merge only after reviewing all findings. Record residual risks and never claim production readiness without independent audit and operational controls.
+
+
+## Verifier trust-anchor and RPC response hardening — 30 November 2026
+
+- Added `public/verifier-core.js` with unit-testable HTTPS URL validation, pinned deployment identity checks, RPC log response validation and RPC endpoint redaction.
+- The browser verifier now requires the configured deployment to match the pinned Arbitrum Sepolia contract address `0x579398Cc1CadCc76669646Bb22800B53ac30274B` and case ID `0x182373e1863f053ae262765431940969e232ff79d2dd7cd975c2a47a54a2956b`.
+- RPC logs are checked for valid address/hash/topics/data, expected contract address and requested block range. Malformed or out-of-range responses fail closed rather than being silently accepted.
+- Exported evidence records only the RPC origin, not path/query strings that may contain API keys. The UI now says “configured checks passed” and explicitly states that a single-provider result is not independent of that provider.
+- Added tests for wrong chain/address/case, malformed logs, wrong-contract logs, out-of-range logs, insecure RPC URLs and endpoint-secret redaction.
+- These checks cannot prove that an RPC provider returned a complete event history. Independent cross-provider verification remains required for high-confidence evidence.
+- The live Arbitrum Sepolia case remains read-only. No on-chain transaction was sent.
