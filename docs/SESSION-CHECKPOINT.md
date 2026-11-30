@@ -1709,3 +1709,12 @@ Changes on `security/api-loopback-boundary`:
 - Automated API tests cover hostile origins, same-origin writes, content-type enforcement, request limits, response headers and path traversal.
 
 Residual boundary: requests without an Origin header remain accepted for local CLI/test clients. There is no user authentication, durable storage, tenant isolation, or production-grade authorization; caller-supplied actor fields are not verified identities. This API must remain loopback-only and must not be reverse-proxied to a public network. No production-readiness claim is made.
+
+
+## Gitleaks full-history scan — 30 November 2026
+
+- The Gitleaks Action prototype was rejected after logs showed it only scanned the event's latest commit on push. Replaced with the Gitleaks CLI in a digest-pinned v8.30.1 container.
+- Final workflow scans all refs/history using `--all --full-history` and separately scans the current working tree.
+- Initial scan found three generic-api-key false positives in documentation prose: two historical versions of the security test inventory and one official “Visa Token Service” product name. These were reviewed; no credentials were present. Added only exact historical fingerprints to `.gitleaksignore`, marked the product-name prose line with the documented inline allow directive, and simplified the current test inventory wording.
+- Final scan run **46474606481**: **898 commits scanned**, no leaks found; working-tree scan also reported no leaks. Redacted SARIF reports uploaded as artifact **15404039194**.
+- No real credentials were found in this scan. This result is limited to repository refs and current files available to the workflow; it does not prove that no secret was ever exposed elsewhere.
