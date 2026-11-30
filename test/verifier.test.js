@@ -37,8 +37,10 @@ test("verifier uses tested RPC guards, pins deployment identity and redacts RPC 
   const source = read("public/verifier.html");
   assert.ok(source.includes("validateRpcUrl(providerUrl)"));
   assert.ok(source.includes("validatePinnedIdentity"));
-  assert.ok(source.includes("validateRpcLogs"));
-  assert.ok(source.includes("unrecognized event from the pinned contract"));
+  assert.ok(source.includes("fetchVerifiedLogs"));
+  assert.ok(source.includes("validateLifecycleEvidence"));
+  assert.ok(source.includes("PINNED_DEPLOYMENT.deploymentBlock"));
+  assert.ok(read("public/verifier-core.js").includes("unrecognized event from the pinned contract"));
   assert.ok(source.includes("rpcEndpointLabel(rpcUrl)"));
   assert.ok(source.includes("not independent of that RPC provider"));
   assert.ok(source.includes("PASS — configured checks passed"));
