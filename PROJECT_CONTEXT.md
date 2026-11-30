@@ -57,9 +57,18 @@ Actual deployment, real injected-wallet signing, all three participant approvals
 - The initial mock-wallet E2E failure was a stale fixture: it used placeholder contract/case/participant addresses, while the UI correctly rejects identities that do not match the pinned deployment. Updated `e2e/onchain-flow.spec.js` to use the actual deployed contract, case ID and three participant addresses. Production UI validation was not weakened.
 - This browser flow is still a mock provider and synthetic in-memory contract simulation; it is not a second live-wallet signing run. The real Sepolia lifecycle remains independently verified by `npm run verify:live-case`.
 - `npm run verify:frontend` passed as a source assertion; it is not a browser runtime test.
-- Full server suite `PORT=3002 npm run test:all` passed on 30 Nov 2026 with exit code 0: compile (nothing to compile), 7 contract/golden tests, frontend source assertions, and all 3 Playwright E2E tests (8.4s). No failures. The command ran on port 3002 and did not require stopping the existing demo service on port 3001.
+- Full server suite `PORT=3002 npm run test:all` passed on 30 Nov 2026 with exit code 0: compile (nothing to compile), 7 contract/golden tests, frontend source assertions, and all 4 Playwright E2E tests (8.6s). No failures. The command ran on port 3002 and did not require stopping the existing demo service on port 3001.
+
+## UI authorization checkpoint — 30 Nov 2026
+- Found and fixed a frontend authorization gap: the onchain Commit button had been enabled for non-participants despite the contract rejecting unauthorized callers.
+- Onchain UI now gates Commit to Defaulting Member; Start drill and Complete porting to Replacement Member plus all approvals; Raise exception to participants. Deadline evaluation remains permissionless as implemented by the contract. Synthetic demo controls retain their local behavior.
+- Added Playwright negative-path assertions for outsider, Defaulting Member, Replacement Member and outsider action controls.
+- Focused `PORT=3002 npx playwright test e2e/onchain-flow.spec.js`: **2 passed**.
+- Full `PORT=3002 npm run test:all`: **24 test cases passed** (10 domain, 1 chain, 1 API, 1 wallet generator, 7 contract/golden, 4 E2E). Frontend source assertions passed; compile passed; no failures. Existing app on port 3001 was not stopped or restarted.
+- Tests use mocked browser wallet and simulated contract state. No additional live-chain transaction was sent; completed live case remains untouched.
 
 ## Next
-1. Add negative-path contract and UI coverage (wrong role, stale/missing approval, duplicate commitment, exception and deadline) on a separate disposable case; never mutate the completed live case.
+1. Continue auditing frontend authorization and action state consistency; contract role/state protections remain authoritative.
+2. Add any remaining contract negative-path tests using a separate disposable case; never mutate the completed live case.
 3. Prepare the Buildathon demo, evidence bundle, backup recording and meaningful event-period changes.
 4. Productionization remains a separate scope: authentication/authorization, durable persistence, tenant isolation, operational monitoring, real CCP/custodian integrations, security review and compliance validation.
