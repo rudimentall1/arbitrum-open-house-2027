@@ -2,12 +2,14 @@
 
 These rules are mandatory for every task in this repository.
 
-1. **Inspect before changing.** Before starting work, read the relevant documentation and inspect the project structure and existing implementation.
-2. **Review prior work before researching.** Before starting research, read `PROJECT_CONTEXT.md`, `DECISIONS.md`, `TASKS.md`, `RESEARCH_LOG.md`, and `WINNER_MAP.md`. Do not repeat searches or reconsider rejected directions without a specific new question or new evidence.
-3. **Keep documentation current.** After significant changes, update the relevant documentation, including setup, architecture, decisions, and task status where applicable.
-4. **Separate facts from assumptions.** Do not record unverified assumptions, guesses, or hypotheses as facts. Label uncertainty explicitly and include evidence when available.
-5. **Verify documentation before finishing.** Before marking a task complete, check that documentation matches the actual code, commands, dependencies, and repository state.
-6. **Commit documentation coherently.** When code changes require documentation updates, commit the code and its related documentation together. For documentation-only research or project-state updates, use a focused standalone documentation commit; do not defer required documentation.
+## Mandatory project workflow
+
+1. **Study before work.** Before starting any task, read the relevant project documentation and inspect the repository structure, dependencies, configuration, tests, and existing implementation. At minimum, review `AGENTS.md`, `PROJECT_CONTEXT.md`, `TASKS.md`, and `DECISIONS.md`; also read task-specific documentation before changing the affected area.
+2. **Review prior work before researching.** Before starting research, read `PROJECT_CONTEXT.md`, `DECISIONS.md`, `TASKS.md`, `RESEARCH_LOG.md`, and `WINNER_MAP.md` when those files exist. Do not repeat searches or reconsider rejected directions without a specific new question or new evidence.
+3. **Update documentation after significant changes.** Keep the relevant architecture, setup, operational instructions, decisions, risks, and task status current whenever implementation or project state changes materially.
+4. **Do not present assumptions as facts.** Record only verified facts as facts. Clearly label assumptions, hypotheses, estimates, and unknowns; include evidence or a verification method where possible.
+5. **Verify documentation before completion.** Before declaring a task complete, compare documentation against the actual code, repository structure, dependencies, commands, test results, deployment state, and Git state. Correct stale or contradictory statements.
+6. **Commit related documentation with code.** When a code change requires documentation updates, include the code and its corresponding documentation in the same logical commit/PR. Do not leave required documentation changes for a later commit. A genuinely documentation-only task may use a focused documentation-only commit.
 
 ## Engineering standards
 
