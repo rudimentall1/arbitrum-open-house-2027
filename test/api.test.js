@@ -54,7 +54,7 @@ test("HTTP API serves dashboard and preview canonical bytes/hash match domain", 
   assert.match(html, /<title>PortaMargin/);
   assert.match(html, /id="state"/);
   assert.match(html, /type="module"/);
-  const moduleSource = html.match(/<script type="module">([\\s\\S]*?)<\\/script>/)?.[1];
+  const moduleSource = html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
   assert.ok(moduleSource, "dashboard module exists");
   const syntax = spawnSync(process.execPath, ["--check"], { input: moduleSource, encoding: "utf8" });
   assert.equal(syntax.status, 0, syntax.stderr);
