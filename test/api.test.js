@@ -90,7 +90,7 @@ test("HTTP API serves dashboard and preview canonical bytes/hash match domain", 
   assert.equal(previewResponse.status, 200);
   const preview = await previewResponse.json();
   const domainCase = { id: c.id, packageVersion: c.packageVersion, evidence: preview.evidence, collateral: preview.collateral };
-  assert.equal(preview.nextVersion, 1);
+  assert.equal(preview.nextVersion, 1, JSON.stringify(preview));
   assert.equal(preview.canonical, canonicalPackage(domainCase, 1));
   assert.equal(preview.proposedHash, packageCommitment(domainCase, 1));
 
