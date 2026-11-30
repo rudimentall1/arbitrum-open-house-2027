@@ -2,21 +2,26 @@
 
 **Verifiable emergency collateral transfer coordination on Arbitrum.**
 
-PortaMargin ensures that counterparties approve the exact same collateral and position package before a transfer drill can proceed. It binds approvals to a canonical hash and version, enforces role and deadline rules, and leaves an independently verifiable event trail on Arbitrum.
+PortaMargin coordinates an emergency transfer drill without claiming to transfer assets: counterparties approve the exact same collateral and position package, while Arbitrum enforces role, version, deadline and event-history invariants.
 
 This is a synthetic demo MVP. It does not move real assets, replace a CCP or custodian, provide legal assurance, or claim production readiness. Sensitive evidence remains off-chain.
 
 ## Judge-facing demo
 
 - **Guided story:** `http://127.0.0.1:3000/demo.html`
+- **Package diff:** `http://127.0.0.1:3000/package-diff.html`
 - **Independent verifier:** `http://127.0.0.1:3000/verifier.html`
 - **Wallet lifecycle dashboard:** `http://127.0.0.1:3000/`
 
-The guided demo shows a completed real Arbitrum Sepolia lifecycle and a separate, explicitly labelled local simulation of a stale approval after package data changes. The simulation sends no transaction.
+Recommended sequence: guided story → package diff → independent verifier. The success case is a completed real Arbitrum Sepolia lifecycle; the failure and v2 package scenarios are explicitly labelled local simulations and send no transactions.
 
-## Verified Arbitrum Sepolia case
+## Why Arbitrum
 
-The current completed case is pinned in `PROJECT_CONTEXT.md`. Use the independent verifier rather than trusting this README. The verifier reads the public RPC directly and exports a JSON evidence report with checks, events and explorer links.
+Arbitrum supplies a shared, low-cost and independently readable state for the commitment, three participant approvals, deadline-sensitive lifecycle and event trail. The application keeps sensitive evidence off-chain and commits only the canonical package fingerprint and workflow state.
+
+## USDG scope
+
+USDG is currently a synthetic collateral denomination in the demo, not a custody or settlement integration. Paxos documents USDG availability on Arbitrum Sepolia testnet; a future token interaction must remain isolated to a disposable test case and use only an official testnet deployment. We do not claim token balances or transfers in the current demo.
 
 ## Development
 
@@ -36,7 +41,7 @@ npm run test:e2e
 npm run start:api
 ```
 
-For the full suite, run `npm run test:all`; the browser tests use a mock wallet and do not represent additional live signing.
+For the full suite, run `npm run test:all`. Browser tests use a mock wallet and do not represent additional live signing.
 
 ## Testnet safety
 
@@ -44,7 +49,7 @@ Use Arbitrum Sepolia only for disposable new deployments. Never reset, modify, r
 
 ## Further documentation
 
-- [P0 verifier and guided demo](docs/P0_VERIFIER_DEMO.md)
+- [P0/P1 demo surface](docs/P0_VERIFIER_DEMO.md)
 - [Project context](PROJECT_CONTEXT.md)
 - [Delivery tasks](TASKS.md)
 - [Open House plan](docs/OPEN_HOUSE_SAO_PAULO_2027.md)
