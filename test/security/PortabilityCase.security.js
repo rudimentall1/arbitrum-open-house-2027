@@ -102,7 +102,7 @@ describe("PortabilityCase security / adversarial suite", function () {
       .to.be.revertedWithCustomError(ctx.contract, "MissingApproval");
   });
 
-  it("does not allow drill start or completion without every current approval", async function () {
+  it("requires every current approval before drill start and verifies completion against the committed tuple", async function () {
     const ctx = await deploy();
     const hash = await commit(ctx);
     await ctx.contract.connect(ctx.defaulting).approvePackage(hash, 1);
