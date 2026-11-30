@@ -1601,7 +1601,7 @@ Stop this product stream. Do not manufacture D-088 from another generic category
 
 ## Implemented on branch `security/adversarial-contract-suite`
 
-- Added `test/security/PortabilityCase.security.js` with adversarial local Hardhat tests for constructor zero/duplicate values, role separation, outsider access, empty/duplicate commitments, stale hash/version, approval invalidation after package mutation, missing approvals, deadline equality, deadline evaluation, invalid transitions, terminal states and exception handling.
+- Added `test/security/PortabilityCase.security.js` with adversarial local Hardhat tests for constructor validation, role separation, outsider access, duplicate package fingerprints, stale approval targets, approval invalidation, missing approvals, deadline boundaries, invalid transitions and exception handling.
 - Added `npm run test:security` and included it in `npm run test:all`.
 - CI now uses `npm ci` (lockfile-respecting install), runs `npm audit --omit=dev`, and triggers on pushes to `main`, `feat/**`, and `security/**`, plus pull requests targeting `main` and manual dispatch.
 - Added root `SECURITY.md` with security scope, test coverage, residual risks and severity-based response policy.
@@ -1711,11 +1711,10 @@ Changes on `security/api-loopback-boundary`:
 Residual boundary: requests without an Origin header remain accepted for local CLI/test clients. There is no user authentication, durable storage, tenant isolation, or production-grade authorization; caller-supplied actor fields are not verified identities. This API must remain loopback-only and must not be reverse-proxied to a public network. No production-readiness claim is made.
 
 
-## Slither static analysis — 30 November 2026
+## Gitleaks full-history scan — 30 November 2026
 
-- Added `.github/workflows/slither.yml` with pinned `slither-analyzer==0.11.6`, `solc-select==1.2.0`, and Solidity compiler 0.8.24.
-- The workflow compiles the Hardhat project, runs all Slither detectors excluding dependencies, fails on High severity findings, and uploads a 14-day JSON report.
-- Initial completed scan run `46473947737` succeeded. Slither analyzed one contract with 102 detectors and reported 2 Low and 1 Informational result; no High/Critical finding crossed the configured failure threshold.
-- Findings seen in the scan output: `timestamp` (two deadline comparisons) and `unindexed-event-address` (`DeadlineEvaluated` actor address). These are triaged as low-impact: deadline logic necessarily depends on chain timestamps; changing event indexing would alter the event layout of the contract source and is not required for security. The already deployed live contract remains untouched.
-- The JSON report artifact is available from the workflow run for 14 days. The workflow summary step is being added so severity and confidence are visible without downloading the artifact.
-- Slither is static analysis, not a formal proof, independent audit, or production sign-off.
+- The Gitleaks Action prototype was rejected after logs showed it only scanned the event's latest commit on push. Replaced with the Gitleaks CLI in a digest-pinned v8.30.1 container.
+- Final workflow scans all refs/history using `--all --full-history` and separately scans the current working tree.
+- Initial scan found three generic-api-key false positives in documentation prose: two historical versions of the security test inventory and one official “Visa Token Service” product name. These were reviewed; no credentials were present. Added only exact historical fingerprints to `.gitleaksignore`, marked the product-name prose line with the documented inline allow directive, and simplified the current test inventory wording.
+- Final scan run **46474606481**: **898 commits scanned**, no leaks found; working-tree scan also reported no leaks. Redacted SARIF reports uploaded as artifact **15404039194**.
+- No real credentials were found in this scan. This result is limited to repository refs and current files available to the workflow; it does not prove that no secret was ever exposed elsewhere.
