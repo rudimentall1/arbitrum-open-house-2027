@@ -42,15 +42,14 @@ npm run deploy:sepolia
 
 The generator writes .env.testnet and .portamargin-test-wallets.json with permissions 0600; both are git-ignored. Do not share/commit them or reuse previously exposed keys. Fund all three role addresses with test ETH before deploying and signing approvals. [Official Arbitrum RPC and faucet list](https://docs.arbitrum.io/chain-info). The [Alchemy Arbitrum Sepolia faucet](https://www.alchemy.com/faucets/arbitrum-sepolia) currently lists 0.1 test ETH per 24 hours but eligibility requires mainnet balance/activity; if unavailable, use another faucet from official network docs.
 
-Live read-only preflight was verified in CI: chainId 421614, latest block 333857820 (block age 1 second), gas price 20,000,000 wei. No test wallets/balances or contract deployment yet.
+**Live testnet lifecycle verified 30 Nov 2026:** the deployed Arbitrum Sepolia case reached `PORTING_COMPLETED` after package v1 was committed and approved by all three registered participants. The contract, case ID, transaction hashes and independent RPC verification are recorded in `PROJECT_CONTEXT.md`. Repeat the read-only verification with `npm run compile && npm run verify:live-case`. This verifies on-chain lifecycle only; evidence/collateral are synthetic and no real assets moved.
 
 After deployment, inspect contract address/receipt, configure dashboard, execute full lifecycle and capture explorer evidence.
 
 ## Remaining
-- Generate and fund fresh test wallets; balance preflight.
-- Testnet deployment and contract verification.
-- Real injected-wallet browser interaction (connect/switch/sign/reject/receipt).
-- Successful three-party lifecycle and negative paths.
+- Negative-path testing on a separate disposable case (wrong role, stale/missing approval, duplicate commitment, exception and deadline).
+- Browser runtime verification of live-mode and next-package preview labels.
+- Package the verified explorer evidence and rehearse the demo.
 - Explorer evidence and rehearsed demo/backup recording.
 
 API is unauthenticated/in-memory: demo MVP, not production.
