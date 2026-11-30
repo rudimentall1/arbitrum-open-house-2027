@@ -30,13 +30,13 @@ Read-only preflight on official public Arbitrum Sepolia RPC succeeded:
 - [ ] Decide whether to apply separately for in-person Founder House.
 
 ## Limitations
-Deployment, actual injected-wallet signing, all three approvals and successful lifecycle are complete and independently verified. Negative paths remain untested. Local browser E2E is no longer blocked: Playwright Chromium/headless shell are installed on the server and all 3 browser tests pass. API is unauthenticated/in-memory; demo only, not production. The deployed case is complete. Do not redeploy, reset or submit further transactions to this completed case. Use a separate disposable case for negative-path testing.
+Deployment, actual injected-wallet signing, all three approvals and successful lifecycle are complete and independently verified. Negative paths remain untested. Local browser E2E is no longer blocked: Playwright Chromium/headless shell are installed on the server and all 4 browser tests pass, including UI role-authorization negatives. API is unauthenticated/in-memory; demo only, not production. The deployed case is complete. Do not redeploy, reset or submit further transactions to this completed case. Use a separate disposable case for negative-path testing.
 
 
 ## Server bootstrap checkpoint — 30 Nov 2026
 - Repo clone: /opt/portamargin. npm dependencies installed. Production npm audit (--omit=dev) found 0 vulnerabilities; full dev-tree audit reports 45 issues, review before broad dependency updates.
 - Local fixes: missing wallets:testnet npm script added; Playwright port configurable with PORT; generated output ignored. Local edits and lockfile are uncommitted; git author identity is unset.
-- At this historical checkpoint, E2E was initially blocked by a Playwright browser/headless-shell install timeout. This was subsequently resolved: Chromium/headless shell were installed, E2E passed 3/3, and the complete `PORT=3002 npm run test:all` suite passed with exit code 0 (see the later browser E2E checkpoint).
+- At this historical checkpoint, E2E was initially blocked by a Playwright browser/headless-shell install timeout. This was subsequently resolved: Chromium/headless shell were installed, E2E passed 4/4, and the complete `PORT=3002 npm run test:all` suite passed with exit code 0 (see the later browser E2E checkpoint).
 
 
 ## Verified live lifecycle milestone — 30 Nov 2026
@@ -66,3 +66,12 @@ Evidence note: all recorded approvals and transitions are real testnet transacti
 - [ ] Add negative-path coverage on a separate disposable contract case. Never mutate the completed live case.
 
 The browser test uses a mock injected provider and mock contract state. It demonstrates front-end workflow and authorization handling, not another live chain transaction or real asset transfer.
+
+
+## UI authorization regression checkpoint — 30 Nov 2026
+- [x] Reproduced outsider UI defect: non-participant could see Commit enabled despite contract role enforcement.
+- [x] Frontend role-gates onchain actions: Commit (Defaulting Member); Start drill and Complete (Replacement Member with all approvals); Raise exception (participant). Deadline evaluation stays permissionless.
+- [x] Focused Playwright onchain-flow: 2/2 passed.
+- [x] Full `PORT=3002 npm run test:all`: 24 tests/cases passed; domain 10, chain 1, API 1, wallets 1, contract/golden 7, E2E 4; compile and frontend source assertions passed.
+- [x] No live contract transaction; test used mock provider/contract and completed case was not modified. Port 3001 demo service untouched.
+- [ ] Continue frontend authorization/state audit; remaining contract negative paths (if any) on a separate disposable case.
