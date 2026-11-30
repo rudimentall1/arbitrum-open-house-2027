@@ -138,7 +138,7 @@ function serveStatic(req,res){
  createReadStream(file).pipe(res);
  return true;
 }
-createServer(async(req,res)=>{
+const server = createServer(async(req,res)=>{
  if (!isAllowedBrowserOrigin(req)) return json(res,403,{error:"Origin not allowed"});
  if (req.method === "OPTIONS") {
   res.writeHead(405, {...securityHeaders(), "allow":"GET, POST"});
@@ -163,4 +163,8 @@ createServer(async(req,res)=>{
  } catch(error) {
   json(res,error.status??400,{error:error.message});
  }
-}).listen(PORT,HOST,()=>console.log(`PortaMargin local synthetic demo listening on http://${HOST}:${PORT}`));
+});
+server.requestTimeout = 15_000;
+server.headersTimeout = 10_000;
+server.keepAliveTimeout = 5_000;
+server.listen(PORT,HOST,()=>console.log(`PortaMargin local synthetic demo listening on http://${HOST}:${PORT}`));
