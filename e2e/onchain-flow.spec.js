@@ -115,3 +115,42 @@ test('mock participant wallets execute UI commit, approvals and drill lifecycle'
   expect(pageErrors).toEqual([]);
   expect(consoleErrors).toEqual([]);
 });
+
+
+test('onchain controls block non-authorized roles before transaction attempts', async ({ page }) => {
+  const roleAccounts = [
+    "0x1429906b663608DB6aDeAb8F975B47aFbbe8c68C",
+    "0xc55ae4780895d945542143568b4B27c2aCE087EE",
+    "0x6D28E1396A158a2F0A7E36F0A32d9488Ac37DB81",
+    "0x4444444444444444444444444444444444444444"
+  ];
+  await page.addInitScript(({accounts,caseId,contractAddress}) => {
+    window.__pmNegative={accounts,caseId,contractAddress,index:3,state:0,hash:'0x'+'00'.repeat(32),version:0,deadline:Math.floor(Date.now()/1000)+3600,approvals:[false,false,false],events:[]};
+    window.ethereum={
+      request:async({method})=>{
+        if(method==='eth_chainId')return '0x66eee';
+        if(method==='eth_accounts'||method==='eth_requestAccounts')return [accounts[window.__pmNegative.index]];
+        if(method==='wallet_switchEthereumChain')return null;
+        throw Error('Unsupported request '+method);
+      },on(){},removeListener(){},setAccount(i){window.__pmNegative.index=i}
+    };
+  },{accounts:roleAccounts,caseId:CASE_ID,contractAddress:CONTRACT_ADDRESS});
+  const stub=[
+    'const s=window.__pmNegative;',
+    'export class BrowserProvider {constructor(e){this.e=e} async send(m,p){return this.e.request({method:m,params:p})} async getNetwork(){return {chainId:BigInt(await this.e.request({method:"eth_chainId"}))}} async getSigner(){const e=this.e;return {getAddress:async()=>(await e.request({method:"eth_accounts"}))[0]}}}',
+    'export class Contract {constructor(a,abi,signer){this.address=a;this.signer=signer;this.filters={};for(const n of ["PackageCommitted","ParticipantApproved","StateTransition","ExceptionRaised","DeadlineEvaluated"])this.filters[n]=()=>({eventName:n})}async getAddress(){return this.address}async caseId(){return s.caseId}async getCase(){return {state:s.state,packageHash:s.hash,packageVersion:s.version,deadline:s.deadline,defaultingMember:s.accounts[0],replacementMember:s.accounts[1],client:s.accounts[2]}}async roleOf(a){return s.accounts.findIndex(x=>x.toLowerCase()===a.toLowerCase())}async approvals(r){return s.approvals[Number(r)]}async queryFilter(f){return []}}',
+    'export const keccak256=()=> "0x"+"ab".repeat(32);export const toUtf8Bytes=v=>v;export const getAddress=v=>v;'
+  ].join('\\n');
+  await page.route('https://cdn.jsdelivr.net/npm/ethers@6.13.5/+esm',route=>route.fulfill({status:200,contentType:'text/javascript',body:stub}));
+  await page.goto('/');
+  await page.locator('#contractAddress').fill(CONTRACT_ADDRESS);
+  await page.locator('#connect').click();
+  await page.locator('#enable').click();
+  await expect(page.locator('#mode')).toHaveText('ONCHAIN · ARBITRUM SEPOLIA');
+  await expect(page.locator('#identity')).toContainText('not a participant');
+  await expect(page.locator('#commit')).toBeDisabled();
+  await page.evaluate(()=>window.ethereum.setAccount(0));
+  await page.locator('#connect').click();
+  await expect(page.locator('#identity')).toContainText('DEFAULTING_MEMBER');
+  await expect(page.locator('#commit')).toBeEnabled();
+});
