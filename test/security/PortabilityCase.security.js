@@ -68,6 +68,7 @@ describe("PortabilityCase security / adversarial suite", function () {
     await expect(ctx.contract.connect(ctx.defaulting).commitPackage(ethers.ZeroHash))
       .to.be.revertedWithCustomError(ctx.contract, "EmptyCommitment");
     const hash = await commit(ctx);
+    await ctx.contract.connect(ctx.defaulting).raiseException(ethers.id("RETRY-STATE"));
     await expect(ctx.contract.connect(ctx.defaulting).commitPackage(hash))
       .to.be.revertedWithCustomError(ctx.contract, "DuplicateCommitment");
   });
