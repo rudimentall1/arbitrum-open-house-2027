@@ -1630,3 +1630,15 @@ Stop this product stream. Do not manufacture D-088 from another generic category
 4. Add secret scanning and Solidity static analysis only after selecting pinned, maintained tooling and reviewing its output; do not blindly add noisy gates.
 5. Merge PR #17 only after green CI and review. Keep production claims limited to the evidence actually generated.
 
+
+
+## Security hardening follow-up — 30 November 2026
+
+- The first adversarial CI run exposed a test setup error: duplicate-commit rejection is reachable only from the contract's allowed retry state. The test now transitions the disposable local fixture through `EXCEPTION` before retrying the same commitment. This is a test correction, not a contract code change.
+- Hardened the independent browser verifier's RPC input: only HTTPS URLs without embedded username/password are accepted.
+- The verifier evidence report now records the selected RPC endpoint and explicitly warns that critical evidence should be cross-checked independently. This addresses the trust limitation of arbitrary RPC providers; it does not make an RPC provider trustworthy.
+- Added verifier source checks for HTTPS enforcement, RPC endpoint disclosure, HTML escaping of RPC-derived check labels/details, and text-only report rendering.
+- Updated PR #17 with these changes. Current PR head is expected to be read from GitHub before merge.
+- Earlier CI run 46470350255 failed on the duplicate-commit test's incorrect state setup. Do not conceal this historical failure; the corrected test is being re-run.
+- Production dependency audit passed in CI before the latest verifier/test follow-up. The latest full CI run must complete successfully before merging.
+
