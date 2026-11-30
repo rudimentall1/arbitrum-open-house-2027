@@ -32,8 +32,11 @@ function route(req, body) {
  if(parts[0]!=="api"||parts[1]!=="cases"||!parts[2])throw new Error("Route not found");
  const value=caseOrThrow(parts[2]);
  if(req.method==="GET"&&parts[3]==="package"){
-  const nextVersion=value.packageVersion+1;
-  return{canonical:canonicalPackage(value,nextVersion),nextVersion,proposedHash:packageCommitment(value,nextVersion),evidence:value.evidence,collateral:value.collateral};
+  const requestedVersion=url.searchParams.has("packageVersion")?Number(url.searchParams.get("packageVersion")):value.packageVersion+1;
+  if(!Number.isSafeInteger(requestedVersion)||requestedVersion<1)throw new Error("packageVersion must be a positive safe integer");
+  const requestedCaseId=url.searchParams.get("caseId")||value.id;
+  const previewCase={...value,id:requestedCaseId};
+  return{canonical:canonicalPackage(previewCase,requestedVersion),nextVersion:requestedVersion,proposedHash:packageCommitment(previewCase,requestedVersion),evidence:value.evidence,collateral:value.collateral};
  }
  if(req.method!=="POST")throw new Error("Method not allowed");
  if(parts[3]==="evidence")return addEvidence(value,body);
