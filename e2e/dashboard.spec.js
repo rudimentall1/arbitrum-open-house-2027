@@ -25,7 +25,7 @@ test("synthetic dashboard loads, readiness renders, and records update through H
   await expect(page.locator("#checks")).toContainText("READY");
   await expect(page.locator("#commit")).toBeEnabled();
   await expect(page.locator(".approve")).toHaveCount(3);
-  await expect(page.locator(".approve")).toBeDisabled();
+  for (let roleIndex = 0; roleIndex < 3; roleIndex++) await expect(page.locator(".approve").nth(roleIndex)).toBeDisabled();
 
   await page.locator("#evidenceType").selectOption("OTHER_SYNTHETIC");
   await page.locator("#addEvidence").click();
