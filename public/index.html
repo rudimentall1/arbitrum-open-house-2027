@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id),CASE='case-001';let mode='synthetic',pro
 function note(text,type=''){const n=$('notice');n.textContent=text;n.className='notice '+type}
 async function api(path,options={}){const res=await fetch('/api'+path,{headers:{'content-type':'application/json'},...options}),data=await res.json();if(!res.ok)throw Error(data.error||`API ${res.status}`);return data}
 function stable(v){if(Array.isArray(v))return v.map(stable);if(v&&typeof v==='object')return Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])]));return v}
-const byId=(a,b)=>a.id<b.id?-1:a.id>b.id?1:0;
+const byId=(a,b)=>String(a.id)<String(b.id)?-1:String(a.id)>String(b.id)?1:0;
 function canonical(caseId,version,records){return JSON.stringify({caseId,packageVersion:Number(version),evidence:records.evidence.map(stable).sort(byId),collateral:records.collateral.map(stable).sort(byId)})}
 function digest(text){return keccak256(toUtf8Bytes(text))}
 function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
