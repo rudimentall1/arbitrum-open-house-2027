@@ -145,7 +145,10 @@ export function sanitizeVerifierError(error, rpcUrl) {
   let message = String(error?.shortMessage ?? error?.message ?? "Verification failed");
   try {
     const url = new URL(String(rpcUrl));
-    for (const secretPart of [url.href, url.origin + url.pathname + url.search, url.pathname, url.search]) {
+    for (const secretPart of [url.href, url.origin + url.pathname + url.search]) {
+      if (secretPart) message = message.split(secretPart).join(url.origin);
+    }
+    for (const secretPart of [url.pathname, url.search]) {
       if (secretPart && secretPart !== "/") {
         message = message.split(secretPart).join("[redacted RPC detail]");
       }
