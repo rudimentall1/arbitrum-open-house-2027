@@ -41,7 +41,9 @@ const json = (res, status, payload) => {
 };
 function isAllowedBrowserOrigin(req) {
  const origin = req.headers.origin;
- if (!origin) return true;
+ if (!origin) {
+  return !PUBLIC_ORIGIN || !["POST", "PUT", "PATCH", "DELETE"].includes(req.method);
+ }
  try {
   const originUrl = new URL(origin);
   const requestHost = req.headers.host;
