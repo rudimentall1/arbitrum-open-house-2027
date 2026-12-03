@@ -212,3 +212,40 @@ test("verifier error reports redact RPC path and query credentials", async () =>
   assert.ok(!safe.includes("secret-value"));
   assert.ok(safe.includes("rpc.example.test"));
 });
+
+test("verifier detects event ordering violations and fails closed", async () => {
+  const { validateLifecycleEvidence } = await import("../public/verifier-core.js");
+  const packageHash = "0x" + "ab".repeat(32);
+  const orderedHistory = [
+    { name: "PackageCommitted", packageHash, packageVersion: 1, blockNumber: 100 },
+    { name: "ParticipantApproved", role: "DEFAULTING_MEMBER", packageHash, packageVersion: 1, blockNumber: 110 },
+    { name: "ParticipantApproved", role: "REPLACEMENT_MEMBER", packageHash, packageVersion: 1, blockNumber: 120 },
+    { name: "ParticipantApproved", role: "CLIENT", packageHash, packageVersion: 1, blockNumber: 130 },
+    { name: "StateTransition", from: "DRAFT", to: "COMMITTED", blockNumber: 100 },
+    { name: "StateTransition", from: "COMMITTED", to: "PORTING_WINDOW_OPEN", blockNumber: 140 },
+    { name: "StateTransition", from: "PORTING_WINDOW_OPEN", to: "PORTING_COMPLETED", blockNumber: 150 }
+  ];
+  assert.equal(validateLifecycleEvidence(orderedHistory, { packageHash, packageVersion: 1 }).eventOrderingConsistent, true);
+
+  const approvalBeforeCommit = [
+    { name: "ParticipantApproved", role: "CLIENT", packageHash, packageVersion: 1, blockNumber: 90 },
+    ...orderedHistory.slice(1)
+  ];
+  assert.equal(validateLifecycleEvidence(approvalBeforeCommit, { packageHash, packageVersion: 1 }).eventOrderingConsistent, false);
+
+  const nonMonotonic = [...orderedHistory];
+  nonMonotonic[3] = { ...nonMonotonic[3], blockNumber: 105 };
+  assert.equal(validateLifecycleEvidence(nonMonotonic, { packageHash, packageVersion: 1 }).eventOrderingConsistent, false);
+
+  const noCommit = orderedHistory.filter(event => event.name !== "PackageCommitted");
+  assert.equal(validateLifecycleEvidence(noCommit, { packageHash, packageVersion: 1 }).eventOrderingConsistent, false);
+});
+
+test("demo pages compute commitments with the shared canonical serializer", () => {
+  for (const file of ["public/demo.html", "public/package-diff.html"]) {
+    const source = read(file);
+    assert.ok(source.includes("from'./canonical.js'"), `${file} must import the shared canonical serializer`);
+    assert.ok(source.includes("packageCommitmentFromPayload"), `${file} must compute commitments through the canonical module`);
+    assert.ok(!source.includes("const canonical=x=>JSON.stringify(x)"), `${file} must not hash raw JSON.stringify output`);
+  }
+});
