@@ -3,6 +3,7 @@ import { after, before, test } from "node:test";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
 import { spawnSync } from "node:child_process";
+import { request as httpRequest } from "node:http";
 import { canonicalPackage, packageCommitment } from "../src/domain.js";
 
 let serverProcess;
@@ -178,31 +179,96 @@ test("API accepts same-origin JSON writes but rejects non-JSON POST bodies", asy
   assert.equal(accepted.status, 200);
 });
 
-test("API accepts https same-origin requests for TLS reverse-proxy deployments", async () => {
-  const host = new URL(baseUrl).host;
-  const accepted = await fetch(`${baseUrl}/api/cases`, {
-    method: "POST",
-    headers: { origin: `https://${host}`, "content-type": "application/json" },
-    body: JSON.stringify({
-      id: "https-origin-case",
-      clientRef: "CLIENT",
-      ccpRef: "CCP",
-      deadlineAt: new Date(Date.now() + 3600000).toISOString()
-    })
+test("API accepts only the configured HTTPS reverse-proxy origin and matching Host", async () => {
+  const port = await freePort();
+  const proxyBaseUrl = `http://127.0.0.1:${port}`;
+  const publicOrigin = "https://demo.example.test";
+  const proxyProcess = spawn(process.execPath, ["server/index.js"], {
+    cwd: process.cwd(),
+    env: {
+      ...process.env,
+      PORT: String(port),
+      PORTAMARGIN_PUBLIC_ORIGIN: publicOrigin
+    },
+    stdio: ["ignore", "ignore", "pipe"]
   });
-  assert.equal(accepted.status, 200);
+  const errors = [];
+  proxyProcess.stderr.on("data", chunk => errors.push(String(chunk)));
 
-  const crossHost = await fetch(`${baseUrl}/api/cases`, {
-    method: "POST",
-    headers: { origin: "https://127.0.0.1", "content-type": "application/json" },
-    body: JSON.stringify({
-      id: "https-cross-port",
-      clientRef: "CLIENT",
-      ccpRef: "CCP",
-      deadlineAt: new Date(Date.now() + 3600000).toISOString()
-    })
-  });
-  assert.equal(crossHost.status, 403);
+  try {
+    let ready = false;
+    for (let attempt = 0; attempt < 40; attempt++) {
+      if (proxyProcess.exitCode !== null) {
+        throw new Error(`Proxy-configured API process exited: ${errors.join("")}`);
+      }
+      try {
+        const response = await fetch(`${proxyBaseUrl}/api/health`);
+        if (response.ok) {
+          ready = true;
+          break;
+        }
+      } catch {}
+      await new Promise(resolve => setTimeout(resolve, 150));
+    }
+    assert.equal(ready, true, `Proxy-configured API did not start: ${errors.join("")}`);
+
+    const postWithForwardedHost = ({ id, host, origin }) => new Promise((resolve, reject) => {
+      const target = new URL("/api/cases", proxyBaseUrl);
+      const request = httpRequest(target, {
+        method: "POST",
+        headers: {
+          host,
+          origin,
+          "content-type": "application/json"
+        }
+      }, response => {
+        let responseBody = "";
+        response.setEncoding("utf8");
+        response.on("data", chunk => { responseBody += chunk; });
+        response.on("end", () => resolve({ status: response.statusCode, body: responseBody }));
+      });
+      request.on("error", reject);
+      request.end(JSON.stringify({
+        id,
+        clientRef: "CLIENT",
+        ccpRef: "CCP",
+        deadlineAt: new Date(Date.now() + 3600000).toISOString()
+      }));
+    });
+
+    const trusted = await postWithForwardedHost({
+      id: "proxy-trusted-origin",
+      host: "demo.example.test",
+      origin: publicOrigin
+    });
+    assert.equal(trusted.status, 200, trusted.body);
+
+    const crossOrigin = await postWithForwardedHost({
+      id: "proxy-cross-origin",
+      host: "demo.example.test",
+      origin: "https://attacker.example"
+    });
+    assert.equal(crossOrigin.status, 403);
+
+    const spoofedHost = await postWithForwardedHost({
+      id: "proxy-spoofed-host",
+      host: "attacker.example",
+      origin: publicOrigin
+    });
+    assert.equal(spoofedHost.status, 403);
+
+    const insecureOrigin = await postWithForwardedHost({
+      id: "proxy-insecure-origin",
+      host: "demo.example.test",
+      origin: "http://demo.example.test"
+    });
+    assert.equal(insecureOrigin.status, 403);
+  } finally {
+    if (proxyProcess.exitCode === null) {
+      proxyProcess.kill("SIGTERM");
+      await new Promise(resolve => proxyProcess.once("exit", resolve));
+    }
+  }
 });
 
 test("API enforces request body size and JSON object shape", async () => {
