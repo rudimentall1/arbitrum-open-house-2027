@@ -218,7 +218,7 @@ test("API accepts only the configured HTTPS reverse-proxy origin and matching Ho
         method: "POST",
         headers: {
           host,
-          origin,
+          ...(origin ? { origin } : {}),
           "content-type": "application/json"
         }
       }, response => {
@@ -263,6 +263,12 @@ test("API accepts only the configured HTTPS reverse-proxy origin and matching Ho
       origin: "http://demo.example.test"
     });
     assert.equal(insecureOrigin.status, 403);
+
+    const missingOrigin = await postWithForwardedHost({
+      id: "proxy-missing-origin",
+      host: "demo.example.test"
+    });
+    assert.equal(missingOrigin.status, 403);
   } finally {
     if (proxyProcess.exitCode === null) {
       proxyProcess.kill("SIGTERM");
