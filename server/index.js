@@ -32,7 +32,7 @@ function isAllowedBrowserOrigin(req) {
   const requestHost = req.headers.host;
   if (!requestHost) return false;
   const hostUrl = new URL(`http://${requestHost}`);
-  return originUrl.protocol === "http:"
+  return (originUrl.protocol === "http:" || originUrl.protocol === "https:")
    && LOOPBACK_HOSTS.has(originUrl.hostname)
    && LOOPBACK_HOSTS.has(hostUrl.hostname)
    && originUrl.host.toLowerCase() === hostUrl.host.toLowerCase();
