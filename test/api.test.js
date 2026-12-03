@@ -54,6 +54,11 @@ test("HTTP API serves dashboard and preview canonical bytes/hash match domain", 
   assert.match(verifierCoreResponse.headers.get("content-type") ?? "", /javascript/);
   assert.match(await verifierCoreResponse.text(), /PINNED_DEPLOYMENT/);
 
+  const canonicalResponse = await fetch(`${baseUrl}/canonical.js`);
+  assert.equal(canonicalResponse.status, 200);
+  assert.match(canonicalResponse.headers.get("content-type") ?? "", /javascript/);
+  assert.match(await canonicalResponse.text(), /canonicalPackagePayload/);
+
   const page = await fetch(baseUrl);
   assert.equal(page.status, 200);
   const html = await page.text();
@@ -65,7 +70,7 @@ test("HTTP API serves dashboard and preview canonical bytes/hash match domain", 
   const syntax = spawnSync(process.execPath, ["--input-type=module", "--check", "-"], { input: moduleSource, encoding: "utf8" });
   assert.equal(syntax.status, 0, syntax.stderr);
   const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map(match => match[1]));
-  for (const match of moduleSource.matchAll(/\\$\\(['"]([^'"]+)['"]\\)/g)) {
+  for (const match of moduleSource.matchAll(/\$\(['"]([^'"]+)['"]\)/g)) {
     assert.ok(ids.has(match[1]), `dashboard references missing element id: ${match[1]}`);
   }
 
@@ -171,6 +176,33 @@ test("API accepts same-origin JSON writes but rejects non-JSON POST bodies", asy
     })
   });
   assert.equal(accepted.status, 200);
+});
+
+test("API accepts https same-origin requests for TLS reverse-proxy deployments", async () => {
+  const host = new URL(baseUrl).host;
+  const accepted = await fetch(`${baseUrl}/api/cases`, {
+    method: "POST",
+    headers: { origin: `https://${host}`, "content-type": "application/json" },
+    body: JSON.stringify({
+      id: "https-origin-case",
+      clientRef: "CLIENT",
+      ccpRef: "CCP",
+      deadlineAt: new Date(Date.now() + 3600000).toISOString()
+    })
+  });
+  assert.equal(accepted.status, 200);
+
+  const crossHost = await fetch(`${baseUrl}/api/cases`, {
+    method: "POST",
+    headers: { origin: "https://127.0.0.1", "content-type": "application/json" },
+    body: JSON.stringify({
+      id: "https-cross-port",
+      clientRef: "CLIENT",
+      ccpRef: "CCP",
+      deadlineAt: new Date(Date.now() + 3600000).toISOString()
+    })
+  });
+  assert.equal(crossHost.status, 403);
 });
 
 test("API enforces request body size and JSON object shape", async () => {
