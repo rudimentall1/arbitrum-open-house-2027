@@ -73,7 +73,7 @@ export async function fetchVerifiedLogs(provider, address, fromBlock, toBlock, p
         throw new Error(`Failed to parse RPC log at block ${log.blockNumber}: ${detail}`);
       }
       if (!parsed) {
-        throw new Error(`RPC returned an unrecognized event from the pinned contract at block ${log.blockNumber}`);
+        throw new Error("RPC returned an unrecognized event from the pinned contract at block " + log.blockNumber);
       }
       events.push({ parsed, log });
     }
@@ -103,12 +103,22 @@ export function validateLifecycleEvidence(events, { packageHash, packageVersion 
     }
   }
   const lastCommit = commits.at(-1);
+  const packageApprovalsComplete = approvedRoles.size === 3;
+  const lastCommitBlock = Number(lastCommit?.blockNumber ?? Number.POSITIVE_INFINITY);
+  const approvalsAfterCommit = packageApprovalsComplete
+    && approvals.every(event => Number(event.blockNumber) > lastCommitBlock);
+  const blockNumbers = events.map(event => Number(event.blockNumber));
+  const eventsOrderedByBlock = blockNumbers.every((block, index) =>
+    index === 0 || block >= blockNumbers[index - 1]
+  );
   return {
     commitHistoryComplete: commits.length === Number(packageVersion)
       && String(lastCommit?.packageHash ?? "").toLowerCase() === String(packageHash).toLowerCase()
-      && Number(lastCommit?.packageVersion) === Number(packageVersion),
+      && Number(lastCommit?.packageVersion ?? 0) === Number(packageVersion),
     approvalHistoryComplete: ["DEFAULTING_MEMBER", "REPLACEMENT_MEMBER", "CLIENT"].every(role => approvedRoles.has(role)),
-    lifecycleTransitionsComplete: matchedTransitions === requiredTransitions.length
+    lifecycleTransitionsComplete: matchedTransitions === requiredTransitions.length,
+    commitPrecedesApprovals: Boolean(lastCommit) && approvalsAfterCommit,
+    eventsOrderedByBlock: eventsOrderedByBlock
   };
 }
 
