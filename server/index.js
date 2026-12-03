@@ -11,6 +11,7 @@ const cases = new Map();
 const MAX_BODY_BYTES = 100_000;
 const MAX_CASES = 100;
 const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
+const ALLOWED_ORIGIN_PROTOCOLS = new Set(["http:", "https:"]);
 function securityHeaders() {
  return {
   "x-content-type-options": "nosniff",
@@ -32,7 +33,7 @@ function isAllowedBrowserOrigin(req) {
   const requestHost = req.headers.host;
   if (!requestHost) return false;
   const hostUrl = new URL(`http://${requestHost}`);
-  return originUrl.protocol === "http:"
+  return ALLOWED_ORIGIN_PROTOCOLS.has(originUrl.protocol)
    && LOOPBACK_HOSTS.has(originUrl.hostname)
    && LOOPBACK_HOSTS.has(hostUrl.hostname)
    && originUrl.host.toLowerCase() === hostUrl.host.toLowerCase();
