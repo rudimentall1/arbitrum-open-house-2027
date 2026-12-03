@@ -3,6 +3,7 @@ import { after, before, test } from "node:test";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
 import { spawnSync } from "node:child_process";
+import { request as httpRequest } from "node:http";
 import { canonicalPackage, packageCommitment } from "../src/domain.js";
 
 let serverProcess;
@@ -54,6 +55,11 @@ test("HTTP API serves dashboard and preview canonical bytes/hash match domain", 
   assert.match(verifierCoreResponse.headers.get("content-type") ?? "", /javascript/);
   assert.match(await verifierCoreResponse.text(), /PINNED_DEPLOYMENT/);
 
+  const canonicalResponse = await fetch(`${baseUrl}/canonical.js`);
+  assert.equal(canonicalResponse.status, 200);
+  assert.match(canonicalResponse.headers.get("content-type") ?? "", /javascript/);
+  assert.match(await canonicalResponse.text(), /canonicalPackagePayload/);
+
   const page = await fetch(baseUrl);
   assert.equal(page.status, 200);
   const html = await page.text();
@@ -65,7 +71,7 @@ test("HTTP API serves dashboard and preview canonical bytes/hash match domain", 
   const syntax = spawnSync(process.execPath, ["--input-type=module", "--check", "-"], { input: moduleSource, encoding: "utf8" });
   assert.equal(syntax.status, 0, syntax.stderr);
   const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map(match => match[1]));
-  for (const match of moduleSource.matchAll(/\\$\\(['"]([^'"]+)['"]\\)/g)) {
+  for (const match of moduleSource.matchAll(/\$\(['"]([^'"]+)['"]\)/g)) {
     assert.ok(ids.has(match[1]), `dashboard references missing element id: ${match[1]}`);
   }
 
@@ -171,6 +177,104 @@ test("API accepts same-origin JSON writes but rejects non-JSON POST bodies", asy
     })
   });
   assert.equal(accepted.status, 200);
+});
+
+test("API accepts only the configured HTTPS reverse-proxy origin and matching Host", async () => {
+  const port = await freePort();
+  const proxyBaseUrl = `http://127.0.0.1:${port}`;
+  const publicOrigin = "https://demo.example.test";
+  const proxyProcess = spawn(process.execPath, ["server/index.js"], {
+    cwd: process.cwd(),
+    env: {
+      ...process.env,
+      PORT: String(port),
+      PORTAMARGIN_PUBLIC_ORIGIN: publicOrigin
+    },
+    stdio: ["ignore", "ignore", "pipe"]
+  });
+  const errors = [];
+  proxyProcess.stderr.on("data", chunk => errors.push(String(chunk)));
+
+  try {
+    let ready = false;
+    for (let attempt = 0; attempt < 40; attempt++) {
+      if (proxyProcess.exitCode !== null) {
+        throw new Error(`Proxy-configured API process exited: ${errors.join("")}`);
+      }
+      try {
+        const response = await fetch(`${proxyBaseUrl}/api/health`);
+        if (response.ok) {
+          ready = true;
+          break;
+        }
+      } catch {}
+      await new Promise(resolve => setTimeout(resolve, 150));
+    }
+    assert.equal(ready, true, `Proxy-configured API did not start: ${errors.join("")}`);
+
+    const postWithForwardedHost = ({ id, host, origin }) => new Promise((resolve, reject) => {
+      const target = new URL("/api/cases", proxyBaseUrl);
+      const request = httpRequest(target, {
+        method: "POST",
+        headers: {
+          host,
+          ...(origin ? { origin } : {}),
+          "content-type": "application/json"
+        }
+      }, response => {
+        let responseBody = "";
+        response.setEncoding("utf8");
+        response.on("data", chunk => { responseBody += chunk; });
+        response.on("end", () => resolve({ status: response.statusCode, body: responseBody }));
+      });
+      request.on("error", reject);
+      request.end(JSON.stringify({
+        id,
+        clientRef: "CLIENT",
+        ccpRef: "CCP",
+        deadlineAt: new Date(Date.now() + 3600000).toISOString()
+      }));
+    });
+
+    const trusted = await postWithForwardedHost({
+      id: "proxy-trusted-origin",
+      host: "demo.example.test",
+      origin: publicOrigin
+    });
+    assert.equal(trusted.status, 200, trusted.body);
+
+    const crossOrigin = await postWithForwardedHost({
+      id: "proxy-cross-origin",
+      host: "demo.example.test",
+      origin: "https://attacker.example"
+    });
+    assert.equal(crossOrigin.status, 403);
+
+    const spoofedHost = await postWithForwardedHost({
+      id: "proxy-spoofed-host",
+      host: "attacker.example",
+      origin: publicOrigin
+    });
+    assert.equal(spoofedHost.status, 403);
+
+    const insecureOrigin = await postWithForwardedHost({
+      id: "proxy-insecure-origin",
+      host: "demo.example.test",
+      origin: "http://demo.example.test"
+    });
+    assert.equal(insecureOrigin.status, 403);
+
+    const missingOrigin = await postWithForwardedHost({
+      id: "proxy-missing-origin",
+      host: "demo.example.test"
+    });
+    assert.equal(missingOrigin.status, 403);
+  } finally {
+    if (proxyProcess.exitCode === null) {
+      proxyProcess.kill("SIGTERM");
+      await new Promise(resolve => proxyProcess.once("exit", resolve));
+    }
+  }
 });
 
 test("API enforces request body size and JSON object shape", async () => {

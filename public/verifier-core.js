@@ -102,13 +102,55 @@ export function validateLifecycleEvidence(events, { packageHash, packageVersion 
       matchedTransitions += 1;
     }
   }
-  const lastCommit = commits.at(-1);
+
+  // Ethers v6 exposes blockNumber, transactionIndex and index on each Log.
+  // Missing coordinates are never inferred: independent verification fails closed.
+  const chainPosition = event => {
+    const position = [
+      event.blockNumber ?? event.parsed?.blockNumber,
+      event.transactionIndex ?? event.parsed?.transactionIndex,
+      event.logIndex ?? event.index ?? event.parsed?.index
+    ];
+    return position.every(value => Number.isSafeInteger(value) && value >= 0)
+      ? position
+      : null;
+  };
+  const comparePosition = (left, right) => {
+    for (let index = 0; index < 3; index += 1) {
+      if (left[index] !== right[index]) return left[index] - right[index];
+    }
+    return 0;
+  };
+
+  const positions = events.map(chainPosition);
+  const eventPositionsComplete = positions.every(Boolean);
+  const eventsOrdered = eventPositionsComplete && positions.every((position, index) =>
+    index === 0 || comparePosition(positions[index - 1], position) < 0
+  );
+
+  const positionedCommits = commits
+    .map(event => ({ event, position: chainPosition(event) }))
+    .filter(entry => entry.position)
+    .sort((left, right) => comparePosition(left.position, right.position));
+  const lastCommit = positionedCommits.at(-1)?.event ?? null;
+  const lastCommitPosition = lastCommit ? chainPosition(lastCommit) : null;
+  const allCurrentRolesApproved = ["DEFAULTING_MEMBER", "REPLACEMENT_MEMBER", "CLIENT"]
+    .every(role => approvals.some(event => event.role === role));
+  const approvalsAfterLastCommit = Boolean(lastCommitPosition)
+    && allCurrentRolesApproved
+    && approvals.every(event => {
+      const approvalPosition = chainPosition(event);
+      return Boolean(approvalPosition)
+        && comparePosition(approvalPosition, lastCommitPosition) > 0;
+    });
+
   return {
     commitHistoryComplete: commits.length === Number(packageVersion)
       && String(lastCommit?.packageHash ?? "").toLowerCase() === String(packageHash).toLowerCase()
-      && Number(lastCommit?.packageVersion) === Number(packageVersion),
+      && Number(lastCommit?.packageVersion ?? 0) === Number(packageVersion),
     approvalHistoryComplete: ["DEFAULTING_MEMBER", "REPLACEMENT_MEMBER", "CLIENT"].every(role => approvedRoles.has(role)),
-    lifecycleTransitionsComplete: matchedTransitions === requiredTransitions.length
+    lifecycleTransitionsComplete: matchedTransitions === requiredTransitions.length,
+    eventOrderingConsistent: eventsOrdered && approvalsAfterLastCommit
   };
 }
 
@@ -123,11 +165,13 @@ export function validateRpcLogs(logs, { address, fromBlock, toBlock }) {
 
   for (const log of logs) {
     const validAddress = typeof log?.address === "string" && /^0x[0-9a-fA-F]{40}$/.test(log.address);
-    const validBlock = Number.isSafeInteger(log?.blockNumber);
+    const validBlock = Number.isSafeInteger(log?.blockNumber) && log.blockNumber >= 0;
+    const validTransactionIndex = Number.isSafeInteger(log?.transactionIndex) && log.transactionIndex >= 0;
+    const validLogIndex = Number.isSafeInteger(log?.index) && log.index >= 0;
     const validHash = typeof log?.transactionHash === "string" && /^0x[0-9a-fA-F]{64}$/.test(log.transactionHash);
     const validTopics = Array.isArray(log?.topics) && log.topics.every(topic => typeof topic === "string" && /^0x[0-9a-fA-F]{64}$/.test(topic));
     const validData = typeof log?.data === "string" && /^0x(?:[0-9a-fA-F]{2})*$/.test(log.data);
-    if (!validAddress || !validBlock || !validHash || !validTopics || !validData) {
+    if (!validAddress || !validBlock || !validTransactionIndex || !validLogIndex || !validHash || !validTopics || !validData) {
       throw new Error("RPC returned a malformed log entry");
     }
     if (log.address.toLowerCase() !== expectedAddress) {

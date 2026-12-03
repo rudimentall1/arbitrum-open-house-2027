@@ -12,7 +12,19 @@
 - [x] USDG research completed; current use is honestly synthetic denomination, not token custody or transfer.
 - [x] Existing Arbitrum Sepolia lifecycle independently verified; live case is complete and must remain read-only.
 
+## Completed — 3 Dec 2026, branch `feat-canonical-demo-integrity` (pending PR review and CI)
+- [x] Demo pages (`demo.html`, `package-diff.html`) compute commitments through the shared `public/canonical.js` serializer; displayed hashes are now byte-for-byte reproducible from the domain model, API preview and contract commitment path.
+- [x] Node parity test `test:canonical` proves browser ≡ domain ≡ chain canonical bytes/hashes (fixtures with numeric, unicode and reordered IDs); registered in `test:all`.
+- [x] Playwright E2E `e2e/canonical-parity.spec.js` proves the hashes rendered in `package-diff.html` DOM equal Node `packageHash()` and both `/api/package/preview` responses, with a fail-closed ethers stub.
+- [x] Verifier checks strict (block, transactionIndex, logIndex) order and requires every current-package approval to follow the latest commit; missing coordinates fail closed.
+- [x] Server supports a TLS reverse proxy only when `PORTAMARGIN_PUBLIC_ORIGIN=https://<public-host>` is explicitly configured; the forwarded Host must match, cross-origin and missing-Origin writes fail closed.
+- [x] CI failure root cause identified from Actions logs: `npm audit --omit=dev` stopped before tests because ethers resolved vulnerable `ws@8.21.0` (GHSA-37g9-w4hg-h9qr). Scoped overrides and lockfile now pin affected 8.x copies to `8.23.1`; Hardhat's patched `7.5.14` remains unchanged. CI must still verify this fix.
+
 ## Remaining delivery gates — execute next
+- [x] On PR #25 head `8a677dd5b9b94caf2af421ec69eddf03b541e28a`, `npm audit --omit=dev` reported 0 vulnerabilities and `npm run test:all` passed (38 Node tests, 17 Solidity tests, 5 Playwright E2E; frontend checks passed). CI, Slither, Gitleaks and Arbitrum Sepolia read-only preflight all succeeded.
+- [ ] Close the duplicate PR #24 (same scope, parallel session) after PR #25 is green, or vice versa — keep exactly one canonical-integrity PR.
+- [x] Consolidate canonical-integrity work in PR #25 and close duplicate PR #24. PR #25 is the only open implementation PR; independent review and merge remain pending.
+- [ ] Obtain independent review of PR #25 before merge.
 - [ ] Inspect the hosted server's current checkout, running process, deployment mechanism and health checks before changing anything.
 - [ ] Stage the verified main release separately and deploy/switch without interrupting the current service on port 3001; preserve a rollback path and all server-local secrets.
 - [ ] Verify the hosted dashboard and `/demo.html`, `/package-diff.html`, `/verifier.html` in a real browser.
