@@ -16,14 +16,14 @@
 - [x] Demo pages (`demo.html`, `package-diff.html`) compute commitments through the shared `public/canonical.js` serializer; displayed hashes are now byte-for-byte reproducible from the domain model, API preview and contract commitment path.
 - [x] Node parity test `test:canonical` proves browser ≡ domain ≡ chain canonical bytes/hashes (fixtures with numeric, unicode and reordered IDs); registered in `test:all`.
 - [x] Playwright E2E `e2e/canonical-parity.spec.js` proves the hashes rendered in `package-diff.html` DOM equal Node `packageHash()` and both `/api/package/preview` responses, with a fail-closed ethers stub.
-- [x] Verifier now checks event ordering (commit precedes approvals, monotonic blocks) as a judge-visible check; fail-closed regression tests added.
-- [x] Server accepts `https:` same-origin requests behind a TLS reverse proxy; cross-origin rejection preserved and covered by API tests.
-- [x] First CI run on this PR failed in 17s on both parallel branches before tests started (setup-stage failure; logs not readable from this environment). Treat it as a suspected transient setup failure until a full run completes; do not merge without a green `test:all`.
+- [x] Verifier checks strict (block, transactionIndex, logIndex) order and requires every current-package approval to follow the latest commit; missing coordinates fail closed.
+- [x] Server supports a TLS reverse proxy only when `PORTAMARGIN_PUBLIC_ORIGIN=https://<public-host>` is explicitly configured; the forwarded Host must match and other Origins fail closed.
+- [x] CI failure root cause identified from Actions logs: `npm audit --omit=dev` stopped before tests because ethers resolved vulnerable `ws@8.21.0` (GHSA-37g9-w4hg-h9qr). Scoped overrides and lockfile now pin affected 8.x copies to `8.23.1`; Hardhat's patched `7.5.14` remains unchanged. CI must still verify this fix.
 
 ## Remaining delivery gates — execute next
-- [ ] Re-run CI on PR #25 (`feat-canonical-demo-integrity`) and confirm a full green `test:all`; if it fails again, pull the Actions log from a browser session and fix the specific step before merging.
+- [ ] Confirm `npm audit --omit=dev` is clean and the complete `npm run test:all` passes on PR #25; inspect and fix the exact failed step if either gate fails.
 - [ ] Close the duplicate PR #24 (same scope, parallel session) after PR #25 is green, or vice versa — keep exactly one canonical-integrity PR.
-- [ ] Open the PR from `feat-canonical-demo-integrity` into `main` review is done (PR #25 exists), let CI run `test:all` on the branch, and merge after it is green.
+- [ ] Keep PR #25 as the sole canonical-integrity PR; close duplicate PR #24 after PR #25 has passed review and all CI gates.
 - [ ] Inspect the hosted server's current checkout, running process, deployment mechanism and health checks before changing anything.
 - [ ] Stage the verified main release separately and deploy/switch without interrupting the current service on port 3001; preserve a rollback path and all server-local secrets.
 - [ ] Verify the hosted dashboard and `/demo.html`, `/package-diff.html`, `/verifier.html` in a real browser.
