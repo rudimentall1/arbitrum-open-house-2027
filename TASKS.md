@@ -12,7 +12,15 @@
 - [x] USDG research completed; current use is honestly synthetic denomination, not token custody or transfer.
 - [x] Existing Arbitrum Sepolia lifecycle independently verified; live case is complete and must remain read-only.
 
+## Completed — 3 Dec 2026, branch `feat-canonical-demo-integrity` (pending PR review and CI)
+- [x] Demo pages (`demo.html`, `package-diff.html`) compute commitments through the shared `public/canonical.js` serializer; displayed hashes are now byte-for-byte reproducible from the domain model, API preview and contract commitment path.
+- [x] Node parity test `test:canonical` proves browser ≡ domain ≡ chain canonical bytes/hashes (fixtures with numeric, unicode and reordered IDs); registered in `test:all`.
+- [x] Playwright E2E `e2e/canonical-parity.spec.js` proves the hashes rendered in `package-diff.html` DOM equal Node `packageHash()` and both `/api/package/preview` responses, with a fail-closed ethers stub.
+- [x] Verifier now checks event ordering (commit precedes approvals, monotonic blocks) as a judge-visible check; fail-closed regression tests added.
+- [x] Server accepts `https:` same-origin requests behind a TLS reverse proxy; cross-origin rejection preserved and covered by API tests.
+
 ## Remaining delivery gates — execute next
+- [ ] Open the PR from `feat-canonical-demo-integrity` into `main`, let CI run `test:all` on the branch, and merge after it is green.
 - [ ] Inspect the hosted server's current checkout, running process, deployment mechanism and health checks before changing anything.
 - [ ] Stage the verified main release separately and deploy/switch without interrupting the current service on port 3001; preserve a rollback path and all server-local secrets.
 - [ ] Verify the hosted dashboard and `/demo.html`, `/package-diff.html`, `/verifier.html` in a real browser.
