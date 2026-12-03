@@ -17,7 +17,7 @@
 - [x] Node parity test `test:canonical` proves browser ≡ domain ≡ chain canonical bytes/hashes (fixtures with numeric, unicode and reordered IDs); registered in `test:all`.
 - [x] Playwright E2E `e2e/canonical-parity.spec.js` proves the hashes rendered in `package-diff.html` DOM equal Node `packageHash()` and both `/api/package/preview` responses, with a fail-closed ethers stub.
 - [x] Verifier checks strict (block, transactionIndex, logIndex) order and requires every current-package approval to follow the latest commit; missing coordinates fail closed.
-- [x] Server supports a TLS reverse proxy only when `PORTAMARGIN_PUBLIC_ORIGIN=https://<public-host>` is explicitly configured; the forwarded Host must match and other Origins fail closed.
+- [x] Server supports a TLS reverse proxy only when `PORTAMARGIN_PUBLIC_ORIGIN=https://<public-host>` is explicitly configured; the forwarded Host must match, cross-origin and missing-Origin writes fail closed.
 - [x] CI failure root cause identified from Actions logs: `npm audit --omit=dev` stopped before tests because ethers resolved vulnerable `ws@8.21.0` (GHSA-37g9-w4hg-h9qr). Scoped overrides and lockfile now pin affected 8.x copies to `8.23.1`; Hardhat's patched `7.5.14` remains unchanged. CI must still verify this fix.
 
 ## Remaining delivery gates — execute next
