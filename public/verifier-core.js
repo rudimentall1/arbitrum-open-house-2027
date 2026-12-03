@@ -103,12 +103,23 @@ export function validateLifecycleEvidence(events, { packageHash, packageVersion 
     }
   }
   const lastCommit = commits.at(-1);
+  const blocksAreMonotonic = events.every((event, index) =>
+    index === 0
+    || Number(event.blockNumber ?? event.parsed?.blockNumber ?? 0) >= Number(events[index - 1].blockNumber ?? events[index - 1].parsed?.blockNumber ?? 0)
+  );
+  const blockOf = event => Number(event.blockNumber ?? 0);
+  const firstCommitBlock = commits.length ? blockOf(commits[0]) : null;
+  const approvalBlocks = approvals.map(blockOf);
+  const commitPrecedesApprovals = Boolean(firstCommitBlock !== null
+    && approvalBlocks.length > 0
+    && approvalBlocks.every(block => block >= firstCommitBlock));
   return {
     commitHistoryComplete: commits.length === Number(packageVersion)
       && String(lastCommit?.packageHash ?? "").toLowerCase() === String(packageHash).toLowerCase()
-      && Number(lastCommit?.packageVersion) === Number(packageVersion),
+      && Number(lastCommit?.packageVersion ?? 0) === Number(packageVersion),
     approvalHistoryComplete: ["DEFAULTING_MEMBER", "REPLACEMENT_MEMBER", "CLIENT"].every(role => approvedRoles.has(role)),
-    lifecycleTransitionsComplete: matchedTransitions === requiredTransitions.length
+    lifecycleTransitionsComplete: matchedTransitions === requiredTransitions.length,
+    eventOrderingConsistent: blocksAreMonotonic && commitPrecedesApprovals
   };
 }
 
