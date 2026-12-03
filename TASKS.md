@@ -21,9 +21,10 @@
 - [x] CI failure root cause identified from Actions logs: `npm audit --omit=dev` stopped before tests because ethers resolved vulnerable `ws@8.21.0` (GHSA-37g9-w4hg-h9qr). Scoped overrides and lockfile now pin affected 8.x copies to `8.23.1`; Hardhat's patched `7.5.14` remains unchanged. CI must still verify this fix.
 
 ## Remaining delivery gates — execute next
-- [ ] Confirm `npm audit --omit=dev` is clean and the complete `npm run test:all` passes on PR #25; inspect and fix the exact failed step if either gate fails.
+- [x] On PR #25 head `8a677dd5b9b94caf2af421ec69eddf03b541e28a`, `npm audit --omit=dev` reported 0 vulnerabilities and `npm run test:all` passed (38 Node tests, 17 Solidity tests, 5 Playwright E2E; frontend checks passed). CI, Slither, Gitleaks and Arbitrum Sepolia read-only preflight all succeeded.
 - [ ] Close the duplicate PR #24 (same scope, parallel session) after PR #25 is green, or vice versa — keep exactly one canonical-integrity PR.
-- [ ] Keep PR #25 as the sole canonical-integrity PR; close duplicate PR #24 after PR #25 has passed review and all CI gates.
+- [x] Consolidate canonical-integrity work in PR #25 and close duplicate PR #24. PR #25 is the only open implementation PR; independent review and merge remain pending.
+- [ ] Obtain independent review of PR #25 before merge.
 - [ ] Inspect the hosted server's current checkout, running process, deployment mechanism and health checks before changing anything.
 - [ ] Stage the verified main release separately and deploy/switch without interrupting the current service on port 3001; preserve a rollback path and all server-local secrets.
 - [ ] Verify the hosted dashboard and `/demo.html`, `/package-diff.html`, `/verifier.html` in a real browser.
