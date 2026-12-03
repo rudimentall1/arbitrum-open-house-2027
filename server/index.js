@@ -11,7 +11,21 @@ const cases = new Map();
 const MAX_BODY_BYTES = 100_000;
 const MAX_CASES = 100;
 const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
-const ALLOWED_ORIGIN_PROTOCOLS = new Set(["http:", "https:"]);
+const configuredPublicOrigin = process.env.PORTAMARGIN_PUBLIC_ORIGIN?.trim();
+const PUBLIC_ORIGIN = (() => {
+ if (!configuredPublicOrigin) return null;
+ let parsed;
+ try {
+  parsed = new URL(configuredPublicOrigin);
+ } catch {
+  throw new Error("PORTAMARGIN_PUBLIC_ORIGIN must be a valid HTTPS origin");
+ }
+ if (parsed.protocol !== "https:" || parsed.username || parsed.password
+  || parsed.pathname !== "/" || parsed.search || parsed.hash) {
+  throw new Error("PORTAMARGIN_PUBLIC_ORIGIN must be an origin-only HTTPS URL");
+ }
+ return parsed;
+})();
 function securityHeaders() {
  return {
   "x-content-type-options": "nosniff",
@@ -33,7 +47,15 @@ function isAllowedBrowserOrigin(req) {
   const requestHost = req.headers.host;
   if (!requestHost) return false;
   const hostUrl = new URL(`http://${requestHost}`);
-  return ALLOWED_ORIGIN_PROTOCOLS.has(originUrl.protocol)
+
+  if (PUBLIC_ORIGIN) {
+   return originUrl.protocol === "https:"
+    && originUrl.origin === PUBLIC_ORIGIN.origin
+    && hostUrl.host.toLowerCase() === PUBLIC_ORIGIN.host.toLowerCase();
+  }
+
+  // Local demo mode intentionally accepts only same-origin loopback HTTP.
+  return originUrl.protocol === "http:"
    && LOOPBACK_HOSTS.has(originUrl.hostname)
    && LOOPBACK_HOSTS.has(hostUrl.hostname)
    && originUrl.host.toLowerCase() === hostUrl.host.toLowerCase();
