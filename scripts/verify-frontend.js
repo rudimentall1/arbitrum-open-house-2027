@@ -5,4 +5,10 @@ const required=["BrowserProvider","ONCHAIN","SYNTHETIC","await pending.wait()","
 const missing=required.filter(x=>!html.toLowerCase().includes(x.toLowerCase()));
 if(missing.length){console.error(`Frontend static checks failed: ${missing.join(", ")}`);process.exit(1)}
 if(/digest\s*\(\s*`[^`]*Date\.now/.test(html)){console.error("A timestamp-derived digest is not allowed");process.exit(1)}
+const guided=readFileSync(resolve("public/demo.html"),"utf8");
+const diff=readFileSync(resolve("public/package-diff.html"),"utf8");
+for(const [name,source] of [["demo.html",guided],["package-diff.html",diff]]){
+  if(!source.includes("from'./canonical.js'")&&!source.includes('from "./canonical.js"')){console.error(`${name} must import the shared canonical commitment module (public/canonical.js)`);process.exit(1)}
+  if(source.includes("canonical=x=>JSON.stringify(x)")){console.error(`${name} must not hash raw JSON.stringify output; use canonicalPackagePayload`);process.exit(1)}
+}
 console.log("Frontend source workflow assertions passed; no browser runtime executed.");
