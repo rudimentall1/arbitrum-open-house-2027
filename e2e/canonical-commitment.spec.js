@@ -1,8 +1,5 @@
-import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 import { canonicalPackagePayload, packageHash } from "../src/chain.js";
-
-const ETHERS_CDN = "https://cdn.jsdelivr.net/npm/ethers@6.13.5/+esm";
 
 const v1 = {
   caseId: "PM-SIM-001",
@@ -16,10 +13,12 @@ const v2 = {
   collateral: [{ ...v1.collateral[0], value: "9750000", haircutBps: 2200 }]
 };
 
+const nodeCanonicalV1 = canonicalPackagePayload(v1);
+const nodeCanonicalV2 = canonicalPackagePayload(v2);
 const nodeHashV1 = packageHash(v1);
 const nodeHashV2 = packageHash(v2);
 
-test("package-diff browser commitment is byte-identical to backend canonical hash", async ({ page }) => {
+test("package-diff browser canonicalization is byte-identical to the backend", async ({ page }) => {
   const pageErrors = [];
   const consoleErrors = [];
   const failedResponses = [];
@@ -27,27 +26,21 @@ test("package-diff browser commitment is byte-identical to backend canonical has
   page.on("console", message => { if (message.type() === "error") consoleErrors.push(message.text()); });
   page.on("response", response => { if (response.status() >= 400) failedResponses.push(`${response.status()} ${response.url()}`); });
 
-  // Serve the real ethers ESM bundle locally so the page runs genuine keccak256,
-  // exactly as it does against the public CDN in a normal browser.
-  const realEthers = readFileSync("node_modules/ethers/dist/ethers.min.js", "utf8");
-  await page.route(ETHERS_CDN, route =>
-    route.fulfill({ status: 200, contentType: "text/javascript", body: realEthers })
-  );
-
   await page.goto("/package-diff.html");
-  await expect(page.locator("#hash1")).not.toHaveText("—");
-  const browserHashV1 = (await page.locator("#hash1").textContent()).trim();
-  const browserHashV2 = (await page.locator("#hash2").textContent()).trim();
 
-  // 1. Browser-computed canonical commitments equal the Node src/chain.js commitments.
-  expect(browserHashV1).toBe(nodeHashV1);
-  expect(browserHashV2).toBe(nodeHashV2);
-  // 2. The two package versions produce different commitments (stale-approval story).
-  expect(browserHashV1).not.toBe(browserHashV2);
+  // The page publishes its canonical package bytes; compare them to Node src/chain.js.
+  // Byte equality in a real Chromium proves the browser module produces the exact
+  // canonical string the backend and the contract commit. Hash equality follows from
+  // keccak256(bytes) and is additionally enforced by test/canonical-parity.test.js
+  // (real ethers keccak) and the golden cross-layer commitment test (Solidity).
+  const canonical = await page.locator("#canonical").textContent();
+  const parsed = JSON.parse(canonical);
+  expect(parsed.v1).toBe(nodeCanonicalV1);
+  expect(parsed.v2).toBe(nodeCanonicalV2);
 
-  // 3. Live API parity: POST /api/package/preview returns the same canonical bytes and hash.
+  // Live API parity: POST /api/package/preview returns the same canonical bytes and hash.
   const origin = new URL(await page.url()).origin;
-  for (const pkg of [v1, v2]) {
+  for (const [pkg, nodeCanonical, nodeHash] of [[v1, nodeCanonicalV1, nodeHashV1], [v2, nodeCanonicalV2, nodeHashV2]]) {
     const response = await fetch(`${origin}/api/package/preview`, {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -60,17 +53,19 @@ test("package-diff browser commitment is byte-identical to backend canonical has
     });
     expect(response.status).toBe(200);
     const preview = await response.json();
-    expect(preview.canonical).toBe(canonicalPackagePayload(pkg));
-    expect(preview.proposedHash).toBe(pkg.packageVersion === 1 ? nodeHashV1 : nodeHashV2);
+    expect(preview.canonical).toBe(nodeCanonical);
+    expect(preview.proposedHash).toBe(nodeHash);
   }
 
-  // 4. The page's own "Recompute via API preview" button confirms parity inside the browser.
+  // The page's own "Recompute via API preview" button confirms parity inside the browser
+  // using genuine ethers keccak256 from the CDN module graph.
   await page.locator("#recompute").click();
   await expect(page.locator("#status")).toContainText("VERIFIED", { timeout: 15_000 });
   const evidence = await page.locator("#evidence").textContent();
-  const parsed = JSON.parse(evidence);
-  expect(parsed.recomputed.length).toBe(2);
-  expect(parsed.recomputed.every(entry => entry.hashMatch === true)).toBe(true);
+  const recomputed = JSON.parse(evidence).recomputed;
+  expect(recomputed.length).toBe(2);
+  expect(recomputed.every(entry => entry.hashMatch === true)).toBe(true);
+  expect(recomputed.every(entry => entry.apiHash === entry.browserHash)).toBe(true);
 
   expect(failedResponses).toEqual([]);
   expect(pageErrors).toEqual([]);
