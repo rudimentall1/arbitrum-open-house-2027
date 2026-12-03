@@ -18,9 +18,12 @@
 - [x] Playwright E2E `e2e/canonical-parity.spec.js` proves the hashes rendered in `package-diff.html` DOM equal Node `packageHash()` and both `/api/package/preview` responses, with a fail-closed ethers stub.
 - [x] Verifier now checks event ordering (commit precedes approvals, monotonic blocks) as a judge-visible check; fail-closed regression tests added.
 - [x] Server accepts `https:` same-origin requests behind a TLS reverse proxy; cross-origin rejection preserved and covered by API tests.
+- [x] First CI run on this PR failed in 17s on both parallel branches before tests started (setup-stage failure; logs not readable from this environment). Treat it as a suspected transient setup failure until a full run completes; do not merge without a green `test:all`.
 
 ## Remaining delivery gates — execute next
-- [ ] Open the PR from `feat-canonical-demo-integrity` into `main`, let CI run `test:all` on the branch, and merge after it is green.
+- [ ] Re-run CI on PR #25 (`feat-canonical-demo-integrity`) and confirm a full green `test:all`; if it fails again, pull the Actions log from a browser session and fix the specific step before merging.
+- [ ] Close the duplicate PR #24 (same scope, parallel session) after PR #25 is green, or vice versa — keep exactly one canonical-integrity PR.
+- [ ] Open the PR from `feat-canonical-demo-integrity` into `main` review is done (PR #25 exists), let CI run `test:all` on the branch, and merge after it is green.
 - [ ] Inspect the hosted server's current checkout, running process, deployment mechanism and health checks before changing anything.
 - [ ] Stage the verified main release separately and deploy/switch without interrupting the current service on port 3001; preserve a rollback path and all server-local secrets.
 - [ ] Verify the hosted dashboard and `/demo.html`, `/package-diff.html`, `/verifier.html` in a real browser.
